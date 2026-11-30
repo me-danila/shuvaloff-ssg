@@ -3,6 +3,7 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/ui/Button";
+import LoopVideo, { type VideoName } from "@/components/ui/LoopVideo";
 import { Modal } from "@/components/ui/Modal";
 import { FadeUp } from "@/components/ui/Motion";
 import ServiceOrderButton from "@/components/ui/modals/ServiceOrderButton";
@@ -24,10 +25,10 @@ export type SpecialOfferItem = SpecialOfferBaseItem &
     (
         | {
               imgUrl: string;
-              videoUrl?: never;
+              video?: never;
           }
         | {
-              videoUrl: string;
+              video: VideoName;
               imgUrl?: never;
           }
     );
@@ -49,19 +50,12 @@ function SpecialOfferMedia({ offer }: { offer: SpecialOfferItem }) {
     const objectPosition = offer.mediaObjectPosition ?? undefined;
     const style = objectPosition ? { objectPosition } : undefined;
 
-    if ("videoUrl" in offer && offer.videoUrl) {
+    if (offer.video) {
         return (
-            <video
-                src={offer.videoUrl}
+            <LoopVideo
+                name={offer.video}
                 className="absolute inset-0 h-full w-full object-cover"
                 style={style}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                tabIndex={-1}
-                aria-hidden="true"
             />
         );
     }

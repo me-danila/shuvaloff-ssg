@@ -9,9 +9,6 @@ export const TEA_PARTY_PATH = `${TEA_PARTY_SERVICE_PATH}details/`;
 export const TEA_PARTY_BOOK_URL =
     "https://shuvaloff.academia-rest.ru/afisha/tea?utm_source=hotels";
 
-export const TEA_PARTY_VIDEO =
-    "https://academia.spb.ru/wp-content/uploads/2026/10/tea-party.webm";
-
 import type { Locale } from "@/lib/i18n/routing";
 
 const IMG = "/images/tea-party";

@@ -3,6 +3,7 @@ import HeroFullscreen from "@/components/sections/HeroFullscreen";
 import StructuredData from "@/components/seo/StructuredData";
 import Button from "@/components/ui/Button";
 import ExpandableCards from "@/components/ui/ExpandableCards";
+import LoopVideo from "@/components/ui/LoopVideo";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/Motion";
 import Image from "@/components/ui/OptimizedImage";
 import { type Locale, localizeHref } from "@/lib/i18n/routing";
@@ -51,10 +52,6 @@ const PROGRAM_IMAGES: { src: string; position?: string }[] = [
         position: "object-[center_35%]",
     },
 ];
-
-/** Видео финального экрана — как на academia.spb.ru/new-year-2027/. */
-const FINAL_VIDEO =
-    "https://cdnv.boomstream.com/balancer/AN2bZstG-sGZJnGbP.mp4#t=0.1";
 
 /** Фото блока «Новогодний стол»: обложка карточки и фото к каждому меню. */
 const TABLE_IMAGES = [
@@ -688,13 +685,8 @@ export default function NewYear2027Page({ locale }: { locale: Locale }) {
             {/* Финальный экран с видео. Отрицательный нижний отступ гасит mt
                 футера, чтобы видео стыковалось с ним без полосы. */}
             <section className="relative isolate -mb-12 flex min-h-[75vh] flex-col items-center justify-center overflow-hidden px-6 py-16 text-center text-white xl:-mb-20 xl:min-h-[85vh]">
-                <video
-                    src={FINAL_VIDEO}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
+                <LoopVideo
+                    name="new-year"
                     className="absolute inset-0 -z-10 h-full w-full object-cover"
                 />
                 <div

@@ -3,6 +3,7 @@
 import PhotoStripSection from "@/components/sections/PhotoStripSection";
 import StructuredData from "@/components/seo/StructuredData";
 import Button from "@/components/ui/Button";
+import LoopVideo from "@/components/ui/LoopVideo";
 import {
     FadeIn,
     FadeUp,
@@ -15,7 +16,6 @@ import {
     ARISTOCRATIC_BREAKFAST_SERVICE_PATH,
 } from "@/data/aristocraticBreakfastPaths";
 import { aristocraticBreakfastPricing } from "@/data/aristocraticBreakfastPricing";
-import { developmentMediaSrc } from "@/lib/developmentMedia";
 import type { Locale } from "@/lib/i18n/routing";
 import { localizeHref } from "@/lib/i18n/routing";
 import { buildWebPageSchema } from "@/lib/seo/schema";
@@ -415,15 +415,8 @@ export default function AristocraticBreakfastPage({
                         duration={0.9}
                         className="absolute inset-0 h-full w-full"
                     >
-                        <video
-                            src={developmentMediaSrc(
-                                "https://static.academia.spb.ru/video/count-breakfast-v2.webm",
-                            )}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            preload="metadata"
+                        <LoopVideo
+                            name="breakfast"
                             className="w-full h-full object-cover"
                         />
                     </FadeIn>

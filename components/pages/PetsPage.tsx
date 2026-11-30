@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import HeroHistoricalRooms from "@/components/sections/HeroHistoricalRooms";
 import StructuredData from "@/components/seo/StructuredData";
 import Button from "@/components/ui/Button";
+import LoopVideo from "@/components/ui/LoopVideo";
 import { FadeUp } from "@/components/ui/Motion";
 import Image from "@/components/ui/OptimizedImage";
 import { AllServices } from "@/data/ServicesData";
@@ -352,13 +353,9 @@ export default function PetsPage({ locale }: { locale: Locale }) {
                     </FadeUp>
                     <FadeUp delay={0.3} className="flex flex-col gap-5">
                         <div className="relative aspect-[25/36] w-full max-w-md overflow-hidden rounded-md">
-                            <video
-                                src="https://static.academia.spb.ru/video/shuvaloff-dog.webm"
-                                autoPlay
-                                muted
-                                loop
-                                playsInline
-                                preload="metadata"
+                            <LoopVideo
+                                name="pets"
+                                label={copy.title}
                                 className="absolute inset-0 h-full w-full object-cover"
                             />
                         </div>

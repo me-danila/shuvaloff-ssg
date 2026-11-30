@@ -357,8 +357,7 @@ const copyByLocale: Record<Locale, PageCopy> = {
                 title: "Девичник",
                 subtitle:
                     "Эффектная прогулка на катере для ярких впечатлений и отличных фотографий",
-                videoUrl:
-                    "https://static.academia.spb.ru/video/boat-girl-tour.webm",
+                video: "boat",
                 modal: {
                     content: (
                         <>
@@ -568,8 +567,7 @@ const copyByLocale: Record<Locale, PageCopy> = {
                 title: "Bachelorette Party",
                 subtitle:
                     "A spectacular boat ride for unforgettable memories and great photos",
-                videoUrl:
-                    "https://static.academia.spb.ru/video/boat-girl-tour.webm",
+                video: "boat",
                 modal: {
                     content: (
                         <>

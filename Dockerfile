@@ -17,7 +17,8 @@ RUN --mount=type=cache,target=/app/.next \
     cp public/next-image-export-optimizer-hashes.json /app/cache/image-hashes/ 2>/dev/null || true
 
 FROM busybox:1.36.1-musl
+RUN echo ".mp4:video/mp4" > /etc/httpd.conf
 WORKDIR /srv
 COPY --from=builder /app/out ./
 EXPOSE 5171
-CMD ["httpd", "-f", "-p", "5171", "-h", "/srv"]
+CMD ["httpd", "-f", "-p", "5171", "-c", "/etc/httpd.conf", "-h", "/srv"]

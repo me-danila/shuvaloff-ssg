@@ -5,6 +5,7 @@ import HeroFullscreen from "@/components/sections/HeroFullscreen";
 import PhotoStripSection from "@/components/sections/PhotoStripSection";
 import StructuredData from "@/components/seo/StructuredData";
 import Button from "@/components/ui/Button";
+import LoopVideo from "@/components/ui/LoopVideo";
 import { FadeUp } from "@/components/ui/Motion";
 import ServiceOrderButton from "@/components/ui/modals/ServiceOrderButton";
 import Image from "@/components/ui/OptimizedImage";
@@ -12,7 +13,6 @@ import {
     TEA_PARTY_BOOK_URL,
     TEA_PARTY_PATH,
     TEA_PARTY_SERVICE_PATH,
-    TEA_PARTY_VIDEO,
     teaPartyCopy,
     teaPartyImages,
     teaPartySeo,
@@ -77,13 +77,9 @@ export default function TeaPartyPage({ locale }: { locale: Locale }) {
                     delay={0.1}
                     className="mx-auto aspect-9/16 w-full overflow-hidden rounded-lg md:max-h-[80vh] md:w-auto md:h-[46rem] xl:rounded-xl"
                 >
-                    <video
-                        src={TEA_PARTY_VIDEO}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
+                    <LoopVideo
+                        name="tea"
+                        label={copy.serving}
                         className="h-full w-full object-cover"
                     />
                 </FadeUp>
