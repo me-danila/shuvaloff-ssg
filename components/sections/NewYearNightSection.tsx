@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button";
+import ServiceOrderButton from "@/components/ui/modals/ServiceOrderButton";
 import Image from "@/components/ui/OptimizedImage";
 import NewYearProgramSlider, {
     type NewYearProgramSlide,
@@ -192,18 +193,17 @@ export default function NewYearNightSection({ locale }: { locale: Locale }) {
                             >
                                 {copy.programLabel}
                             </Button>
-                            <Button
-                                href="https://shuvaloff.academia-rest.ru/new-year-2027/?utm_source=hotelsNY"
-                                target="_blank"
+                            <ServiceOrderButton
+                                dialogTitle={copy.tableLabel}
                                 variant="light"
                                 className={`${buttonClass} xl:flex-1`}
                             >
                                 {copy.tableLabel}
-                            </Button>
+                            </ServiceOrderButton>
                         </div>
                         <Button
                             href={localizeHref(
-                                "/booking/?hotel_id=41018&be-offer=973214%2C973208",
+                                "/booking/?&be-offer=1007568%2C997212",
                                 locale,
                             )}
                             className={buttonClass}

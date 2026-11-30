@@ -53,7 +53,7 @@ export const AllSales: Record<Locale, Sale[]> = {
             subtitle:
                 "Встречайте Новый год 31 декабря в гостях у графа Шувалова",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/00204123-cb56-4391-9.png",
-            bookingUrl: "/booking/?&be-offer=973214%2C973208",
+            bookingUrl: "/booking/?&be-offer=1007568%2C997212",
             detailsUrl: "/new-year-2027/",
         },
         {
@@ -167,7 +167,7 @@ export const AllSales: Record<Locale, Sale[]> = {
             subtitle:
                 "Celebrate New Year's Eve on 31 December as guests of Count Shuvalov",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/00204123-cb56-4391-9.png",
-            bookingUrl: "/booking/?&be-offer=973214%2C973208",
+            bookingUrl: "/booking/?&be-offer=1007568%2C997212",
             detailsUrl: "/new-year-2027/",
         },
         {

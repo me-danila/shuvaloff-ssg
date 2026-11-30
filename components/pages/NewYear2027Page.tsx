@@ -19,7 +19,7 @@ export const NEW_YEAR_2027_HERO_IMAGE =
     "https://academia.spb.ru/wp-content/uploads/2026/09/00204123-cb56-4391-9.png";
 
 /** Бронирование новогоднего оффера (два тарифа в модуле бронирования). */
-const BOOKING_HREF = "/booking/?&be-offer=973214%2C973208";
+const BOOKING_HREF = "/booking/?&be-offer=1007568%2C997212";
 
 const GALLERY_IMAGES = [
     "https://academia.spb.ru/wp-content/uploads/2026/09/4.avif",
