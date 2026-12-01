@@ -16,6 +16,7 @@ type HeroHistoricalRoomsProps = {
     image: { src: string; alt: string; className?: string };
     button?: { label: string; href: string };
     withBookingForm?: boolean;
+    bookingOffer?: string;
     /** Плашка в виде кнопки на месте формы бронирования (никуда не ведет). */
     notice?: React.ReactNode;
 };
@@ -27,6 +28,7 @@ export default function HeroHistoricalRooms({
     image,
     button,
     withBookingForm = false,
+    bookingOffer,
     notice,
 }: HeroHistoricalRoomsProps) {
     return (
@@ -90,7 +92,7 @@ export default function HeroHistoricalRooms({
 
                 {withBookingForm && (
                     <div className="absolute inset-x-6 bottom-8 z-10 hidden xl:block">
-                        <BookingFormDesktop />
+                        <BookingFormDesktop offer={bookingOffer} />
                     </div>
                 )}
             </div>
@@ -103,7 +105,7 @@ export default function HeroHistoricalRooms({
 
             {withBookingForm && (
                 <div className="xl:hidden">
-                    <BookingFormMobile />
+                    <BookingFormMobile offer={bookingOffer} />
                 </div>
             )}
         </section>

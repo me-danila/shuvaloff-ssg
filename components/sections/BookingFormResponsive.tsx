@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import BookingForm from "./BookingForm";
 
-export function BookingFormDesktop() {
+export function BookingFormDesktop({ offer }: { offer?: string }) {
     const isDesktop = useMediaQuery("(min-width: 1280px)");
     const [mounted, setMounted] = useState(false);
 
@@ -13,14 +13,14 @@ export function BookingFormDesktop() {
     }, []);
 
     // По умолчанию на сервере и до гидратации рендерим как для десктопа
-    if (!mounted) return <BookingForm />;
+    if (!mounted) return <BookingForm offer={offer} />;
 
     if (!isDesktop) return null;
 
-    return <BookingForm />;
+    return <BookingForm offer={offer} />;
 }
 
-export function BookingFormMobile() {
+export function BookingFormMobile({ offer }: { offer?: string }) {
     const isDesktop = useMediaQuery("(min-width: 1280px)");
     const [mounted, setMounted] = useState(false);
 
@@ -30,5 +30,5 @@ export function BookingFormMobile() {
 
     if (!mounted || isDesktop) return null;
 
-    return <BookingForm />;
+    return <BookingForm offer={offer} />;
 }

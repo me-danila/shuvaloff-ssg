@@ -22,12 +22,12 @@ export type Sale = {
 export const AllSales: Record<Locale, Sale[]> = {
     ru: [
         {
-            title: "Графская осень",
+            title: "Графский Новый год в особняке",
             subtitle:
-                "Атмосферный сценарий отдыха с аристократическими традициями",
-            imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/горизонталь-1.png",
-            bookingUrl: "/booking/?&be-offer=972472",
-            detailsUrl: "/counts-autumn/",
+                "Встречайте Новый год 31 декабря в гостях у графа Шувалова",
+            imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/00204123-cb56-4391-9.png",
+            bookingUrl: "/booking/?&be-offer=1007568%2C997212",
+            detailsUrl: "/new-year-2027/",
         },
         {
             title: "Промокод GENIUS",
@@ -49,12 +49,11 @@ export const AllSales: Record<Locale, Sale[]> = {
             bookingUrl: "/booking?be-offer=588673",
         },
         {
-            title: "Графский Новый год в особняке",
-            subtitle:
-                "Встречайте Новый год 31 декабря в гостях у графа Шувалова",
-            imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/00204123-cb56-4391-9.png",
-            bookingUrl: "/booking/?&be-offer=1007568%2C997212",
-            detailsUrl: "/new-year-2027/",
+            title: "Графская зима",
+            subtitle: "Зимний сценарий отдыха в предновогодней атмосфере",
+            imgUrl: "/images/counts-winter/hero.webp",
+            bookingUrl: "/booking/?&be-offer=1007411",
+            detailsUrl: "/counts-winter/",
         },
         {
             title: "День рождения",
@@ -132,15 +131,23 @@ export const AllSales: Record<Locale, Sale[]> = {
         //     bookingUrl:
         //         "/booking?hotel_id=41018&be-offer=611613&promo-code-plain=family",
         // },
-    ],
-    en: [
         {
-            title: "Count's Autumn",
+            title: "Графская осень",
             subtitle:
-                "An atmospheric getaway scripted around aristocratic traditions",
+                "Атмосферный сценарий отдыха с аристократическими традициями",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/горизонталь-1.png",
             bookingUrl: "/booking/?&be-offer=972472",
             detailsUrl: "/counts-autumn/",
+        },
+    ],
+    en: [
+        {
+            title: "Count's New Year at the Mansion",
+            subtitle:
+                "Celebrate New Year's Eve on 31 December as guests of Count Shuvalov",
+            imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/00204123-cb56-4391-9.png",
+            bookingUrl: "/booking/?&be-offer=1007568%2C997212",
+            detailsUrl: "/new-year-2027/",
         },
         {
             title: "GENIUS Promocode",
@@ -163,12 +170,11 @@ export const AllSales: Record<Locale, Sale[]> = {
             bookingUrl: "/booking?be-offer=588673",
         },
         {
-            title: "Count's New Year at the Mansion",
-            subtitle:
-                "Celebrate New Year's Eve on 31 December as guests of Count Shuvalov",
-            imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/00204123-cb56-4391-9.png",
-            bookingUrl: "/booking/?&be-offer=1007568%2C997212",
-            detailsUrl: "/new-year-2027/",
+            title: "Count's Winter",
+            subtitle: "A winter getaway in the festive run-up to New Year",
+            imgUrl: "/images/counts-winter/hero.webp",
+            bookingUrl: "/booking/?&be-offer=1007411",
+            detailsUrl: "/counts-winter/",
         },
         {
             title: "Birthday Offer",
@@ -246,5 +252,13 @@ export const AllSales: Record<Locale, Sale[]> = {
         //     bookingUrl:
         //         "/booking?hotel_id=41018&be-offer=611613&promo-code-plain=family",
         // },
+        {
+            title: "Count's Autumn",
+            subtitle:
+                "An atmospheric getaway scripted around aristocratic traditions",
+            imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/горизонталь-1.png",
+            bookingUrl: "/booking/?&be-offer=972472",
+            detailsUrl: "/counts-autumn/",
+        },
     ],
 };

@@ -98,13 +98,16 @@
                 elementState.set(element, stateKey);
             }
 
-            commands.push([
-                "embed",
-                kind,
-                {
-                    container: container,
-                },
-            ]);
+            var options = { container: container };
+            var offer = element && element.dataset && element.dataset.offer;
+            if (kind === "search-form" && offer) {
+                options.onsubmit = function (_selection, submitUrl) {
+                    var url = new URL(submitUrl, w.location.href);
+                    url.searchParams.set("be-offer", offer);
+                    return url.href;
+                };
+            }
+            commands.push(["embed", kind, options]);
         });
 
         return commands;

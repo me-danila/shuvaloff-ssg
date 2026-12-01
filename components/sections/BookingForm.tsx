@@ -36,7 +36,7 @@ function isWidgetFilled(el: HTMLElement | null): boolean {
     return el.children.length > 0 && text !== "TravelLine";
 }
 
-export default function BookingForm() {
+export default function BookingForm({ offer }: { offer?: string }) {
     const locale = useLocale();
     const t = COPY[locale] ?? COPY.ru;
     const containerRef = useRef<HTMLDivElement>(null);
@@ -117,6 +117,7 @@ export default function BookingForm() {
             <div
                 ref={containerRef}
                 id="tl-search-form"
+                data-offer={offer}
                 className="px-6 [&_iframe]:[color-scheme:normal]"
                 suppressHydrationWarning
             />

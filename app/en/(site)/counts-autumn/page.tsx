@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CountsAutumnPage from "@/components/pages/CountsAutumnPage";
+import CountsSeasonPage from "@/components/pages/CountsSeasonPage";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -13,5 +13,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function EnCountsAutumn() {
-    return <CountsAutumnPage locale="en" />;
+    return <CountsSeasonPage season="autumn" locale="en" />;
 }
