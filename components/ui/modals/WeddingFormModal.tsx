@@ -153,14 +153,12 @@ export default function WeddingFormModal({
         (field: keyof FormState) =>
         (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
             setValidationError(null);
-            setForm((prev) => ({
-                ...prev,
-                [field]:
-                    e.target instanceof HTMLInputElement &&
-                    e.target.type === "checkbox"
-                        ? e.target.checked
-                        : e.target.value,
-            }));
+            const input = e.currentTarget;
+            const value =
+                input instanceof HTMLInputElement && input.type === "checkbox"
+                    ? input.checked
+                    : input.value;
+            setForm((prev) => ({ ...prev, [field]: value }));
         };
 
     const handleClose = () => {
@@ -170,8 +168,17 @@ export default function WeddingFormModal({
         setValidationError(null);
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        const element = e.currentTarget;
+        const values = new FormData(element);
+        const dateInput = element.elements.namedItem(copy.dateLabel);
+        if (
+            dateInput instanceof HTMLInputElement &&
+            !dateInput.reportValidity()
+        )
+            return;
 
         const name = form.name.trim();
         const phone = form.phone.trim();
@@ -210,33 +217,36 @@ export default function WeddingFormModal({
         }
 
         setValidationError(null);
+        const reply = String(values.get(copy.replyLabel) ?? "");
+        const detail = String(values.get("contactDetail") ?? "").trim();
+        values.delete("contactDetail");
+        if (reply) {
+            const method =
+                reply === "email" || reply === "telegram"
+                    ? reply
+                    : methods[reply as keyof typeof methods];
+            values.set(
+                copy.replyLabel,
+                [method, detail].filter(Boolean).join(" "),
+            );
+        }
+        const fields = Array.from(values, ([label, value]) => [
+            label,
+            String(value).trim(),
+        ]).filter(([, value]) => value);
+
         setStatus("loading");
 
         try {
             const res = await fetch(
-                "https://sh-wedding-form-handler.plain-cake-fcd7.workers.dev",
+                "https://sh-wedding-form-handler.plain-cake-fcd7.workers.dev/wedding",
                 {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                         "X-Form-Secret": "cc4d848a1a202d50d74966102e3657db",
                     },
-                    body: JSON.stringify({
-                        service: [
-                            title,
-                            form.replyBy &&
-                                methods[form.replyBy as keyof typeof methods],
-                            form.date && `${copy.dateLabel}: ${form.date}`,
-                            form.guests &&
-                                `${copy.guestsLabel}: ${form.guests}`,
-                        ]
-                            .filter(Boolean)
-                            .join(" · "),
-                        name,
-                        phone,
-                        email,
-                        telegram,
-                    }),
+                    body: JSON.stringify({ title, fields }),
                 },
             );
 
@@ -310,6 +320,7 @@ export default function WeddingFormModal({
                                     aria-label={copy.namePlaceholder}
                                     required
                                     maxLength={MAX.name}
+                                    name={copy.namePlaceholder}
                                     value={form.name}
                                     onChange={set("name")}
                                     className={fieldClass}
@@ -320,6 +331,7 @@ export default function WeddingFormModal({
                                     aria-label={copy.phoneLabel}
                                     required
                                     maxLength={MAX.phone}
+                                    name={copy.phoneLabel}
                                     value={form.phone}
                                     onChange={set("phone")}
                                     className={fieldClass}
@@ -329,6 +341,7 @@ export default function WeddingFormModal({
                                         <span>{copy.dateLabel}</span>
                                         <input
                                             type="date"
+                                            name={copy.dateLabel}
                                             value={form.date}
                                             onChange={set("date")}
                                             className="ym-disable-keys min-w-0 max-w-[60%] bg-transparent text-sm outline-none"
@@ -340,6 +353,7 @@ export default function WeddingFormModal({
                                         step="1"
                                         placeholder={copy.guestsLabel}
                                         aria-label={copy.guestsLabel}
+                                        name={copy.guestsLabel}
                                         value={form.guests}
                                         onChange={set("guests")}
                                         className={fieldClass}
@@ -348,6 +362,7 @@ export default function WeddingFormModal({
                                 <div className="relative">
                                     <select
                                         aria-label={copy.replyLabel}
+                                        name={copy.replyLabel}
                                         value={form.replyBy}
                                         onChange={set("replyBy")}
                                         className={`${fieldClass} block h-[3.25rem] appearance-none cursor-pointer pr-12 text-black`}
@@ -379,6 +394,7 @@ export default function WeddingFormModal({
                                         maxLength={64}
                                         placeholder={copy.telegramLabel}
                                         aria-label={copy.telegramLabel}
+                                        name="contactDetail"
                                         value={form.telegram}
                                         onChange={set("telegram")}
                                         className={fieldClass}
@@ -391,6 +407,7 @@ export default function WeddingFormModal({
                                         maxLength={254}
                                         placeholder={copy.emailLabel}
                                         aria-label={copy.emailLabel}
+                                        name="contactDetail"
                                         value={form.email}
                                         onChange={set("email")}
                                         className={fieldClass}
@@ -421,7 +438,6 @@ export default function WeddingFormModal({
                                         </Link>
                                     </span>
                                 </label>
-                                <input type="hidden" value={title} />
 
                                 <button
                                     type="submit"
