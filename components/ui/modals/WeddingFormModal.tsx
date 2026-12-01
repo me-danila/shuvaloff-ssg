@@ -234,6 +234,7 @@ export default function WeddingFormModal({
             label,
             String(value).trim(),
         ]).filter(([, value]) => value);
+        fields.push(["URL", window.location.href]);
 
         setStatus("loading");
 
