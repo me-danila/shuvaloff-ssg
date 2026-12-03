@@ -70,15 +70,15 @@ export default {
         const text = ["📩 Новая заявка с сайта", ...lines].join("\n");
 
         const crmEnabled = wedding && Boolean(env.BITRIX_WEBHOOK_URL);
-        const [messengerStatus, leadId] = await Promise.all([
+        const [messengerStatus, crm] = await Promise.all([
             sendMessenger(channel, text, env),
             crmEnabled ? createLead(env.BITRIX_WEBHOOK_URL, data, lines) : null,
         ]);
-        if (crmEnabled && (!leadId || messengerStatus !== 200)) {
-            console.error("Wedding lead delivery", { messengerStatus, leadId });
+        if (crm && (!crm.leadId || messengerStatus !== 200)) {
+            console.error("Wedding lead delivery", { messengerStatus, ...crm });
         }
         // Гость уже оставил заявку, если её принял хотя бы один канал.
-        const ok = messengerStatus === 200 || Boolean(leadId);
+        const ok = messengerStatus === 200 || Boolean(crm?.leadId);
         return corsResponse(JSON.stringify({ ok }), ok ? 200 : messengerStatus);
     },
 };
@@ -142,16 +142,33 @@ async function createLead(webhook, data, lines) {
                     },
                 }),
                 signal: AbortSignal.timeout(10_000),
-                redirect: "error",
+                redirect: "manual",
             },
         );
-        if (!response.ok) return null;
-        const id = (await response.json()).result?.item?.id;
-        return Number.isSafeInteger(Number(id)) && Number(id) > 0
-            ? Number(id)
-            : null;
-    } catch {
-        return null;
+        const crmStatus = response.status;
+        if (crmStatus >= 300 && crmStatus < 400) {
+            return { crmStatus, crmError: "UNEXPECTED_REDIRECT" };
+        }
+        const payload = await response.json().catch(() => null);
+        if (!response.ok || payload?.error) {
+            // Bitrix error descriptions can include submitted values.
+            const code = payload?.error;
+            const crmError =
+                typeof code === "string" &&
+                /^[a-z][a-z0-9_.-]{0,95}$/i.test(code)
+                    ? code
+                    : "API_ERROR";
+            return { crmStatus, crmError };
+        }
+        const id = Number(payload?.result?.item?.id);
+        return Number.isSafeInteger(id) && id > 0
+            ? { crmStatus, leadId: id }
+            : { crmStatus, crmError: "INVALID_RESPONSE" };
+    } catch (error) {
+        return {
+            crmError:
+                error?.name === "TimeoutError" ? "TIMEOUT" : "FETCH_FAILED",
+        };
     }
 }
 
