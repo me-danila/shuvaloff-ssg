@@ -1,5 +1,4 @@
 import { createGiveaway, giveawayImages } from "@/data/giveaway";
-import { siberianLights } from "@/data/siberianLightsData";
 
 const order = "Закажите в Anna Bistrot «Завтрак питерского\u00a0интеллигента»";
 
@@ -31,5 +30,5 @@ export const annaBistrot = createGiveaway({
     reservationEmail: "reservation@academia-suites.ru",
     promoCode: "Anna Bistrot",
     utmSource: "annabistrot",
-    rulesUrl: siberianLights.rulesUrl,
+    rulesUrl: "https://static.academia.spb.ru/files/anna-bistrot-rules.pdf",
 });
