@@ -212,6 +212,7 @@ describe("hasEnglishVersion", () => {
             "/simamma",
             "/pinci",
             "/siberianlights",
+            "/annabistrot",
             "/msk-ist",
         ]);
     });

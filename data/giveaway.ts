@@ -27,6 +27,7 @@ type GiveawayOptions = {
     roomDescription: string;
     reservationEmail: string;
     promoCode: string;
+    bookingHref?: string;
     utmSource?: string;
     rulesUrl: string;
 };
@@ -74,7 +75,9 @@ export function createGiveaway(options: GiveawayOptions) {
             promoCode,
             booking: {
                 label: "Забронировать отель",
-                href: `/booking/?promo-code-plain=${encodeURIComponent(promoCode)}${tracking ? `&${tracking}` : ""}`,
+                href:
+                    options.bookingHref ??
+                    `/booking/?promo-code-plain=${encodeURIComponent(promoCode)}${tracking ? `&${tracking}` : ""}`,
             },
             backgroundAlt: options.backgroundAlt,
         },

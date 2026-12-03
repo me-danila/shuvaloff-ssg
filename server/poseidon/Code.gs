@@ -9,6 +9,7 @@ const campaignSheets = {
     pinci: 778083108,
     siberianlights: 778083109,
     'msk-ist': 778083110,
+    annabistrot: 'Anna Bistrot',
 };
 
 function installPoseidonSync() {
@@ -66,7 +67,9 @@ function syncPoseidon() {
 function syncSheet(book, sheetId, suffix, key) {
     const {rows} = inboxRequest({action: 'pull' + suffix}, key);
     if (!rows.length) return;
-    const sheet = book.getSheetById(sheetId);
+    let sheet = typeof sheetId === 'string' ? book.getSheetByName(sheetId) : book.getSheetById(sheetId);
+    if (!sheet && typeof sheetId === 'string') sheet = book.insertSheet(sheetId);
+    if (typeof sheetId === 'string' && sheet.getLastRow() === 0) sheet.appendRow(headers);
     const titles = sheet.getRange(1, 1, 1, headers.length).getDisplayValues()[0];
     if (headers.some((title, i) => titles[i] !== title)) throw new Error('Проверьте заголовки листа ' + sheet.getName());
     const last = sheet.getLastRow();

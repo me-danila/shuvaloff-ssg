@@ -34,7 +34,7 @@ try {
     // Unqualified actions keep the original queue and older clients working.
     if (!is_string($action)) reply(400);
     [$action, $campaign] = array_pad(explode(':', $action, 2), 2, null);
-    if ($campaign !== null && !in_array($campaign, ['pinci', 'simamma', 'siberianlights', 'msk-ist'], true)) reply(400);
+    if ($campaign !== null && !in_array($campaign, ['pinci', 'simamma', 'siberianlights', 'msk-ist', 'annabistrot'], true)) reply(400);
     if ($action !== 'submit') {
         $hashFile = INBOX . '/sync.sha256';
         $token = $_SERVER['HTTP_X_POSEIDON_TOKEN'] ?? '';

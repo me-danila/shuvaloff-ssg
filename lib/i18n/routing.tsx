@@ -79,6 +79,7 @@ export const RU_ONLY_SEGMENTS = [
     "/simamma",
     "/pinci",
     "/siberianlights",
+    "/annabistrot",
     "/msk-ist",
 ] as const;
 
