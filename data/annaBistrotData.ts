@@ -1,7 +1,7 @@
 import { createGiveaway, giveawayImages } from "@/data/giveaway";
 import { siberianLights } from "@/data/siberianLightsData";
 
-const order = "Закажите в Anna Bistrot «Завтрак питерского интеллигента»";
+const order = "Закажите в Anna Bistrot «Завтрак питерского\u00a0интеллигента»";
 
 export const annaBistrot = createGiveaway({
     path: "/annabistrot/",
@@ -23,14 +23,13 @@ export const annaBistrot = createGiveaway({
     mobileDiscountNote:
         "После регистрации вы получите промокод на скидку 15% на проживание в ACADEMIA",
     period: "Акция действует с 11 декабря\nпо 11 января включительно.",
-    invitationNote: "\nДождитесь розыгрыша — мы свяжемся с победителем.",
+    invitationNote: "\nДождитесь розыгрыша — мы свяжемся с\u00a0победителем.",
     prizeHotelName: "ACADEMIA особняк Шувалова",
     room: "Супериор",
     prizeRoomLabel: "Супериор",
     roomDescription: "супериоре",
     reservationEmail: "reservation@academia-suites.ru",
-    promoCode: siberianLights.copy.success.promoCode,
-    bookingHref: siberianLights.copy.success.booking.href,
+    promoCode: "Anna Bistro",
     utmSource: "annabistrot",
     rulesUrl: siberianLights.rulesUrl,
 });
