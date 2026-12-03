@@ -57,4 +57,4 @@ server/module-price-load/cron.log
 .claude/skills/
 .agents/skills/
 skills-lock.json
-/public/images/**/nextImageExportOptimizer/
+/public/**/nextImageExportOptimizer/

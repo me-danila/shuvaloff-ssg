@@ -371,12 +371,10 @@ const heroButtons = [
 
 export default function HomePage({
     locale,
-    afterOffers,
+    beforeContacts,
 }: {
     locale: Locale;
-    // Опциональный блок между «Спец. предложениями» и «Особняком с историей».
-    // На главной не задается — рендер идентичен прод-странице.
-    afterOffers?: React.ReactNode;
+    beforeContacts?: React.ReactNode;
 }) {
     const copy = homeCopyByLocale[locale];
     const descriptionImages = descriptionImagesByLocale[locale];
@@ -499,8 +497,6 @@ export default function HomePage({
             <SpecialOffersSection sales={AllSales[locale]} locale={locale} />
 
             <NewYearNightSection locale={locale} />
-
-            {afterOffers}
 
             <section className="relative overflow-hidden hidden">
                 {/* MOBILE: фото снизу 55% */}
@@ -777,6 +773,7 @@ export default function HomePage({
             <div className="hidden xl:block">
                 <Divider />
             </div>
+            {beforeContacts}
             <ContactsSection />
             {WAU_PROMO_ENABLED && <WauPromoModal locale={locale} />}
         </main>

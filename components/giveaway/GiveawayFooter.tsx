@@ -4,7 +4,7 @@ import { type Giveaway, giveawayImages } from "@/data/giveaway";
 
 export default function GiveawayFooter({
     interior,
-    logo,
+    logo: { compact, ...logo },
 }: Pick<Giveaway, "interior" | "logo">) {
     const banners = [
         {
@@ -27,7 +27,11 @@ export default function GiveawayFooter({
                 <Image
                     {...logo}
                     sizes="(min-width: 1200px) 300px, 125px"
-                    className="h-auto w-[125px] xl:w-[300px]"
+                    className={
+                        compact
+                            ? "h-auto w-[105px] xl:w-[240px]"
+                            : "h-auto w-[125px] xl:w-[300px]"
+                    }
                 />
             ),
         },

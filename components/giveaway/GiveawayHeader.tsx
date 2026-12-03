@@ -2,7 +2,7 @@ import Image from "@/components/ui/OptimizedImage";
 import { type Giveaway, giveawayImages } from "@/data/giveaway";
 
 export default function GiveawayHeader({
-    logo,
+    logo: { compact, ...logo },
     homeHref,
 }: Pick<Giveaway, "logo" | "homeHref">) {
     return (
@@ -37,7 +37,11 @@ export default function GiveawayHeader({
                     {...logo}
                     priority
                     sizes="164px"
-                    className="h-auto w-[112px] xl:w-[164px]"
+                    className={
+                        compact
+                            ? "h-auto w-[70px] xl:w-[86px]"
+                            : "h-auto w-[112px] xl:w-[164px]"
+                    }
                 />
             </div>
         </header>

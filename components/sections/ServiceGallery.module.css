@@ -1,0 +1,81 @@
+.section {
+    display: grid;
+    gap: 32px;
+    scroll-margin-top: 6rem;
+}
+.intro {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    max-width: 56rem;
+    margin-inline: auto;
+    padding-inline: 24px;
+}
+.copy {
+    display: grid;
+    gap: 1em;
+    max-width: 36rem;
+}
+.actions {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+}
+.grid {
+    display: grid;
+    padding-inline: 8px;
+    gap: 8px;
+    grid-auto-rows: 80px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "spa facade"
+        "spa facade"
+        "pets business"
+        "pets business"
+        "pets dashkova"
+        "breakfast dashkova"
+        "breakfast dashkova";
+}
+.tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+.tile img,
+.tile video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+@media (max-width: 1199px) {
+    .tile:nth-last-child(-n + 2) {
+        display: none;
+    }
+}
+@media (min-width: 536px) {
+    .intro {
+        justify-items: center;
+        text-align: center;
+    }
+    .actions {
+        flex-direction: row;
+    }
+    .grid {
+        grid-auto-rows: 200px;
+    }
+}
+@media (min-width: 1200px) {
+    .intro {
+        margin-block: 32px;
+        gap: 32px;
+    }
+    .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-areas:
+            "spa dashkova business count"
+            "pets dashkova facade count"
+            "pets dashkova facade count"
+            "breakfast dashkova wedding count";
+    }
+}

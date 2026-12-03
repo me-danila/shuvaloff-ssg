@@ -11,6 +11,7 @@ export const annaBistrot = createGiveaway({
         alt: "Anna Bistrot",
         width: 168,
         height: 72,
+        compact: true,
     },
     interior: "/images/annabistrot/interior.jpg",
     successBackground: giveawayImages.hero,

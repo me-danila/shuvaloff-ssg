@@ -69,36 +69,91 @@ export default {
         const channel = wedding ? (env.FORM_MESSENGER ?? "tg") : "tg";
         const text = ["📩 Новая заявка с сайта", ...lines].join("\n");
 
-        let url;
-        const headers = { "Content-Type": "application/json" };
-        const body = { text };
-        if (channel === "max" && env.MAX_TOKEN && env.MAX_CHAT_ID) {
-            url = new URL("https://platform-api.max.ru/messages");
-            url.searchParams.set("chat_id", env.MAX_CHAT_ID);
-            headers.Authorization = env.MAX_TOKEN;
-        } else if (channel === "tg" && env.TG_TOKEN && env.TG_CHAT_ID) {
-            url = `https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`;
-            body.chat_id = env.TG_CHAT_ID;
-        } else {
-            return corsResponse(JSON.stringify({ ok: false }), 503);
+        const crmEnabled = wedding && Boolean(env.BITRIX_WEBHOOK_URL);
+        const [messengerStatus, leadId] = await Promise.all([
+            sendMessenger(channel, text, env),
+            crmEnabled ? createLead(env.BITRIX_WEBHOOK_URL, data, lines) : null,
+        ]);
+        if (crmEnabled && (!leadId || messengerStatus !== 200)) {
+            console.error("Wedding lead delivery", { messengerStatus, leadId });
         }
-
-        try {
-            const response = await fetch(url, {
-                method: "POST",
-                headers,
-                body: JSON.stringify(body),
-                signal: AbortSignal.timeout(10_000),
-            });
-            const ok =
-                response.ok &&
-                (channel === "max" || (await response.json()).ok === true);
-            return corsResponse(JSON.stringify({ ok }), ok ? 200 : 502);
-        } catch {
-            return corsResponse(JSON.stringify({ ok: false }), 502);
-        }
+        // Гость уже оставил заявку, если её принял хотя бы один канал.
+        const ok = messengerStatus === 200 || Boolean(leadId);
+        return corsResponse(JSON.stringify({ ok }), ok ? 200 : messengerStatus);
     },
 };
+
+async function sendMessenger(channel, text, env) {
+    let url;
+    const headers = { "Content-Type": "application/json" };
+    const body = { text };
+    if (channel === "max" && env.MAX_TOKEN && env.MAX_CHAT_ID) {
+        url = new URL("https://platform-api.max.ru/messages");
+        url.searchParams.set("chat_id", env.MAX_CHAT_ID);
+        headers.Authorization = env.MAX_TOKEN;
+    } else if (channel === "tg" && env.TG_TOKEN && env.TG_CHAT_ID) {
+        url = `https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`;
+        body.chat_id = env.TG_CHAT_ID;
+    } else {
+        return 503;
+    }
+
+    try {
+        const response = await fetch(url, {
+            method: "POST",
+            headers,
+            body: JSON.stringify(body),
+            signal: AbortSignal.timeout(10_000),
+        });
+        const ok =
+            response.ok &&
+            (channel === "max" || (await response.json()).ok === true);
+        return ok ? 200 : 502;
+    } catch {
+        return 502;
+    }
+}
+
+async function createLead(webhook, data, lines) {
+    const values = new Map(data.fields);
+    const name = values.get("Ваше имя") ?? values.get("Your name");
+    const phone = values.get("Ваш телефон") ?? values.get("Your phone");
+    const contact =
+        values.get("Как с вами связаться?") ??
+        values.get("How should we contact you?");
+    const email = /^email ([^\s@]+@[^\s@]+\.[^\s@]+)$/.exec(contact ?? "")?.[1];
+    const fm = [];
+    if (phone) fm.push({ typeId: "PHONE", valueType: "WORK", value: phone });
+    if (email) fm.push({ typeId: "EMAIL", valueType: "WORK", value: email });
+    try {
+        const response = await fetch(
+            `${webhook.replace(/\/+$/, "")}/crm.item.add.json`,
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    entityTypeId: 1,
+                    fields: {
+                        title: `Свадьба в особняке — ${data.title}`,
+                        name,
+                        fm,
+                        comments: lines.join("\n"),
+                        sourceId: "WEB",
+                    },
+                }),
+                signal: AbortSignal.timeout(10_000),
+                redirect: "error",
+            },
+        );
+        if (!response.ok) return null;
+        const id = (await response.json()).result?.item?.id;
+        return Number.isSafeInteger(Number(id)) && Number(id) > 0
+            ? Number(id)
+            : null;
+    } catch {
+        return null;
+    }
+}
 
 function corsResponse(body, status = 200) {
     return new Response(body, {

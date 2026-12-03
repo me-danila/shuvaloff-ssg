@@ -15,7 +15,13 @@ export const giveawayImages = {
 type GiveawayOptions = {
     path: string;
     partner: string;
-    logo: { src: string; alt: string; width: number; height: number };
+    logo: {
+        src: string;
+        alt: string;
+        width: number;
+        height: number;
+        compact?: boolean;
+    };
     interior: string;
     successBackground: string;
     backgroundAlt: string;
