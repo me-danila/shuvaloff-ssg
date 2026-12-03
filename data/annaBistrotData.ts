@@ -29,7 +29,7 @@ export const annaBistrot = createGiveaway({
     prizeRoomLabel: "Супериор",
     roomDescription: "супериоре",
     reservationEmail: "reservation@academia-suites.ru",
-    promoCode: "Anna Bistro",
+    promoCode: "Anna Bistrot",
     utmSource: "annabistrot",
     rulesUrl: siberianLights.rulesUrl,
 });
