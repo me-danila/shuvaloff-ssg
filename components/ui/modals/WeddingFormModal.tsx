@@ -1,6 +1,5 @@
 "use client";
 
-import { CaretDown } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
 import { Modal } from "@/components/ui/Modal";
@@ -18,9 +17,6 @@ interface FormState {
     date: string;
     guests: string;
     consent: boolean;
-    replyBy: string;
-    telegram: string;
-    email: string;
 }
 
 const INITIAL: FormState = {
@@ -29,9 +25,6 @@ const INITIAL: FormState = {
     date: "",
     guests: "",
     consent: false,
-    replyBy: "",
-    telegram: "",
-    email: "",
 };
 
 // RU-friendly phone check: 10 local digits, or 11 digits starting with 7/8.
@@ -88,8 +81,8 @@ export default function WeddingFormModal({
             locale === "ru" ? "Заявка отправлена" : "Request submitted",
         successText:
             locale === "ru"
-                ? "Мы свяжемся с вами в ближайшее время"
-                : "We will contact you shortly",
+                ? "Мы позвоним вам в ближайшее время"
+                : "We will call you shortly",
         subtitle:
             locale === "ru"
                 ? "Заполните контактные данные для связи"
@@ -98,13 +91,6 @@ export default function WeddingFormModal({
         phoneLabel: locale === "ru" ? "Ваш телефон" : "Your phone",
         dateLabel: locale === "ru" ? "Дата свадьбы" : "Wedding date",
         guestsLabel: locale === "ru" ? "Количество гостей" : "Number of guests",
-        replyLabel:
-            locale === "ru"
-                ? "Как с вами связаться?"
-                : "How should we contact you?",
-        telegramLabel:
-            locale === "ru" ? "Ваш ник в Telegram" : "Your Telegram username",
-        emailLabel: locale === "ru" ? "Ваш e-mail" : "Your email",
         consentText:
             locale === "ru"
                 ? "Выражаю согласие на обработку персональных данных в соответствии с"
@@ -136,12 +122,6 @@ export default function WeddingFormModal({
                 : "Please accept the personal data policy",
     } as const;
 
-    const methods = {
-        phone: locale === "ru" ? "Звонок" : "Phone call",
-        telegram: "Telegram",
-        whatsapp: "WhatsApp",
-        email: locale === "ru" ? "Электронная почта" : "Email",
-    };
     const [open, setOpen] = useState(false);
     const [form, setForm] = useState<FormState>(INITIAL);
     const [status, setStatus] = useState<
@@ -151,13 +131,11 @@ export default function WeddingFormModal({
 
     const set =
         (field: keyof FormState) =>
-        (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+        (e: React.ChangeEvent<HTMLInputElement>) => {
             setValidationError(null);
             const input = e.currentTarget;
             const value =
-                input instanceof HTMLInputElement && input.type === "checkbox"
-                    ? input.checked
-                    : input.value;
+                input.type === "checkbox" ? input.checked : input.value;
             setForm((prev) => ({ ...prev, [field]: value }));
         };
 
@@ -183,31 +161,11 @@ export default function WeddingFormModal({
         const name = form.name.trim();
         const phone = form.phone.trim();
 
-        const telegram =
-            form.replyBy === "telegram" ? form.telegram.trim() : "";
-        const email = form.replyBy === "email" ? form.email.trim() : "";
-
         let error: string | null = null;
         if (!name) error = copy.errName;
         else if (!isPhoneValid(phone)) error = copy.errPhone;
         else if (form.guests && !/^[1-9]\d*$/.test(form.guests))
             error = copy.errGuests;
-        else if (
-            form.replyBy === "telegram" &&
-            !/^@?[A-Za-z0-9_]+$/.test(telegram)
-        )
-            error =
-                locale === "ru"
-                    ? "Укажите ник в Telegram, например @username"
-                    : "Enter your Telegram username, for example @username";
-        else if (
-            form.replyBy === "email" &&
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-        )
-            error =
-                locale === "ru"
-                    ? "Введите корректный e-mail"
-                    : "Enter a valid email address";
         else if (!form.consent) error = copy.errConsent;
 
         if (error) {
@@ -217,19 +175,6 @@ export default function WeddingFormModal({
         }
 
         setValidationError(null);
-        const reply = String(values.get(copy.replyLabel) ?? "");
-        const detail = String(values.get("contactDetail") ?? "").trim();
-        values.delete("contactDetail");
-        if (reply) {
-            const method =
-                reply === "email" || reply === "telegram"
-                    ? reply
-                    : methods[reply as keyof typeof methods];
-            values.set(
-                copy.replyLabel,
-                [method, detail].filter(Boolean).join(" "),
-            );
-        }
         const fields = Array.from(values, ([label, value]) => [
             label,
             String(value).trim(),
@@ -360,61 +305,6 @@ export default function WeddingFormModal({
                                         className={fieldClass}
                                     />
                                 </div>
-                                <div className="relative">
-                                    <select
-                                        aria-label={copy.replyLabel}
-                                        name={copy.replyLabel}
-                                        value={form.replyBy}
-                                        onChange={set("replyBy")}
-                                        className={`${fieldClass} block h-[3.25rem] appearance-none cursor-pointer pr-12 text-black`}
-                                    >
-                                        <option value="">
-                                            {copy.replyLabel}
-                                        </option>
-                                        {Object.entries(methods).map(
-                                            ([value, label]) => (
-                                                <option
-                                                    key={value}
-                                                    value={value}
-                                                >
-                                                    {label}
-                                                </option>
-                                            ),
-                                        )}
-                                    </select>
-                                    <CaretDown
-                                        aria-hidden="true"
-                                        size={18}
-                                        className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2"
-                                    />
-                                </div>
-                                {form.replyBy === "telegram" && (
-                                    <input
-                                        type="text"
-                                        required
-                                        maxLength={64}
-                                        placeholder={copy.telegramLabel}
-                                        aria-label={copy.telegramLabel}
-                                        name="contactDetail"
-                                        value={form.telegram}
-                                        onChange={set("telegram")}
-                                        className={fieldClass}
-                                    />
-                                )}
-                                {form.replyBy === "email" && (
-                                    <input
-                                        type="email"
-                                        required
-                                        maxLength={254}
-                                        placeholder={copy.emailLabel}
-                                        aria-label={copy.emailLabel}
-                                        name="contactDetail"
-                                        value={form.email}
-                                        onChange={set("email")}
-                                        className={fieldClass}
-                                    />
-                                )}
-
                                 <label className="flex items-start gap-3 cursor-pointer mt-1">
                                     <input
                                         type="checkbox"
