@@ -27,9 +27,13 @@ type GiveawayOptions = {
     backgroundAlt: string;
     order: string;
     formIntro: string;
+    applicationStepText?: string;
     mobileDiscountNote: string;
     period: string;
+    invitationNote?: string;
+    prizeHotelName?: string;
     room: string;
+    prizeRoomLabel?: string;
     roomDescription: string;
     reservationEmail: string;
     promoCode: string;
@@ -96,7 +100,7 @@ export function createGiveaway(options: GiveawayOptions) {
             ],
             items: [
                 {
-                    label: `${options.room} на двоих`,
+                    label: options.prizeRoomLabel ?? `${options.room} на двоих`,
                     image: giveawayImages.semiSuite,
                     alt: "Номер ACADEMIA Особняк Шувалова: кровать с синим изголовьем, хрустальная люстра и столик с розами у окна",
                 },
@@ -119,12 +123,17 @@ export function createGiveaway(options: GiveawayOptions) {
                 {
                     numeral: "II",
                     title: "Оставьте заявку",
-                    text: "Заполните форму на этой странице. Укажите телефон и электронную почту для связи.",
+                    text:
+                        options.applicationStepText ??
+                        "Заполните форму на этой странице. Укажите телефон и электронную почту для связи.",
                 },
                 {
                     numeral: "III",
                     title: "Ждите приглашения",
-                    text: `${options.period} Дождитесь розыгрыша — победителю позвонят.`,
+                    text:
+                        options.period +
+                        (options.invitationNote ??
+                            " Дождитесь розыгрыша — победителю позвонят."),
                 },
             ],
             ctaAlt: "Интерьер номера ACADEMIA Особняк Шувалова",
@@ -136,7 +145,7 @@ export function createGiveaway(options: GiveawayOptions) {
             items: [
                 {
                     question: "Что входит в приз?",
-                    answer: `Проживание на 2 ночи в категории ${options.room} на двоих в ACADEMIA Особняк Шувалова и Графский завтрак. Срок действия сертификата 1 год.`,
+                    answer: `Проживание на 2 ночи в категории ${options.room} на двоих в ${options.prizeHotelName ?? "ACADEMIA Особняк Шувалова"} и Графский завтрак. Срок действия сертификата 1 год.`,
                 },
                 {
                     question: "Как воспользоваться подарочным сертификатом?",

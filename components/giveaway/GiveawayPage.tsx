@@ -286,7 +286,7 @@ export default function GiveawayPage({ campaign }: { campaign: Giveaway }) {
                                                 {step.title}
                                             </h3>
                                             <p
-                                                className={`mt-3 max-w-[370px] text-base/6 ${MUTED}`}
+                                                className={`mt-3 max-w-[370px] whitespace-pre-line text-base/6 ${MUTED}`}
                                             >
                                                 {step.text}
                                             </p>
