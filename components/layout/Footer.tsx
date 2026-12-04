@@ -181,7 +181,8 @@ export default function Footer({
                                     }
                                     alt={logoAlt}
                                     width={130}
-                                    height={44}
+                                    height={32}
+                                    style={{ height: "auto" }}
                                     className="brightness-0 invert opacity-70 transition duration-200 hover:opacity-90"
                                 />
                             </Link>
@@ -313,7 +314,8 @@ export default function Footer({
                             src={locale === "en" ? "/logo-en.svg" : "/logo.svg"}
                             alt={logoAlt}
                             width={130}
-                            height={44}
+                            height={32}
+                            style={{ height: "auto" }}
                             className="brightness-0 invert opacity-70"
                         />
                     </Link>

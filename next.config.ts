@@ -3,7 +3,6 @@ import type { NextConfig } from "next";
 import { DEVELOPMENT_MEDIA_ORIGINS } from "./lib/developmentMedia";
 
 const nextConfig: NextConfig = {
-    output: "export",
     ...(process.env.NODE_ENV === "development"
         ? {
               async rewrites() {
@@ -15,7 +14,7 @@ const nextConfig: NextConfig = {
                   );
               },
           }
-        : {}),
+        : { output: "export" }),
     pageExtensions: ["ts", "tsx", "mdx"],
     trailingSlash: true,
     transpilePackages: ["next-image-export-optimizer"],

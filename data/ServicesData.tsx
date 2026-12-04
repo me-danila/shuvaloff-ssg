@@ -3,6 +3,8 @@ import { aristocraticBreakfastPricing } from "@/data/aristocraticBreakfastPricin
 import { shuvalovLotto } from "@/data/shuvalovLottoData";
 import type { Locale } from "@/lib/i18n/routing";
 
+export const transferImage = "/images/transfer-gac-m8.webp";
+
 export type ServiceLink = {
     label: string;
     href: string;
@@ -117,7 +119,8 @@ export const AllServices: Record<Locale, Service[]> = {
             title: "Представительский трансфер",
             subtitle:
                 "Мы предлагаем вам индивидуальный трансфер без ожиданий и суеты — с заботой и вниманием к деталям.",
-            imgUrl: "https://academia.spb.ru/wp-content/uploads/2025/09/IMG_3137-1.avif",
+            imgUrl: transferImage,
+            imgPosition: "75% 70%",
             slug: "transfer",
         },
         {
@@ -847,7 +850,8 @@ export const AllServices: Record<Locale, Service[]> = {
             title: "Executive Transfer",
             subtitle:
                 "We offer you an individual transfer without waiting or fuss — with care and attention to detail.",
-            imgUrl: "https://academia.spb.ru/wp-content/uploads/2025/09/IMG_3137-1.avif",
+            imgUrl: transferImage,
+            imgPosition: "75% 70%",
             slug: "transfer",
         },
         {

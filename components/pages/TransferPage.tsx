@@ -6,73 +6,68 @@ import { FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/Motion";
 import ServiceOrderButton from "@/components/ui/modals/ServiceOrderButton";
 import Image from "@/components/ui/OptimizedImage";
 import ServicesSlider from "@/components/ui/slider/ServicesSlider";
-import { AllServices } from "@/data/ServicesData";
+import { AllServices, transferImage } from "@/data/ServicesData";
 import type { Locale } from "@/lib/i18n/routing";
 import { buildWebPageSchema } from "@/lib/seo/schema";
 
 type TransferCopy = {
     title: string;
-    subtitle: string;
+    imageAlt: string;
     orderButton: string;
     description1: string;
     description2: string;
     description3: string;
     otherServicesTitle: string;
     items: string[];
-    items2: string[];
+    priceHeading: string;
     cards: { label: string; price: string; note?: string }[];
 };
 
 const copyByLocale: Record<Locale, TransferCopy> = {
     ru: {
         title: "ТРАНСФЕР",
-        subtitle: "Mercedes-Benz E-класса",
+        imageAlt: "GAC M8 у заснеженного фасада особняка",
         orderButton: "ЗАКАЗАТЬ",
         description1:
-            "Индивидуальный трансфер без ожиданий и суеты. Мы встретим вас в аэропорту или на вокзале, доставим в отель и обеспечим передвижение по Петербургу во время вашего отдыха.",
+            "Трансфер премиум класса без ожиданий и суеты.\nМы встретим вас в аэропорту или на вокзале, доставим в отель и обеспечим передвижение по Петербургу во время вашего отдыха.",
         description2:
-            "Mercedes-Benz E-класса — это сочетание статуса, комфорта и безопасности. Просторный салон с премиальной отделкой и шумоизоляцией и мягкая подвеска гарантируют приятную поездку даже после длительного перелета.",
+            "Представительский GAC M8 — это сочетание статуса, комфорта и безопасности. Просторный салон с премиальной отделкой, кресла с функцией массажа и мягкая подвеска гарантируют приятную поездку даже после длительного перелета.",
         description3:
             "Закажите трансфер через консьерж-службу или добавьте его к вашему бронированию.",
         otherServicesTitle: "Другие услуги",
         items: [
             "Встреча с именной табличкой водителем в деловом костюме",
-            "Статусный и комфортабельный Mercedes-Benz E-класса",
             "Бутилированная вода, салфетки, зарядки в салоне",
             "Сопровождение с зонтом в случае дождя",
             "Музыка по вашему настроению или из вашего плейлиста",
         ],
-        items2: ["Аэропорт — отель 6 000 ₽", "Вокзал — отель 3 500 ₽"],
+        priceHeading: "Стоимость",
         cards: [
-            { label: "Аэропорт — отель", price: "от 6 000 ₽" },
-            { label: "Вокзал — отель", price: "от 3 500 ₽" },
+            { label: "Аэропорт — отель", price: "6 000 ₽" },
+            { label: "Вокзал — отель", price: "3 500 ₽" },
         ],
     },
     en: {
         title: "TRANSFER",
-        subtitle: "Mercedes-Benz E-Class",
+        imageAlt: "GAC M8 outside the snow-covered mansion",
         orderButton: "ORDER",
         description1:
-            "A private transfer with no waiting or hassle. We’ll meet you at the airport or train station, take you to your hotel, and handle your transportation around St. Petersburg during your stay.",
+            "A premium transfer with no waiting or hassle.\nWe’ll meet you at the airport or train station, take you to your hotel, and handle your transportation around St. Petersburg during your stay.",
         description2:
-            "The Mercedes-Benz E-Class combines prestige, comfort, and safety. A spacious interior with premium finishes and soundproofing, along with a smooth suspension, guarantee a pleasant ride even after a long flight.",
+            "The GAC M8 combines prestige, comfort, and safety. A spacious interior with premium finishes, massage seats and a smooth ride ensure a pleasant ride even after a long flight.",
         description3:
             "Book a transfer through the concierge service or add it to your reservation.",
         otherServicesTitle: "Other services",
         items: [
             "Meet-and-greet with a personalized sign by a driver in a business suit",
-            "A prestigious and comfortable Mercedes-Benz E-Class",
             "Bottled water, napkins, and chargers in the cabin",
             "An umbrella provided in case of rain",
             "Music to suit your mood or from your playlist",
         ],
-        items2: [
-            "Airport to hotel: 6,000 ₽",
-            "Train station to hotel: 3,500 ₽",
-        ],
+        priceHeading: "Rates",
         cards: [
-            { label: "Airport — Hotel", price: "from 6 000 ₽" },
-            { label: "Train station — Hotel", price: "from 3 500 ₽" },
+            { label: "Airport — Hotel", price: "6 000 ₽" },
+            { label: "Train station — Hotel", price: "3 500 ₽" },
         ],
     },
 };
@@ -125,7 +120,7 @@ export default function TransferPage({ locale }: { locale: Locale }) {
             <section className="flex flex-col gap-3 mx-6 mt-6 xl:mt-8 xl:max-w-7xl xl:mx-auto xl:w-full">
                 <FadeUp className="text-center flex flex-col">
                     <h1>{copy.title}</h1>
-                    <p>{copy.subtitle}</p>
+                    <p>GAC M8</p>
                 </FadeUp>
             </section>
 
@@ -163,11 +158,11 @@ export default function TransferPage({ locale }: { locale: Locale }) {
                 </StaggerContainer>
                 <FadeUp className="relative w-full h-72 md:h-90 xl:h-full overflow-hidden rounded-md">
                     <Image
-                        src="https://academia.spb.ru/wp-content/uploads/2026/03/e9183a601b63d6d7ac936e473edc7d34f03dec4b-1.avif"
-                        alt={copy.title}
+                        src={transferImage}
+                        alt={copy.imageAlt}
                         fill
                         sizes="(max-width: 1200px) 100vw, 55vw"
-                        className="object-cover object-[50%_30%]"
+                        className="object-cover object-[75%_70%]"
                         priority
                     />
                 </FadeUp>
@@ -182,16 +177,16 @@ export default function TransferPage({ locale }: { locale: Locale }) {
             <section className="mx-6 flex flex-col gap-4 xl:max-w-7xl xl:mx-auto xl:w-full xl:grid xl:grid-cols-[1.1fr_1fr] xl:gap-8 xl:items-start">
                 <FadeUp className="relative w-full h-60 md:h-80 xl:h-full overflow-hidden rounded-md">
                     <Image
-                        src="https://academia.spb.ru/wp-content/uploads/2026/08/hf_20260303_215442_9e8039bb-e188-46a1-b47a-f7cd7f263795.avif"
-                        alt={copy.title}
+                        src={transferImage}
+                        alt={copy.imageAlt}
                         fill
                         sizes="(max-width: 1200px) 100vw, 55vw"
-                        className="object-cover"
+                        className="object-cover object-[72%_65%]"
                         priority
                     />
                 </FadeUp>
                 <FadeUp delay={0.1} className="flex flex-col gap-4">
-                    <p>{copy.description1}</p>
+                    <p className="whitespace-pre-line">{copy.description1}</p>
                     <p>{copy.description2}</p>
                     <ul className="space-y-1 my-3">
                         {copy.items.map((item) => (
@@ -201,11 +196,11 @@ export default function TransferPage({ locale }: { locale: Locale }) {
                             </li>
                         ))}
                     </ul>
-                    <ul className="space-y-1 my-3">
-                        {copy.items2.map((item) => (
-                            <li key={item} className="flex items-start gap-2">
-                                <span className="mt-2 w-1 h-1 rounded-full bg-brand-brown" />
-                                <span>{item}</span>
+                    <h2 className="text-xl">{copy.priceHeading}</h2>
+                    <ul className="list-disc space-y-1 pl-4 marker:text-brand-brown">
+                        {copy.cards.map(({ label, price }) => (
+                            <li key={label}>
+                                {label} {price}
                             </li>
                         ))}
                     </ul>

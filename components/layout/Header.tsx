@@ -745,7 +745,9 @@ export default function Header({ locale }: { locale: Locale }) {
                             src={locale === "en" ? "/logo-en.svg" : "/logo.svg"}
                             alt={copy.logoAlt}
                             width={150}
-                            height={38}
+                            height={37}
+                            loading="eager"
+                            style={{ height: "auto" }}
                             className={`transition-all duration-300 cursor-pointer ${
                                 isLight ? "" : "brightness-0 invert"
                             }`}

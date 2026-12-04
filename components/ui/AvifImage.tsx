@@ -15,7 +15,7 @@ export default function AvifImage({
     const [useAvif, setUseAvif] = useState(true);
 
     return (
-        <picture>
+        <picture className={props.fill ? "absolute inset-0" : undefined}>
             {useAvif && <source type="image/avif" srcSet={avifSrc} />}
             <ExportedImage
                 {...props}
