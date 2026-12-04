@@ -372,8 +372,10 @@ const heroButtons = [
 export default function HomePage({
     locale,
     beforeContacts,
+    previewScenarios = false,
 }: {
     locale: Locale;
+    previewScenarios?: boolean;
     beforeContacts?: React.ReactNode;
 }) {
     const copy = homeCopyByLocale[locale];
@@ -494,7 +496,21 @@ export default function HomePage({
                 <BookingFormMobile />
             </Suspense>
 
-            <SpecialOffersSection sales={AllSales[locale]} locale={locale} />
+            <SpecialOffersSection
+                sales={
+                    previewScenarios
+                        ? AllSales[locale].filter((sale) => !sale.scenario)
+                        : AllSales[locale]
+                }
+                locale={locale}
+            />
+            {previewScenarios && (
+                <SpecialOffersSection
+                    scenarios
+                    sales={AllSales[locale].filter((sale) => sale.scenario)}
+                    locale={locale}
+                />
+            )}
 
             <NewYearNightSection locale={locale} />
 

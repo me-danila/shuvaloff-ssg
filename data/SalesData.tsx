@@ -11,6 +11,13 @@ export type Sale = {
     imgUrl: string;
     mediaObjectPosition?: string;
     bookingUrl: string;
+    scenario?: {
+        season: string;
+        period?: string;
+        objectPosition: string;
+        panoramic?: boolean;
+        description: string;
+    };
     actionType?: "booking" | "details";
     /**
      * Второй, outline-CTA под кнопкой брони: ведет на страницу предложения.
@@ -50,6 +57,12 @@ export const AllSales: Record<Locale, Sale[]> = {
         },
         {
             title: "Графская зима",
+            scenario: {
+                season: "Зима",
+                objectPosition: "14% center",
+                period: "Декабрь — февраль",
+                description: "Согревающий отдых в графском особняке",
+            },
             subtitle: "Зимний сценарий отдыха в предновогодней атмосфере",
             imgUrl: "/images/counts-winter/hero.webp",
             bookingUrl: "/booking/?&be-offer=1007411",
@@ -80,6 +93,12 @@ export const AllSales: Record<Locale, Sale[]> = {
         // },
         {
             title: "Графский Петербург",
+            scenario: {
+                season: "Лето",
+                objectPosition: "50% center",
+                period: "Май — сентябрь",
+                description: "Аристократический сценарий с графским размахом",
+            },
             subtitle:
                 "Особый отдых в формате пышных аристократических традиций",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/04/Frame-3.png",
@@ -95,6 +114,12 @@ export const AllSales: Record<Locale, Sale[]> = {
         },
         {
             title: "ВАШ ВЫХОДНОЙ КАК ИСКУССТВО",
+            scenario: {
+                season: "Круглый год",
+                objectPosition: "18% center",
+                panoramic: true,
+                description: "Выходной день в дворянских традициях",
+            },
             subtitle:
                 "Особый формат, в котором выходной день становится церемонией",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/07/IMG_9164-2.jpg",
@@ -133,6 +158,12 @@ export const AllSales: Record<Locale, Sale[]> = {
         // },
         {
             title: "Графская осень",
+            scenario: {
+                season: "Осень",
+                objectPosition: "13% center",
+                period: "Сентябрь — ноябрь",
+                description: "Романтика осеннего Петербурга",
+            },
             subtitle:
                 "Атмосферный сценарий отдыха с аристократическими традициями",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/горизонталь-1.png",

@@ -72,9 +72,9 @@
     }
     .grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: 240px 328px 240px;
         grid-template-areas:
             "spa dashkova business count"
-            "pets dashkova facade count"
             "pets dashkova facade count"
             "breakfast dashkova wedding count";
     }

@@ -1,6 +1,10 @@
 "use client";
 
-import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+    ArrowLeftIcon,
+    ArrowRightIcon,
+    CalendarBlankIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { useRef } from "react";
 import Button from "@/components/ui/Button";
 import { FadeUp } from "@/components/ui/Motion";
@@ -30,14 +34,22 @@ const renderSaleSubtitle = (subtitle: string) => {
     return subtitle;
 };
 
+const cardHeading =
+    "font-history text-xl uppercase leading-tight xl:text-[21px]";
+const cardDescription = "mt-5 text-sm leading-6 xl:text-base";
+const cardButton = "xl:px-8 xl:py-3 xl:text-base";
+
 export default function SpecialOffersSection({
+    scenarios,
     sales,
     locale,
 }: {
+    scenarios?: boolean;
     sales: Sale[];
     locale: Locale;
 }) {
     const copy = sectionCopy[locale];
+    const arrowClass = `flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-stone-600 transition-colors duration-300 active:bg-[#5c1f26] active:text-white ${scenarios ? "bg-stone-100 hover:bg-stone-200" : "bg-white hover:bg-stone-100"}`;
     const trackRef = useRef<HTMLDivElement>(null);
     const activeIndexRef = useRef(0);
     const programmaticScrollRef = useRef(false);
@@ -114,10 +126,17 @@ export default function SpecialOffersSection({
     };
 
     return (
-        <section className="-mt-6 bg-[#ededeb] py-10 xl:py-16">
+        <section
+            id={scenarios ? "scenarios" : undefined}
+            className={`-mt-6 py-10 xl:py-16 ${scenarios ? "scroll-mt-16 xl:scroll-mt-36" : "bg-[#ededeb]"}`}
+        >
             <div className="mx-auto max-w-7xl px-6 xl:px-0">
                 <FadeUp>
-                    <h2 className="text-center text-[#3d2b22]">{copy.title}</h2>
+                    <h2 className="text-center text-[#3d2b22]">
+                        {scenarios
+                            ? "Атмосферные сценарии отдыха в особняке"
+                            : copy.title}
+                    </h2>
                 </FadeUp>
 
                 <div
@@ -132,12 +151,101 @@ export default function SpecialOffersSection({
                         const href = isExternal
                             ? sale.bookingUrl
                             : localizeHref(sale.bookingUrl, locale);
+                        if (scenarios && sale.scenario) {
+                            const { season, period, description } =
+                                sale.scenario;
+                            return (
+                                <article
+                                    key={sale.title}
+                                    className="relative isolate flex min-h-[480px] w-full shrink-0 snap-start flex-col items-start overflow-hidden rounded-[4px] bg-[#30251e] p-6 text-white sm:w-[calc((100%-1rem)/2)] xl:min-h-[510px] xl:w-[calc((100%-2rem)/3)]"
+                                >
+                                    <div
+                                        className={`absolute inset-x-0 top-0 -z-20 ${sale.scenario.panoramic ? "h-[74%]" : "h-full"}`}
+                                    >
+                                        {sale.scenario.panoramic && (
+                                            <Image
+                                                src={sale.imgUrl}
+                                                alt=""
+                                                fill
+                                                sizes="(min-width: 1280px) 416px, (min-width: 640px) 50vw, 100vw"
+                                                className="origin-top translate-y-8 -scale-y-100 object-cover"
+                                                style={{
+                                                    objectPosition:
+                                                        sale.scenario
+                                                            .objectPosition,
+                                                }}
+                                            />
+                                        )}
+                                        <Image
+                                            src={sale.imgUrl}
+                                            alt=""
+                                            fill
+                                            sizes="(min-width: 1280px) 416px, (min-width: 640px) 50vw, 100vw"
+                                            className={
+                                                sale.scenario.panoramic
+                                                    ? "translate-y-8 object-cover mask-b-from-70% mask-b-to-100%"
+                                                    : "object-cover"
+                                            }
+                                            style={{
+                                                objectPosition:
+                                                    sale.scenario
+                                                        .objectPosition,
+                                            }}
+                                        />
+                                    </div>
+                                    <div
+                                        aria-hidden="true"
+                                        className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/45 to-black/20"
+                                    />
+                                    <span className="mb-auto self-start rounded-lg bg-black/40 px-4 py-2 text-sm font-semibold backdrop-blur-sm">
+                                        {season}
+                                    </span>
+                                    <h3 className={`mt-12 ${cardHeading}`}>
+                                        {sale.title}
+                                    </h3>
+                                    <p className={cardDescription}>
+                                        {description}
+                                    </p>
+                                    {period && (
+                                        <p className="mt-4 flex items-center gap-2 text-xs font-normal">
+                                            <CalendarBlankIcon
+                                                className="shrink-0 translate-y-px"
+                                                size={16}
+                                                aria-hidden="true"
+                                            />
+                                            {period}
+                                        </p>
+                                    )}
+                                    <div className="mt-6 flex max-w-full gap-2 whitespace-nowrap [&>a]:px-2 min-[360px]:[&>a]:px-3 xl:[&>a]:px-6">
+                                        <Button
+                                            href={href}
+                                            size="xl"
+                                            className={cardButton}
+                                        >
+                                            {copy.book}
+                                        </Button>
+                                        {sale.detailsUrl && (
+                                            <Button
+                                                variant="primary-outline"
+                                                size="xl"
+                                                className={`border-white! text-white! ${cardButton}`}
+                                                href={sale.detailsUrl}
+                                            >
+                                                {copy.more}
+                                            </Button>
+                                        )}
+                                    </div>
+                                </article>
+                            );
+                        }
                         return (
                             <article
                                 key={sale.title}
                                 className="flex min-w-full snap-start flex-col overflow-hidden rounded-[4px] bg-white pb-7 text-center xl:min-w-[calc((100%-3rem)/4)]"
                             >
-                                <h3 className="flex h-[6.5rem] items-start justify-center px-4 py-5 font-history text-xl uppercase leading-tight text-[#372a24] xl:text-[21px]">
+                                <h3
+                                    className={`flex h-[6.5rem] items-start justify-center px-4 py-5 text-[#372a24] ${cardHeading}`}
+                                >
                                     <a
                                         href={href}
                                         target={
@@ -180,7 +288,9 @@ export default function SpecialOffersSection({
                                         }
                                     />
                                 </a>
-                                <p className="mt-5 flex-1 px-5 text-sm leading-6 text-[#372a24] xl:text-base">
+                                <p
+                                    className={`flex-1 px-5 text-[#372a24] ${cardDescription}`}
+                                >
                                     {renderSaleSubtitle(sale.subtitle)}
                                 </p>
                                 <div className="mt-6 flex flex-col items-center gap-2 px-5">
@@ -192,7 +302,7 @@ export default function SpecialOffersSection({
                                             )}
                                             variant="primary-outline"
                                             size="xl"
-                                            className="xl:px-8 xl:py-3 xl:text-base"
+                                            className={cardButton}
                                         >
                                             {copy.more}
                                         </Button>
@@ -204,7 +314,7 @@ export default function SpecialOffersSection({
                                         }
                                         variant={"primary"}
                                         size="xl"
-                                        className="xl:px-8 xl:py-3 xl:text-base"
+                                        className={cardButton}
                                     >
                                         {isDetails ? copy.more : copy.book}
                                     </Button>
@@ -217,17 +327,21 @@ export default function SpecialOffersSection({
                 <div className="mt-8 flex items-center justify-center gap-6 xl:mt-10">
                     <button
                         type="button"
-                        aria-label="Previous"
+                        aria-label={
+                            locale === "ru" ? "Предыдущая карточка" : "Previous"
+                        }
                         onClick={() => go(-1)}
-                        className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-white text-stone-600 transition-colors duration-300 hover:bg-stone-100 active:bg-[#5c1f26] active:text-white"
+                        className={arrowClass}
                     >
                         <ArrowLeftIcon size={20} weight="light" />
                     </button>
                     <button
                         type="button"
-                        aria-label="Next"
+                        aria-label={
+                            locale === "ru" ? "Следующая карточка" : "Next"
+                        }
                         onClick={() => go(1)}
-                        className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-white text-stone-600 transition-colors duration-300 hover:bg-stone-100 active:bg-[#5c1f26] active:text-white"
+                        className={arrowClass}
                     >
                         <ArrowRightIcon size={20} weight="light" />
                     </button>

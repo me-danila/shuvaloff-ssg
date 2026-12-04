@@ -11,7 +11,11 @@ export const metadata: Metadata = {
 export default function Page() {
     return (
         <div className="v2-fonts">
-            <HomePage locale="ru" beforeContacts={<ServiceGallery />} />
+            <HomePage
+                locale="ru"
+                previewScenarios
+                beforeContacts={<ServiceGallery />}
+            />
         </div>
     );
 }

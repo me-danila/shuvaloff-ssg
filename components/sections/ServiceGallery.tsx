@@ -7,15 +7,15 @@ import styles from "./ServiceGallery.module.css";
 
 const media = "/media/service-gallery";
 const tiles = [
-    { name: "spa", alt: "СПА в особняке Шувалова" },
-    { name: "pets", alt: "Гостья с собакой в особняке" },
-    { name: "breakfast", alt: "Сервировка графского завтрака" },
+    { name: "spa", alt: "Процедура ухода за лицом в спа особняка" },
+    { name: "pets", alt: "Гостья с пуделем за столом в особняке" },
+    { name: "breakfast", alt: "Сервированный стол с лилиями и десертами" },
     {
         name: "dashkova",
         alt: "Интерьер резиденции Дашковой",
         video: `${media}/dashkova.mp4`,
     },
-    { name: "business", alt: "Деловой гость в особняке" },
+    { name: "business", alt: "Гость работает с планшетом в номере" },
     {
         name: "facade",
         alt: "Исторический вид особняка Шувалова",
