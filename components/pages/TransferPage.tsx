@@ -14,6 +14,7 @@ type TransferCopy = {
     title: string;
     imageAlt: string;
     orderButton: string;
+    intro: string;
     description1: string;
     description2: string;
     description3: string;
@@ -28,8 +29,9 @@ const copyByLocale: Record<Locale, TransferCopy> = {
         title: "ТРАНСФЕР",
         imageAlt: "GAC M8 у заснеженного фасада особняка",
         orderButton: "ЗАКАЗАТЬ",
+        intro: "Трансфер премиум класса без ожиданий и суеты.",
         description1:
-            "Трансфер премиум класса без ожиданий и суеты.\nМы встретим вас в аэропорту или на вокзале, доставим в отель и обеспечим передвижение по Петербургу во время вашего отдыха.",
+            "Мы встретим вас в аэропорту или на вокзале, доставим в отель и обеспечим передвижение по Петербургу во время вашего отдыха.",
         description2:
             "Представительский GAC M8 — это сочетание статуса, комфорта и безопасности. Просторный салон с премиальной отделкой, кресла с функцией массажа и мягкая подвеска гарантируют приятную поездку даже после длительного перелета.",
         description3:
@@ -51,8 +53,9 @@ const copyByLocale: Record<Locale, TransferCopy> = {
         title: "TRANSFER",
         imageAlt: "GAC M8 outside the snow-covered mansion",
         orderButton: "ORDER",
+        intro: "A premium transfer with no waiting or hassle.",
         description1:
-            "A premium transfer with no waiting or hassle.\nWe’ll meet you at the airport or train station, take you to your hotel, and handle your transportation around St. Petersburg during your stay.",
+            "We’ll meet you at the airport or train station, take you to your hotel, and handle your transportation around St. Petersburg during your stay.",
         description2:
             "The GAC M8 combines prestige, comfort, and safety. A spacious interior with premium finishes, massage seats and a smooth ride ensure a pleasant ride even after a long flight.",
         description3:
@@ -186,7 +189,8 @@ export default function TransferPage({ locale }: { locale: Locale }) {
                     />
                 </FadeUp>
                 <FadeUp delay={0.1} className="flex flex-col gap-4">
-                    <p className="whitespace-pre-line">{copy.description1}</p>
+                    <p>{copy.intro}</p>
+                    <p>{copy.description1}</p>
                     <p>{copy.description2}</p>
                     <ul className="space-y-1 my-3">
                         {copy.items.map((item) => (
