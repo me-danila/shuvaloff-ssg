@@ -11,9 +11,9 @@ const tiles = [
     { name: "pets", alt: "Гостья с пуделем за столом в особняке" },
     { name: "breakfast", alt: "Сервированный стол с лилиями и десертами" },
     {
-        name: "dashkova",
-        alt: "Интерьер резиденции Дашковой",
-        video: `${media}/dashkova.mp4`,
+        name: "mansion",
+        alt: "Гостей встречают в особняке ACADEMIA Шувалова",
+        video: `${media}/mansion.mp4`,
     },
     { name: "business", alt: "Гость работает с планшетом в номере" },
     {
@@ -23,9 +23,9 @@ const tiles = [
     },
     { name: "wedding", alt: "Свадьба в особняке Шувалова" },
     {
-        name: "count",
-        alt: "Граф Шувалов встречает гостей",
-        video: `${media}/count.mp4`,
+        name: "tea",
+        alt: "Чайная церемония с десертами в особняке Шувалова",
+        video: `${media}/tea.mp4`,
     },
 ];
 
@@ -102,6 +102,7 @@ export default function ServiceGallery() {
                                 aria-label={alt}
                                 muted
                                 playsInline
+                                disablePictureInPicture
                                 loop
                                 preload="none"
                             />

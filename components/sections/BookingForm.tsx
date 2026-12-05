@@ -40,11 +40,16 @@ export default function BookingForm({ offer }: { offer?: string }) {
     const locale = useLocale();
     const t = COPY[locale] ?? COPY.ru;
     const containerRef = useRef<HTMLDivElement>(null);
+    const [mounted, setMounted] = useState(false);
     const [status, setStatus] = useState<Status>("loading");
 
     useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    useEffect(() => {
         const container = containerRef.current;
-        if (!container) return;
+        if (!mounted || !container) return;
 
         // Виджет мог уже отрисоваться до запуска эффекта:
         // defer-скрипт travelline.js или клиентская навигация.
@@ -95,7 +100,7 @@ export default function BookingForm({ offer }: { offer?: string }) {
             window.clearTimeout(timeoutId);
             observer.disconnect();
         };
-    }, []);
+    }, [mounted]);
 
     const handleRetry = () => {
         // Полная перезагрузка — самый надежный ретрай: внешний TL-загрузчик
@@ -110,17 +115,16 @@ export default function BookingForm({ offer }: { offer?: string }) {
             aria-busy={status === "loading"}
             suppressHydrationWarning
         >
-            {/* Точка монтирования TL — всегда в DOM, всегда пустая для загрузчика.
-                color-scheme у iframe: сайт объявляет `light`, документ TL — нет;
-                при темной теме ОС браузер из-за этого расхождения заливает
-                iframe непрозрачным темным фоном. `normal` убирает подложку. */}
-            <div
-                ref={containerRef}
-                id="tl-search-form"
-                data-offer={offer}
-                className="px-6 [&_iframe]:[color-scheme:normal]"
-                suppressHydrationWarning
-            />
+            {/* TravelLine получает контейнер после гидратации секции.
+                normal сохраняет прозрачный фон iframe при тёмной теме ОС. */}
+            {mounted && (
+                <div
+                    ref={containerRef}
+                    id="tl-search-form"
+                    data-offer={offer}
+                    className="px-6 [&_iframe]:[color-scheme:normal]"
+                />
+            )}
 
             {status === "loading" && (
                 <div

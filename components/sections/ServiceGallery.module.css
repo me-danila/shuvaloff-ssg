@@ -33,9 +33,9 @@
         "spa facade"
         "pets business"
         "pets business"
-        "pets dashkova"
-        "breakfast dashkova"
-        "breakfast dashkova";
+        "pets mansion"
+        "breakfast mansion"
+        "breakfast mansion";
 }
 .tile {
     position: relative;
@@ -47,6 +47,9 @@
     height: 100%;
     width: 100%;
     object-fit: cover;
+}
+.tile video {
+    pointer-events: none;
 }
 @media (max-width: 1199px) {
     .tile:nth-last-child(-n + 2) {
@@ -74,8 +77,8 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-template-rows: 240px 328px 240px;
         grid-template-areas:
-            "spa dashkova business count"
-            "pets dashkova facade count"
-            "breakfast dashkova wedding count";
+            "spa mansion business tea"
+            "pets mansion facade tea"
+            "breakfast mansion wedding tea";
     }
 }

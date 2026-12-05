@@ -12,6 +12,7 @@ import { buildWebPageSchema } from "@/lib/seo/schema";
 
 type TransferCopy = {
     title: string;
+    heroImageAlt: string;
     imageAlt: string;
     orderButton: string;
     intro: string;
@@ -27,6 +28,8 @@ type TransferCopy = {
 const copyByLocale: Record<Locale, TransferCopy> = {
     ru: {
         title: "ТРАНСФЕР",
+        heroImageAlt:
+            "Минивэн ACADEMIA на заснеженной набережной у разведённого моста",
         imageAlt: "GAC M8 у заснеженного фасада особняка",
         orderButton: "ЗАКАЗАТЬ",
         intro: "Трансфер премиум класса без ожиданий и суеты.",
@@ -51,6 +54,8 @@ const copyByLocale: Record<Locale, TransferCopy> = {
     },
     en: {
         title: "TRANSFER",
+        heroImageAlt:
+            "ACADEMIA minivan on a snowy embankment beside a raised drawbridge",
         imageAlt: "GAC M8 outside the snow-covered mansion",
         orderButton: "ORDER",
         intro: "A premium transfer with no waiting or hassle.",
@@ -161,11 +166,11 @@ export default function TransferPage({ locale }: { locale: Locale }) {
                 </StaggerContainer>
                 <FadeUp className="relative w-full h-72 md:h-90 xl:h-full overflow-hidden rounded-md">
                     <Image
-                        src={transferImage}
-                        alt={copy.imageAlt}
+                        src="/images/transfer-hero.webp"
+                        alt={copy.heroImageAlt}
                         fill
                         sizes="(max-width: 1200px) 100vw, 55vw"
-                        className="object-cover object-[75%_70%]"
+                        className="object-cover"
                         priority
                     />
                 </FadeUp>
