@@ -165,52 +165,69 @@ export function ServiceOrderProvider({
                         </p>
                     )}
                     <p className="mt-3 text-pretty text-sm/5">{copy.intro}</p>
-                    <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                        {contacts.map(({ title, href, icon }) => (
-                            <a
-                                key={href}
-                                href={href}
-                                target={
-                                    href.startsWith("tel:")
-                                        ? undefined
-                                        : "_blank"
-                                }
-                                rel="noopener noreferrer"
-                                className="relative flex min-h-14 items-center gap-3 rounded-md border border-neutral-300 p-2 transition-colors hover:border-black focus-visible:outline-black sm:flex-col sm:items-start sm:p-4"
-                            >
-                                <span
-                                    aria-hidden="true"
-                                    className="grid size-9 shrink-0 place-items-center text-black"
-                                >
-                                    {icon}
-                                </span>
-                                <span className="flex-1">
-                                    <strong className="block text-sm tracking-widest uppercase">
-                                        {title === "Phone"
-                                            ? copy.call
-                                            : title === "WhatsApp"
-                                              ? "WhatsApp*"
-                                              : title}
-                                    </strong>
-                                    <span className="block text-sm/5">
-                                        {title === "Phone"
-                                            ? copy.phone
-                                            : copy.message + title}
-                                    </span>
-                                </span>
-                                <ArrowRight
-                                    aria-hidden="true"
-                                    size={18}
-                                    className="mr-1 shrink-0 text-neutral-500 sm:absolute sm:top-6 sm:right-4"
-                                />
-                            </a>
-                        ))}
-                    </div>
-                    <p className="mt-5 text-xs/4 text-neutral-600">
-                        {copy.note}
-                    </p>
+                    <ServiceOrderContacts locale={locale} />
                 </div>
             </dialog>
         </ServiceOrderContext.Provider>
+    );
+}
+
+export function ServiceOrderContacts({
+    locale,
+    phoneCaption,
+    page = false,
+}: {
+    locale: HtmlLang;
+    phoneCaption?: string;
+    page?: boolean;
+}) {
+    const copy = serviceOrderCopy[locale];
+    return (
+        <>
+            <div
+                className={
+                    page
+                        ? "mt-6 grid auto-rows-fr gap-4 sm:grid-cols-2"
+                        : "mt-6 grid gap-2.5 sm:grid-cols-2"
+                }
+            >
+                {contacts.map(({ title, href, icon }) => (
+                    <a
+                        key={href}
+                        href={href}
+                        target={href.startsWith("tel:") ? undefined : "_blank"}
+                        rel="noopener noreferrer"
+                        className="relative flex min-h-14 items-center gap-3 rounded-md border border-neutral-300 p-2 transition-colors hover:border-black focus-visible:outline-black sm:flex-col sm:items-start sm:p-4"
+                    >
+                        <span
+                            aria-hidden="true"
+                            className="grid size-9 shrink-0 place-items-center text-black"
+                        >
+                            {icon}
+                        </span>
+                        <span className="flex-1">
+                            <strong className="block text-sm tracking-widest uppercase">
+                                {title === "Phone"
+                                    ? copy.call
+                                    : title === "WhatsApp"
+                                      ? "WhatsApp*"
+                                      : title}
+                            </strong>
+                            <span className="block text-sm/5">
+                                {title === "Phone"
+                                    ? (phoneCaption ?? copy.phone)
+                                    : copy.message + title}
+                            </span>
+                        </span>
+                        <ArrowRight
+                            aria-hidden="true"
+                            size={18}
+                            className="mr-1 shrink-0 text-neutral-500 sm:absolute sm:top-6 sm:right-4"
+                        />
+                    </a>
+                ))}
+            </div>
+            <p className="mt-5 text-xs/4 text-neutral-600">{copy.note}</p>
+        </>
     );
 }
