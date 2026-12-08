@@ -369,14 +369,55 @@ const heroButtons = [
     },
 ];
 
+function ImpressionsSection({
+    copy,
+    id,
+    wide = false,
+    children,
+}: {
+    copy: HomeCopy;
+    id?: string;
+    wide?: boolean;
+    children: React.ReactNode;
+}) {
+    return (
+        <section
+            id={id}
+            className={`scroll-mt-36 flex flex-col gap-3 w-full px-6 xl:mx-auto xl:px-0 xl:py-12 xl:text-center ${wide ? "max-w-[1920px]" : "xl:max-w-7xl"}`}
+        >
+            <FadeUp>
+                <h2>{copy.impressionsTitle}</h2>
+            </FadeUp>
+            <FadeUp delay={0.1}>
+                <p className="xl:max-w-4xl xl:mx-auto">
+                    {copy.impressionsTextTop}
+                </p>
+            </FadeUp>
+            <FadeUp delay={0.15}>
+                <p className="xl:max-w-4xl xl:mx-auto">
+                    {copy.impressionsTextTop2}
+                </p>
+            </FadeUp>
+            <FadeUp delay={0.2} className="my-2 xl:my-4">
+                {children}
+            </FadeUp>
+            <FadeUp delay={0.3}>
+                <p className="xl:max-w-4xl xl:mx-auto">
+                    {copy.impressionsTextBottom}
+                </p>
+            </FadeUp>
+        </section>
+    );
+}
+
 export default function HomePage({
     locale,
-    beforeContacts,
+    impressionsGrids,
     previewScenarios = false,
 }: {
     locale: Locale;
     previewScenarios?: boolean;
-    beforeContacts?: React.ReactNode;
+    impressionsGrids?: [React.ReactNode, React.ReactNode];
 }) {
     const copy = homeCopyByLocale[locale];
     const descriptionImages = descriptionImagesByLocale[locale];
@@ -745,29 +786,18 @@ export default function HomePage({
                     }))}
             />
 
-            <section className="flex flex-col gap-3 w-full px-6 xl:max-w-7xl xl:mx-auto xl:px-0 xl:py-12 xl:text-center">
-                <FadeUp>
-                    <h2>{copy.impressionsTitle}</h2>
-                </FadeUp>
-                <FadeUp delay={0.1}>
-                    <p className="xl:max-w-4xl xl:mx-auto">
-                        {copy.impressionsTextTop}
-                    </p>
-                </FadeUp>
-                <FadeUp delay={0.15}>
-                    <p className="xl:max-w-4xl xl:mx-auto">
-                        {copy.impressionsTextTop2}
-                    </p>
-                </FadeUp>
-                <FadeUp delay={0.2} className="my-2 xl:my-4">
-                    <ImpressionsGrid />
-                </FadeUp>
-                <FadeUp delay={0.3}>
-                    <p className="xl:max-w-4xl xl:mx-auto">
-                        {copy.impressionsTextBottom}
-                    </p>
-                </FadeUp>
-            </section>
+            <ImpressionsSection
+                copy={copy}
+                id={impressionsGrids && "atmosphere-1"}
+                wide={!!impressionsGrids}
+            >
+                {impressionsGrids?.[0] ?? <ImpressionsGrid />}
+            </ImpressionsSection>
+            {impressionsGrids && (
+                <ImpressionsSection copy={copy} id="atmosphere-2" wide>
+                    {impressionsGrids[1]}
+                </ImpressionsSection>
+            )}
             <section className="bg-[#ededeb] py-8 xl:py-16">
                 <FadeUp>
                     {/* Десктоп: единой строкой alistair */}
@@ -789,7 +819,6 @@ export default function HomePage({
             <div className="hidden xl:block">
                 <Divider />
             </div>
-            {beforeContacts}
             <ContactsSection />
             {WAU_PROMO_ENABLED && <WauPromoModal locale={locale} />}
         </main>

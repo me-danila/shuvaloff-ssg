@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Button from "@/components/ui/Button";
-import ServiceOrderButton from "@/components/ui/modals/ServiceOrderButton";
 import styles from "./ServiceGallery.module.css";
 
 const media = "/media/service-gallery";
@@ -29,11 +27,15 @@ const tiles = [
     },
 ];
 
-export default function ServiceGallery() {
-    const grid = useRef<HTMLDivElement>(null);
+export function ServiceGalleryGrid({
+    layout,
+}: {
+    layout: "portrait" | "square";
+}) {
+    const gallery = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const videos = grid.current?.querySelectorAll("video");
+        const videos = gallery.current?.querySelectorAll("video");
         if (!videos) return;
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const observer = new IntersectionObserver((entries) => {
@@ -61,45 +63,34 @@ export default function ServiceGallery() {
     }, []);
 
     return (
-        <section
-            id="service-gallery"
-            aria-labelledby="service-gallery-title"
-            className={styles.section}
-        >
-            <div className={styles.intro}>
-                <h2 id="service-gallery-title">
-                    Сервис, который становится главой вашей истории
-                </h2>
-                <div className={styles.copy}>
-                    <p>
-                        Каждый момент вашего пребывания — это маленькая история,
-                        наполненная вниманием, уютом и заботой.
-                    </p>
-                    <p>
-                        В ACADEMIA гостеприимство становится частью вашей
-                        истории. Мы знаем, что путешествие — это не только
-                        дорога, но и эмоции, которые остаются с вами надолго.
-                    </p>
-                </div>
-                <div className={styles.actions}>
-                    <ServiceOrderButton>Заказать услугу</ServiceOrderButton>
-                    <Button href="/services/" variant="primary-outline">
-                        Все услуги
-                    </Button>
-                </div>
-            </div>
-            <div className={styles.grid} ref={grid}>
-                {tiles.map(({ name, alt, video }) => (
+        <div ref={gallery} className={`${styles.grid} ${styles[layout]}`}>
+            {tiles.map(({ name, alt, video }) => {
+                let poster = name;
+                let source = video;
+                let description = alt;
+                if (name === "mansion") {
+                    poster =
+                        layout === "portrait" ? "mansion-lobby" : "passports";
+                    if (layout === "portrait")
+                        source = `${media}/mansion-lobby.mp4`;
+                }
+                if (layout === "portrait" && name === "tea") {
+                    source = undefined;
+                    poster = "guest-at-window";
+                    description = "Гостья раздвигает шторы у окна номера";
+                }
+                return (
                     <div
                         key={name}
                         className={styles.tile}
+                        data-tile={name}
                         style={{ gridArea: name }}
                     >
-                        {video ? (
+                        {source ? (
                             <video
-                                data-src={video}
-                                poster={`${media}/${name}.webp`}
-                                aria-label={alt}
+                                data-src={source}
+                                poster={`${media}/${poster}.webp`}
+                                aria-label={description}
                                 muted
                                 playsInline
                                 disablePictureInPicture
@@ -109,15 +100,15 @@ export default function ServiceGallery() {
                         ) : (
                             // biome-ignore lint/performance/noImgElement: pre-sized WebP artwork inside a fixed grid tile.
                             <img
-                                src={`${media}/${name}.webp`}
-                                alt={alt}
+                                src={`${media}/${poster}.webp`}
+                                alt={description}
                                 loading="lazy"
                                 decoding="async"
                             />
                         )}
                     </div>
-                ))}
-            </div>
-        </section>
+                );
+            })}
+        </div>
     );
 }

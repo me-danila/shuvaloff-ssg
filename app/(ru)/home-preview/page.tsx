@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/pages/HomePage";
-import ServiceGallery from "@/components/sections/ServiceGallery";
+import { ServiceGalleryGrid } from "@/components/sections/ServiceGallery";
 
 export const metadata: Metadata = {
     title: "Особняк Шувалова — тестовая главная",
@@ -14,7 +14,10 @@ export default function Page() {
             <HomePage
                 locale="ru"
                 previewScenarios
-                beforeContacts={<ServiceGallery />}
+                impressionsGrids={[
+                    <ServiceGalleryGrid key="portrait" layout="portrait" />,
+                    <ServiceGalleryGrid key="square" layout="square" />,
+                ]}
             />
         </div>
     );

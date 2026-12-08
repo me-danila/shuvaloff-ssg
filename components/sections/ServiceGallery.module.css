@@ -1,27 +1,3 @@
-.section {
-    display: grid;
-    gap: 32px;
-    scroll-margin-top: 6rem;
-}
-.intro {
-    display: grid;
-    gap: 16px;
-    width: 100%;
-    max-width: 56rem;
-    margin-inline: auto;
-    padding-inline: 24px;
-}
-.copy {
-    display: grid;
-    gap: 1em;
-    max-width: 36rem;
-}
-.actions {
-    display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-}
 .grid {
     display: grid;
     padding-inline: 8px;
@@ -35,50 +11,75 @@
         "pets business"
         "pets mansion"
         "breakfast mansion"
-        "breakfast mansion";
+        "breakfast mansion"
+        "wedding tea"
+        "wedding tea";
 }
 .tile {
     position: relative;
     overflow: hidden;
     border-radius: 8px;
 }
+.square {
+    grid-template-areas:
+        "spa pets"
+        "business tea"
+        "mansion mansion"
+        "facade wedding"
+        "breakfast breakfast";
+    grid-auto-rows: auto;
+}
+.square .tile {
+    aspect-ratio: 1;
+    min-width: 0;
+}
+.square [data-tile="breakfast"] {
+    aspect-ratio: 2;
+}
 .tile img,
 .tile video {
+    position: absolute;
+    inset: 0;
     height: 100%;
     width: 100%;
     object-fit: cover;
 }
+.portrait [data-tile="tea"] img {
+    object-position: center 18%;
+}
 .tile video {
     pointer-events: none;
 }
-@media (max-width: 1199px) {
-    .tile:nth-last-child(-n + 2) {
-        display: none;
-    }
-}
 @media (min-width: 536px) {
-    .intro {
-        justify-items: center;
-        text-align: center;
-    }
-    .actions {
-        flex-direction: row;
-    }
-    .grid {
+    .portrait {
         grid-auto-rows: 200px;
     }
 }
 @media (min-width: 1200px) {
-    .intro {
-        margin-block: 32px;
-        gap: 32px;
-    }
-    .grid {
+    .portrait {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-template-rows: 240px 328px 240px;
         grid-template-areas:
             "spa mansion business tea"
             "pets mansion facade tea"
             "breakfast mansion wedding tea";
+    }
+    .square {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: auto repeat(2, 1fr);
+        grid-template-areas:
+            "spa wedding business tea"
+            "pets facade mansion mansion"
+            "breakfast breakfast mansion mansion";
+    }
+    .square .tile {
+        aspect-ratio: auto;
+    }
+    .square [data-tile="facade"],
+    .square [data-tile="mansion"] {
+        aspect-ratio: 1;
+    }
+    .square [data-tile="spa"] {
+        aspect-ratio: 5 / 3;
     }
 }
