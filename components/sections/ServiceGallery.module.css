@@ -6,7 +6,7 @@
 }
 .wide {
     grid-template-areas:
-        "spa room-breakfast"
+        "spa guest-at-window"
         "pets wedding"
         "breakfast business"
         "mansion mansion";
@@ -50,6 +50,9 @@
     width: 100%;
     object-fit: cover;
 }
+.wide [data-tile="guest-at-window"] img {
+    object-position: center 18%;
+}
 .tile video {
     pointer-events: none;
 }
@@ -58,7 +61,7 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-template-rows: 240px 328px 240px;
         grid-template-areas:
-            "spa room-breakfast mansion mansion"
+            "spa guest-at-window mansion mansion"
             "pets wedding mansion mansion"
             "breakfast business mansion mansion";
     }
