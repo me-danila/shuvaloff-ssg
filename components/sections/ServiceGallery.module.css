@@ -2,18 +2,24 @@
     display: grid;
     padding-inline: 8px;
     gap: 8px;
-    grid-auto-rows: 80px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wide {
     grid-template-areas:
-        "spa facade"
-        "spa facade"
-        "pets business"
-        "pets business"
-        "pets mansion"
-        "breakfast mansion"
-        "breakfast mansion"
-        "wedding tea"
-        "wedding tea";
+        "spa room-breakfast"
+        "pets wedding"
+        "breakfast business"
+        "mansion mansion";
+}
+.wide [data-tile="spa"],
+.wide [data-tile="breakfast"] {
+    aspect-ratio: 5 / 3;
+}
+.wide [data-tile="pets"] {
+    aspect-ratio: 5 / 4;
+}
+.wide [data-tile="mansion"] {
+    aspect-ratio: 1;
 }
 .tile {
     position: relative;
@@ -44,25 +50,20 @@
     width: 100%;
     object-fit: cover;
 }
-.portrait [data-tile="tea"] img {
-    object-position: center 18%;
-}
 .tile video {
     pointer-events: none;
 }
-@media (min-width: 536px) {
-    .portrait {
-        grid-auto-rows: 200px;
-    }
-}
 @media (min-width: 1200px) {
-    .portrait {
+    .wide {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-template-rows: 240px 328px 240px;
         grid-template-areas:
-            "spa mansion business tea"
-            "pets mansion facade tea"
-            "breakfast mansion wedding tea";
+            "spa room-breakfast mansion mansion"
+            "pets wedding mansion mansion"
+            "breakfast business mansion mansion";
+    }
+    .wide [data-tile] {
+        aspect-ratio: auto;
     }
     .square {
         grid-template-columns: repeat(4, minmax(0, 1fr));

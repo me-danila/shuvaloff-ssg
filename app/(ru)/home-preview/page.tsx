@@ -15,7 +15,7 @@ export default function Page() {
                 locale="ru"
                 previewScenarios
                 impressionsGrids={[
-                    <ServiceGalleryGrid key="portrait" layout="portrait" />,
+                    <ServiceGalleryGrid key="wide" layout="wide" />,
                     <ServiceGalleryGrid key="square" layout="square" />,
                 ]}
             />

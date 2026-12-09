@@ -4,22 +4,44 @@ import { useEffect, useRef } from "react";
 import styles from "./ServiceGallery.module.css";
 
 const media = "/media/service-gallery";
-const tiles = [
+const leftColumn = [
     { name: "spa", alt: "Процедура ухода за лицом в спа особняка" },
     { name: "pets", alt: "Гостья с пуделем за столом в особняке" },
     { name: "breakfast", alt: "Сервированный стол с лилиями и десертами" },
+];
+const business = {
+    name: "business",
+    alt: "Гость работает с планшетом в номере",
+};
+const wedding = { name: "wedding", alt: "Свадьба в особняке Шувалова" };
+const mansion = {
+    name: "mansion",
+    alt: "Гостей встречают в особняке ACADEMIA Шувалова",
+};
+
+type Tile = { name: string; alt: string; poster?: string; video?: string };
+
+const wideTiles: Tile[] = [
+    ...leftColumn,
+    { name: "room-breakfast", alt: "Гостья с графским завтраком в постели" },
+    wedding,
+    business,
     {
-        name: "mansion",
-        alt: "Гостей встречают в особняке ACADEMIA Шувалова",
-        video: `${media}/mansion.mp4`,
+        ...mansion,
+        poster: "mansion-lobby",
+        video: `${media}/mansion-arrival.mp4`,
     },
-    { name: "business", alt: "Гость работает с планшетом в номере" },
+];
+const squareTiles: Tile[] = [
+    ...leftColumn,
+    { ...mansion, poster: "passports", video: `${media}/mansion.mp4` },
+    business,
     {
         name: "facade",
         alt: "Исторический вид особняка Шувалова",
         video: "https://static.academia.spb.ru/video/shuvaloff-historic-view.mp4",
     },
-    { name: "wedding", alt: "Свадьба в особняке Шувалова" },
+    wedding,
     {
         name: "tea",
         alt: "Чайная церемония с десертами в особняке Шувалова",
@@ -27,11 +49,7 @@ const tiles = [
     },
 ];
 
-export function ServiceGalleryGrid({
-    layout,
-}: {
-    layout: "portrait" | "square";
-}) {
+export function ServiceGalleryGrid({ layout }: { layout: "wide" | "square" }) {
     const gallery = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -64,33 +82,19 @@ export function ServiceGalleryGrid({
 
     return (
         <div ref={gallery} className={`${styles.grid} ${styles[layout]}`}>
-            {tiles.map(({ name, alt, video }) => {
-                let poster = name;
-                let source = video;
-                let description = alt;
-                if (name === "mansion") {
-                    poster =
-                        layout === "portrait" ? "mansion-lobby" : "passports";
-                    if (layout === "portrait")
-                        source = `${media}/mansion-lobby.mp4`;
-                }
-                if (layout === "portrait" && name === "tea") {
-                    source = undefined;
-                    poster = "guest-at-window";
-                    description = "Гостья раздвигает шторы у окна номера";
-                }
-                return (
+            {(layout === "wide" ? wideTiles : squareTiles).map(
+                ({ name, alt, poster = name, video }) => (
                     <div
                         key={name}
                         className={styles.tile}
                         data-tile={name}
                         style={{ gridArea: name }}
                     >
-                        {source ? (
+                        {video ? (
                             <video
-                                data-src={source}
+                                data-src={video}
                                 poster={`${media}/${poster}.webp`}
-                                aria-label={description}
+                                aria-label={alt}
                                 muted
                                 playsInline
                                 disablePictureInPicture
@@ -101,14 +105,14 @@ export function ServiceGalleryGrid({
                             // biome-ignore lint/performance/noImgElement: pre-sized WebP artwork inside a fixed grid tile.
                             <img
                                 src={`${media}/${poster}.webp`}
-                                alt={description}
+                                alt={alt}
                                 loading="lazy"
                                 decoding="async"
                             />
                         )}
                     </div>
-                );
-            })}
+                ),
+            )}
         </div>
     );
 }
