@@ -23,7 +23,11 @@ type Tile = { name: string; alt: string; poster?: string; video?: string };
 
 const wideTiles: Tile[] = [
     ...leftColumn,
-    { name: "guest-at-window", alt: "Гостья открывает шторы в номере" },
+    {
+        name: "guest-at-window",
+        poster: "guest-breakfast-pair",
+        alt: "Гостья у окна и сервированный завтрак в её номере",
+    },
     wedding,
     business,
     {

@@ -50,24 +50,24 @@
     width: 100%;
     object-fit: cover;
 }
-.wide [data-tile="guest-at-window"] img {
-    object-position: center 18%;
-}
 .tile video {
     pointer-events: none;
 }
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
     .wide {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-rows: 240px 328px 240px;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.6fr);
+        height: min(calc(67.3333vw + 16px), 824px);
+        grid-template-rows: 30fr 41fr 30fr;
         grid-template-areas:
-            "spa guest-at-window mansion mansion"
-            "pets wedding mansion mansion"
-            "breakfast business mansion mansion";
+            "spa guest-at-window mansion"
+            "pets wedding mansion"
+            "breakfast business mansion";
     }
     .wide [data-tile] {
         aspect-ratio: auto;
     }
+}
+@media (min-width: 1200px) {
     .square {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-template-rows: auto repeat(2, 1fr);
