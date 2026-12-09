@@ -15,7 +15,7 @@ export type Sale = {
         season: string;
         period?: string;
         objectPosition: string;
-        panoramic?: boolean;
+        imgUrl?: string;
         description: string;
     };
     actionType?: "booking" | "details";
@@ -60,7 +60,7 @@ export const AllSales: Record<Locale, Sale[]> = {
             scenario: {
                 season: "Зима",
                 objectPosition: "14% center",
-                period: "Декабрь — февраль",
+                period: "декабрь — февраль",
                 description: "Согревающий отдых в графском особняке",
             },
             subtitle: "Зимний сценарий отдыха в предновогодней атмосфере",
@@ -96,7 +96,7 @@ export const AllSales: Record<Locale, Sale[]> = {
             scenario: {
                 season: "Лето",
                 objectPosition: "50% center",
-                period: "Май — сентябрь",
+                period: "май — сентябрь",
                 description: "Аристократический сценарий с графским размахом",
             },
             subtitle:
@@ -116,8 +116,8 @@ export const AllSales: Record<Locale, Sale[]> = {
             title: "ВАШ ВЫХОДНОЙ КАК ИСКУССТВО",
             scenario: {
                 season: "Круглый год",
-                objectPosition: "18% center",
-                panoramic: true,
+                objectPosition: "center",
+                imgUrl: "/images/weekend-as-art.webp",
                 description: "Выходной день в дворянских традициях",
             },
             subtitle:
@@ -161,7 +161,7 @@ export const AllSales: Record<Locale, Sale[]> = {
             scenario: {
                 season: "Осень",
                 objectPosition: "13% center",
-                period: "Сентябрь — ноябрь",
+                period: "сентябрь — ноябрь",
                 description: "Романтика осеннего Петербурга",
             },
             subtitle:

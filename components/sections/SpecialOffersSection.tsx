@@ -49,7 +49,8 @@ export default function SpecialOffersSection({
     locale: Locale;
 }) {
     const copy = sectionCopy[locale];
-    const arrowClass = `flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-stone-600 transition-colors duration-300 active:bg-[#5c1f26] active:text-white ${scenarios ? "bg-stone-100 hover:bg-stone-200" : "bg-white hover:bg-stone-100"}`;
+    const arrowClass =
+        "flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-stone-600 transition-colors duration-300 active:bg-[#5c1f26] active:text-white bg-white hover:bg-stone-100";
     const trackRef = useRef<HTMLDivElement>(null);
     const activeIndexRef = useRef(0);
     const programmaticScrollRef = useRef(false);
@@ -128,7 +129,7 @@ export default function SpecialOffersSection({
     return (
         <section
             id={scenarios ? "scenarios" : undefined}
-            className={`-mt-6 py-10 xl:py-16 ${scenarios ? "scroll-mt-16 xl:scroll-mt-36" : "bg-[#ededeb]"}`}
+            className={`-mt-6 bg-[#ededeb] py-10 xl:py-16 ${scenarios ? "scroll-mt-16 xl:scroll-mt-36" : ""}`}
         >
             <div className="mx-auto max-w-7xl px-6 xl:px-0">
                 <FadeUp>
@@ -137,6 +138,14 @@ export default function SpecialOffersSection({
                             ? "Атмосферные сценарии отдыха в особняке"
                             : copy.title}
                     </h2>
+                    {scenarios && (
+                        <p className="mx-auto mt-4 max-w-3xl text-center text-[#372a24]">
+                            Мы продумали все детали: от гастрономического
+                            путешествия сквозь время до возможности замедлиться,
+                            отдохнуть от суеты и услышать настоящий голос города
+                            вне времени.
+                        </p>
+                    )}
                 </FadeUp>
 
                 <div
@@ -151,97 +160,21 @@ export default function SpecialOffersSection({
                         const href = isExternal
                             ? sale.bookingUrl
                             : localizeHref(sale.bookingUrl, locale);
-                        if (scenarios && sale.scenario) {
-                            const { season, period, description } =
-                                sale.scenario;
-                            return (
-                                <article
-                                    key={sale.title}
-                                    className="relative isolate flex min-h-[480px] w-full shrink-0 snap-start flex-col items-start overflow-hidden rounded-[4px] bg-[#30251e] p-6 text-white sm:w-[calc((100%-1rem)/2)] xl:min-h-[510px] xl:w-[calc((100%-2rem)/3)]"
-                                >
-                                    <div
-                                        className={`absolute inset-x-0 top-0 -z-20 ${sale.scenario.panoramic ? "h-[74%]" : "h-full"}`}
-                                    >
-                                        {sale.scenario.panoramic && (
-                                            <Image
-                                                src={sale.imgUrl}
-                                                alt=""
-                                                fill
-                                                sizes="(min-width: 1280px) 416px, (min-width: 640px) 50vw, 100vw"
-                                                className="origin-top translate-y-8 -scale-y-100 object-cover"
-                                                style={{
-                                                    objectPosition:
-                                                        sale.scenario
-                                                            .objectPosition,
-                                                }}
-                                            />
-                                        )}
-                                        <Image
-                                            src={sale.imgUrl}
-                                            alt=""
-                                            fill
-                                            sizes="(min-width: 1280px) 416px, (min-width: 640px) 50vw, 100vw"
-                                            className={
-                                                sale.scenario.panoramic
-                                                    ? "translate-y-8 object-cover mask-b-from-70% mask-b-to-100%"
-                                                    : "object-cover"
-                                            }
-                                            style={{
-                                                objectPosition:
-                                                    sale.scenario
-                                                        .objectPosition,
-                                            }}
-                                        />
-                                    </div>
-                                    <div
-                                        aria-hidden="true"
-                                        className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/45 to-black/20"
-                                    />
-                                    <span className="mb-auto self-start rounded-lg bg-black/40 px-4 py-2 text-sm font-semibold backdrop-blur-sm">
-                                        {season}
-                                    </span>
-                                    <h3 className={`mt-12 ${cardHeading}`}>
-                                        {sale.title}
-                                    </h3>
-                                    <p className={cardDescription}>
-                                        {description}
-                                    </p>
-                                    {period && (
-                                        <p className="mt-4 flex items-center gap-2 text-xs font-normal">
-                                            <CalendarBlankIcon
-                                                className="shrink-0 translate-y-px"
-                                                size={16}
-                                                aria-hidden="true"
-                                            />
-                                            {period}
-                                        </p>
-                                    )}
-                                    <div className="mt-6 flex max-w-full gap-2 whitespace-nowrap [&>a]:px-2 min-[360px]:[&>a]:px-3 xl:[&>a]:px-6">
-                                        <Button
-                                            href={href}
-                                            size="xl"
-                                            className={cardButton}
-                                        >
-                                            {copy.book}
-                                        </Button>
-                                        {sale.detailsUrl && (
-                                            <Button
-                                                variant="primary-outline"
-                                                size="xl"
-                                                className={`border-white! text-white! ${cardButton}`}
-                                                href={sale.detailsUrl}
-                                            >
-                                                {copy.more}
-                                            </Button>
-                                        )}
-                                    </div>
-                                </article>
-                            );
-                        }
+                        const scenario = scenarios ? sale.scenario : undefined;
+                        const detailsButton = sale.detailsUrl ? (
+                            <Button
+                                href={localizeHref(sale.detailsUrl, locale)}
+                                variant="primary-outline"
+                                size="xl"
+                                className={cardButton}
+                            >
+                                {copy.more}
+                            </Button>
+                        ) : null;
                         return (
                             <article
                                 key={sale.title}
-                                className="flex min-w-full snap-start flex-col overflow-hidden rounded-[4px] bg-white pb-7 text-center xl:min-w-[calc((100%-3rem)/4)]"
+                                className={`flex snap-start flex-col overflow-hidden rounded-[4px] bg-white pb-7 text-center ${scenario ? "w-full shrink-0 sm:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)]" : "min-w-full xl:min-w-[calc((100%-3rem)/4)]"}`}
                             >
                                 <h3
                                     className={`flex h-[6.5rem] items-start justify-center px-4 py-5 text-[#372a24] ${cardHeading}`}
@@ -273,40 +206,46 @@ export default function SpecialOffersSection({
                                     className="relative block aspect-[16/11] w-full overflow-hidden"
                                 >
                                     <Image
-                                        src={sale.imgUrl}
+                                        src={scenario?.imgUrl ?? sale.imgUrl}
                                         alt={sale.title}
                                         fill
-                                        sizes="(max-width: 1200px) 90vw, 25vw"
-                                        className="object-cover"
-                                        style={
-                                            sale.mediaObjectPosition
-                                                ? {
-                                                      objectPosition:
-                                                          sale.mediaObjectPosition,
-                                                  }
-                                                : undefined
+                                        sizes={
+                                            scenario
+                                                ? "(min-width: 1280px) 416px, (min-width: 640px) 50vw, 100vw"
+                                                : "(max-width: 1200px) 90vw, 25vw"
                                         }
+                                        className="object-cover"
+                                        style={{
+                                            objectPosition:
+                                                scenario?.objectPosition ??
+                                                sale.mediaObjectPosition,
+                                        }}
                                     />
+                                    {scenario && (
+                                        <span className="absolute left-3 top-3 rounded-md bg-white px-3 py-1 text-sm leading-6 text-brand-brown xl:text-base">
+                                            {scenario.season}
+                                        </span>
+                                    )}
                                 </a>
                                 <p
                                     className={`flex-1 px-5 text-[#372a24] ${cardDescription}`}
                                 >
-                                    {renderSaleSubtitle(sale.subtitle)}
+                                    {scenario?.description ??
+                                        renderSaleSubtitle(sale.subtitle)}
                                 </p>
-                                <div className="mt-6 flex flex-col items-center gap-2 px-5">
-                                    {sale.detailsUrl ? (
-                                        <Button
-                                            href={localizeHref(
-                                                sale.detailsUrl,
-                                                locale,
-                                            )}
-                                            variant="primary-outline"
-                                            size="xl"
-                                            className={cardButton}
-                                        >
-                                            {copy.more}
-                                        </Button>
-                                    ) : null}
+                                {scenario?.period && (
+                                    <p className="mt-2 flex items-center justify-center gap-2 text-sm text-brand-brown">
+                                        <CalendarBlankIcon
+                                            size={16}
+                                            aria-hidden="true"
+                                        />
+                                        {scenario.period}
+                                    </p>
+                                )}
+                                <div
+                                    className={`mt-6 flex items-center gap-2 ${scenario ? "justify-center px-2 [&>a]:px-2 xl:[&>a]:px-6" : "flex-col px-5"}`}
+                                >
+                                    {!scenario && detailsButton}
                                     <Button
                                         href={href}
                                         target={
@@ -318,6 +257,7 @@ export default function SpecialOffersSection({
                                     >
                                         {isDetails ? copy.more : copy.book}
                                     </Button>
+                                    {scenario && detailsButton}
                                 </div>
                             </article>
                         );
