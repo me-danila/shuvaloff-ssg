@@ -422,6 +422,7 @@ const MOBILE_LANG_MENU_ID = "header-mobile-languages";
  */
 const FIXED_HEADER_PATHS = new Set([
     "/",
+    "/home-preview",
     "/wedding",
     "/spasibo_wedding",
     "/events",
