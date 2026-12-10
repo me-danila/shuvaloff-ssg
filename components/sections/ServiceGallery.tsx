@@ -4,56 +4,26 @@ import { useEffect, useRef } from "react";
 import styles from "./ServiceGallery.module.css";
 
 const media = "/media/service-gallery";
-const leftColumn = [
+type Tile = { name: string; alt: string; poster?: string; video?: string };
+const tiles: Tile[] = [
     { name: "spa", alt: "Процедура ухода за лицом в спа особняка" },
     { name: "pets", alt: "Гостья с пуделем за столом в особняке" },
     { name: "breakfast", alt: "Сервированный стол с лилиями и десертами" },
-];
-const business = {
-    name: "business",
-    alt: "Гость работает с планшетом в номере",
-};
-const wedding = { name: "wedding", alt: "Свадьба в особняке Шувалова" };
-const mansion = {
-    name: "mansion",
-    alt: "Гостей встречают в особняке ACADEMIA Шувалова",
-};
-
-type Tile = { name: string; alt: string; poster?: string; video?: string };
-
-const wideTiles: Tile[] = [
-    ...leftColumn,
     {
-        name: "guest-at-window",
-        poster: "guest-breakfast-pair",
-        alt: "Гостья у окна и сервированный завтрак в её номере",
+        name: "breakfast-curtains",
+        alt: "Гостья открывает шторы в номере с накрытым к завтраку столом",
     },
-    wedding,
-    business,
+    { name: "wedding", alt: "Свадьба в особняке Шувалова" },
+    { name: "business", alt: "Гость работает с планшетом в номере" },
     {
-        ...mansion,
+        name: "mansion",
+        alt: "Гостей встречают в особняке ACADEMIA Шувалова",
         poster: "mansion-lobby",
         video: `${media}/mansion-arrival.mp4`,
     },
 ];
-const squareTiles: Tile[] = [
-    ...leftColumn,
-    { ...mansion, poster: "passports", video: `${media}/mansion.mp4` },
-    business,
-    {
-        name: "facade",
-        alt: "Исторический вид особняка Шувалова",
-        video: "https://static.academia.spb.ru/video/shuvaloff-historic-view.mp4",
-    },
-    wedding,
-    {
-        name: "tea",
-        alt: "Чайная церемония с десертами в особняке Шувалова",
-        video: `${media}/tea.mp4`,
-    },
-];
 
-export function ServiceGalleryGrid({ layout }: { layout: "wide" | "square" }) {
+export function ServiceGalleryGrid() {
     const gallery = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -85,38 +55,36 @@ export function ServiceGalleryGrid({ layout }: { layout: "wide" | "square" }) {
     }, []);
 
     return (
-        <div ref={gallery} className={`${styles.grid} ${styles[layout]}`}>
-            {(layout === "wide" ? wideTiles : squareTiles).map(
-                ({ name, alt, poster = name, video }) => (
-                    <div
-                        key={name}
-                        className={styles.tile}
-                        data-tile={name}
-                        style={{ gridArea: name }}
-                    >
-                        {video ? (
-                            <video
-                                data-src={video}
-                                poster={`${media}/${poster}.webp`}
-                                aria-label={alt}
-                                muted
-                                playsInline
-                                disablePictureInPicture
-                                loop
-                                preload="none"
-                            />
-                        ) : (
-                            // biome-ignore lint/performance/noImgElement: pre-sized WebP artwork inside a fixed grid tile.
-                            <img
-                                src={`${media}/${poster}.webp`}
-                                alt={alt}
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        )}
-                    </div>
-                ),
-            )}
+        <div id="service-gallery" ref={gallery} className={styles.grid}>
+            {tiles.map(({ name, alt, poster = name, video }) => (
+                <div
+                    key={name}
+                    className={styles.tile}
+                    data-tile={name}
+                    style={{ gridArea: name }}
+                >
+                    {video ? (
+                        <video
+                            data-src={video}
+                            poster={`${media}/${poster}.webp`}
+                            aria-label={alt}
+                            muted
+                            playsInline
+                            disablePictureInPicture
+                            loop
+                            preload="none"
+                        />
+                    ) : (
+                        // biome-ignore lint/performance/noImgElement: pre-sized WebP artwork inside a fixed grid tile.
+                        <img
+                            src={`${media}/${poster}.webp`}
+                            alt={alt}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    )}
+                </div>
+            ))}
         </div>
     );
 }

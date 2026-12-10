@@ -3,44 +3,26 @@
     padding-inline: 8px;
     gap: 8px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.wide {
     grid-template-areas:
-        "spa guest-at-window"
+        "spa breakfast-curtains"
         "pets wedding"
         "breakfast business"
         "mansion mansion";
 }
-.wide [data-tile="spa"],
-.wide [data-tile="breakfast"] {
+.grid [data-tile="spa"],
+.grid [data-tile="breakfast"] {
     aspect-ratio: 5 / 3;
 }
-.wide [data-tile="pets"] {
+.grid [data-tile="pets"] {
     aspect-ratio: 5 / 4;
 }
-.wide [data-tile="mansion"] {
+.grid [data-tile="mansion"] {
     aspect-ratio: 1;
 }
 .tile {
     position: relative;
     overflow: hidden;
     border-radius: 8px;
-}
-.square {
-    grid-template-areas:
-        "spa pets"
-        "business tea"
-        "mansion mansion"
-        "facade wedding"
-        "breakfast breakfast";
-    grid-auto-rows: auto;
-}
-.square .tile {
-    aspect-ratio: 1;
-    min-width: 0;
-}
-.square [data-tile="breakfast"] {
-    aspect-ratio: 2;
 }
 .tile img,
 .tile video {
@@ -54,36 +36,16 @@
     pointer-events: none;
 }
 @media (min-width: 768px) {
-    .wide {
+    .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.6fr);
         height: min(calc(67.3333vw + 16px), 824px);
-        grid-template-rows: 30fr 41fr 30fr;
+        grid-template-rows: 1fr 1.1fr 1fr;
         grid-template-areas:
-            "spa guest-at-window mansion"
+            "spa breakfast-curtains mansion"
             "pets wedding mansion"
             "breakfast business mansion";
     }
-    .wide [data-tile] {
+    .grid [data-tile] {
         aspect-ratio: auto;
-    }
-}
-@media (min-width: 1200px) {
-    .square {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-rows: auto repeat(2, 1fr);
-        grid-template-areas:
-            "spa wedding business tea"
-            "pets facade mansion mansion"
-            "breakfast breakfast mansion mansion";
-    }
-    .square .tile {
-        aspect-ratio: auto;
-    }
-    .square [data-tile="facade"],
-    .square [data-tile="mansion"] {
-        aspect-ratio: 1;
-    }
-    .square [data-tile="spa"] {
-        aspect-ratio: 5 / 3;
     }
 }

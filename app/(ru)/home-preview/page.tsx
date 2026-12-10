@@ -14,10 +14,7 @@ export default function Page() {
             <HomePage
                 locale="ru"
                 previewScenarios
-                impressionsGrids={[
-                    <ServiceGalleryGrid key="wide" layout="wide" />,
-                    <ServiceGalleryGrid key="square" layout="square" />,
-                ]}
+                impressionsGrid={<ServiceGalleryGrid />}
             />
         </div>
     );

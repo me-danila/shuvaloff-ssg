@@ -412,12 +412,12 @@ function ImpressionsSection({
 
 export default function HomePage({
     locale,
-    impressionsGrids,
+    impressionsGrid,
     previewScenarios = false,
 }: {
     locale: Locale;
     previewScenarios?: boolean;
-    impressionsGrids?: [React.ReactNode, React.ReactNode];
+    impressionsGrid?: React.ReactElement;
 }) {
     const copy = homeCopyByLocale[locale];
     const descriptionImages = descriptionImagesByLocale[locale];
@@ -788,16 +788,11 @@ export default function HomePage({
 
             <ImpressionsSection
                 copy={copy}
-                id={impressionsGrids && "atmosphere-1"}
-                wide={!!impressionsGrids}
+                id={impressionsGrid && "atmosphere"}
+                wide={!!impressionsGrid}
             >
-                {impressionsGrids?.[0] ?? <ImpressionsGrid />}
+                {impressionsGrid ?? <ImpressionsGrid />}
             </ImpressionsSection>
-            {impressionsGrids && (
-                <ImpressionsSection copy={copy} id="atmosphere-2" wide>
-                    {impressionsGrids[1]}
-                </ImpressionsSection>
-            )}
             <section className="bg-[#ededeb] py-8 xl:py-16">
                 <FadeUp>
                     {/* Десктоп: единой строкой alistair */}
