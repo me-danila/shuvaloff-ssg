@@ -58,3 +58,6 @@ server/module-price-load/cron.log
 .agents/skills/
 skills-lock.json
 /public/**/nextImageExportOptimizer/
+
+# Vendor browser bundle copied for dev and static export
+/public/scripts/price-autoload.js

@@ -271,9 +271,10 @@ cache. OpenLiteSpeed maps `/module-price-load/cache/` to the shared cache direct
 PHP code and `api.json` remain outside the web root. Do not replace the server's
 integration script with the legacy Beget script from the repository.
 
-The client script `assets/public/price-autoload.js`, injected by
+The dev and build commands copy the vendor browser bundle to
+`public/scripts/price-autoload.js`. The client script, injected by
 `components/sections/RoomCategoriesSection.tsx`, fetches the JSON and fills the
-`data-module-price-load-*` spans. Check with `bun run check:prices`.
+`data-module-price-load-*` spans. Run `bun run check:prices` to check the published script and price cache.
 The cron log is `/opt/module-price-load/shuvaloff/cron.log` on `al.spb`.
 
 **Docker (not the production path):** `Dockerfile` builds with Bun and serves

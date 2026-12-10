@@ -3,8 +3,9 @@
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "dev": "next dev",
-        "build": "next build && next-image-export-optimizer && node scripts/fix-locale-lang.mjs",
+        "prices:assets": "cp server/module-price-load/assets/public/price-autoload.js public/scripts/price-autoload.js",
+        "dev": "bun run prices:assets && next dev",
+        "build": "bun run prices:assets && next build && next-image-export-optimizer && node scripts/fix-locale-lang.mjs",
         "start": "next start",
         "test": "bun test",
         "lint": "biome check",

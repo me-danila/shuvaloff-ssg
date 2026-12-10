@@ -13,6 +13,16 @@ const fail = (msg) => {
     process.exit(1);
 };
 
+const scriptURL = new URL("/scripts/price-autoload.js", ORIGIN);
+const script = await fetch(scriptURL, { cache: "no-store" });
+if (
+    !script.ok ||
+    !script.headers.get("content-type")?.includes("javascript") ||
+    !(await script.text()).includes("window.setLoadedPrices")
+) {
+    fail(`Скрипт вывода цен недоступен: ${scriptURL} (HTTP ${script.status})`);
+}
+
 const res = await fetch(URL_PRICES, { cache: "no-store" });
 if (!res.ok) fail(`${URL_PRICES} отдаёт ${res.status}`);
 

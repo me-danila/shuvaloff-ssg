@@ -12,7 +12,7 @@ import { localizeHref } from "@/lib/i18n/routing";
 import { useLocale } from "@/lib/i18n/useLocale";
 
 // Метод модуля module-price-load, который расставляет цены по data-атрибутам.
-// Определяется скриптом /module-price-load/assets/public/price-autoload.js.
+// Определяется скриптом /scripts/price-autoload.js.
 declare global {
     interface Window {
         setLoadedPrices?: (selector?: string) => void;
@@ -23,9 +23,8 @@ declare global {
 // относятся к одному отелю; room-type берется из bookingUrl (?be-room=<id>).
 const HOTEL_ID = "41018";
 
-// Путь к скрипту вывода цен. На проде отдается отдельно деплоящейся папкой
-// module-price-load/ в корне сайта; локально — из public/ этого репозитория.
-const PRICE_SCRIPT_SRC = "/module-price-load/assets/public/price-autoload.js";
+// Клиентский скрипт входит в сборку сайта. Кэш цен публикует cron отдельно.
+const PRICE_SCRIPT_SRC = "/scripts/price-autoload.js";
 
 const roomTypeId = (bookingUrl: string): string | null =>
     new URLSearchParams(bookingUrl.split("?")[1] ?? "").get("be-room");
@@ -270,7 +269,7 @@ export default function RoomCategoriesSection({
                                             data-атрибутам; «от» и «₽ / ночь» —
                                             соседние узлы, их скрипт не трогает. */}
                                         {roomId && (
-                                            <span className="flex items-center gap-1 whitespace-nowrap text-sm text-[#372a24] xl:text-base">
+                                            <span className="flex items-center gap-1 whitespace-nowrap text-sm text-[#372a24] has-[[data-module-price-load-currency]:empty]:hidden xl:text-base">
                                                 <span className="opacity-70">
                                                     {copy.from}
                                                 </span>
