@@ -413,10 +413,8 @@ function ImpressionsSection({
 export default function HomePage({
     locale,
     impressionsGrid,
-    previewScenarios = false,
 }: {
     locale: Locale;
-    previewScenarios?: boolean;
     impressionsGrid?: React.ReactElement;
 }) {
     const copy = homeCopyByLocale[locale];
@@ -537,21 +535,7 @@ export default function HomePage({
                 <BookingFormMobile />
             </Suspense>
 
-            <SpecialOffersSection
-                sales={
-                    previewScenarios
-                        ? AllSales[locale].filter((sale) => !sale.scenario)
-                        : AllSales[locale]
-                }
-                locale={locale}
-            />
-            {previewScenarios && (
-                <SpecialOffersSection
-                    scenarios
-                    sales={AllSales[locale].filter((sale) => sale.scenario)}
-                    locale={locale}
-                />
-            )}
+            <SpecialOffersSection sales={AllSales[locale]} locale={locale} />
 
             <NewYearNightSection locale={locale} />
 
