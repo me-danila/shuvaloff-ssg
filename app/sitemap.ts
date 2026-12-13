@@ -5,7 +5,7 @@ import { LANDING_DICTIONARIES } from "@/data/landing";
 import { AllRooms } from "@/data/RoomsData";
 import { AllServices } from "@/data/ServicesData";
 import { getAllPosts } from "@/lib/blog";
-import { LANDING_PATHS } from "@/lib/i18n/routing";
+import { CONTACT_PATHS, LANDING_PATHS } from "@/lib/i18n/routing";
 import { getAbsoluteUrl } from "@/lib/seo/site";
 
 export const dynamic = "force-static";
@@ -152,6 +152,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...posts.map((post) => ({
             url: getAbsoluteUrl(`/blog/${post.slug}/`, "ru"),
             lastModified: new Date(post.dateModified ?? post.datePublished),
+            changeFrequency: "monthly" as const,
+            priority: 0.7,
+        })),
+        ...Object.values(CONTACT_PATHS).map((path) => ({
+            url: getAbsoluteUrl(path),
             changeFrequency: "monthly" as const,
             priority: 0.7,
         })),

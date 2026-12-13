@@ -34,6 +34,9 @@ export const HOTEL_GEO = {
 
 // Image URLs already published on the site, reused as the Hotel/landmark
 // `image` array: home hero frames + the two historical suites' hero photos.
+export const HOTEL_FACADE_IMAGE =
+    "https://academia.spb.ru/wp-content/uploads/2026/06/ChatGPT-Image-28-%D0%BC%D0%B0%D1%8F-2026-%D0%B3.-15_43_59-1-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg";
+
 export const HOTEL_IMAGES = [
     DEFAULT_OG_IMAGE,
     "https://academia.spb.ru/wp-content/uploads/2026/04/Frame-1.png",

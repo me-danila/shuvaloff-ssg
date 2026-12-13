@@ -7,10 +7,7 @@ import LandingScenarios from "@/components/landing/LandingScenarios";
 import LandingServices from "@/components/landing/LandingServices";
 import HeroFullscreen from "@/components/sections/HeroFullscreen";
 import type { LandingDictionary } from "@/data/landing";
-
-/** Кадр первого экрана — тот же, что в hero главной. */
-const HERO_IMAGE =
-    "https://academia.spb.ru/wp-content/uploads/2026/06/ChatGPT-Image-28-%D0%BC%D0%B0%D1%8F-2026-%D0%B3.-15_43_59-1-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg";
+import { HOTEL_FACADE_IMAGE } from "@/lib/seo/site";
 
 /**
  * Тело лендинга. Секции из ТЗ собираются здесь по порядку; каждая читает
@@ -23,7 +20,7 @@ export default function LandingPage({ dict }: { dict: LandingDictionary }) {
             <HeroFullscreen
                 title={dict.hero.title}
                 caption={dict.hero.subtitle}
-                image={{ src: HERO_IMAGE, alt: dict.hero.title }}
+                image={{ src: HOTEL_FACADE_IMAGE, alt: dict.hero.title }}
                 withBookingForm
                 tightTitle
                 // Десктоп: название над вывеской «Отель ACADEMIA Особняк

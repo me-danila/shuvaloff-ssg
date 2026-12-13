@@ -2,6 +2,7 @@ import type { Icon } from "@phosphor-icons/react/dist/lib/types";
 import {
     EnvelopeIcon,
     MapPinIcon,
+    PhoneIcon,
     WhatsappLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { LANDING_WHATSAPP } from "@/components/landing/constants";
@@ -33,7 +34,9 @@ const YANDEX_MAPS_URL =
 export default function LandingContacts({
     dict,
     locale,
+    standalone = false,
 }: {
+    standalone?: boolean;
     dict: LandingDictionary["contacts"];
     locale: LandingLocale;
 }) {
@@ -61,6 +64,15 @@ export default function LandingContacts({
         },
     ];
 
+    if (standalone) {
+        contacts.splice(1, 0, {
+            href: HOTEL_CONTACTS.telephoneHref,
+            label: HOTEL_CONTACTS.telephoneDisplay,
+            Icon: PhoneIcon,
+            itemProp: "telephone",
+        });
+    }
+
     return (
         <section
             id="contacts"
@@ -79,9 +91,13 @@ export default function LandingContacts({
                 />
 
                 <div className="mx-6 my-4 flex flex-col gap-2 xl:mx-0 xl:my-8 xl:min-w-84">
-                    <FadeUp>
+                    {standalone ? (
                         <h2>{dict.title}</h2>
-                    </FadeUp>
+                    ) : (
+                        <FadeUp>
+                            <h2>{dict.title}</h2>
+                        </FadeUp>
+                    )}
                     <p className="my-2">{dict.subtitle}</p>
                     {contacts.map(
                         ({

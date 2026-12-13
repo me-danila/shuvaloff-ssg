@@ -61,7 +61,8 @@ export const AllSales: Record<Locale, Sale[]> = {
                 season: "Зима",
                 objectPosition: "14% center",
                 period: "декабрь — февраль",
-                description: "Согревающий отдых в графском особняке",
+                description:
+                    "Согревающий сценарий отдыха на 2 дня в предновогодней атмосфере",
             },
             subtitle: "Зимний сценарий отдыха в предновогодней атмосфере",
             imgUrl: "/images/counts-winter/hero.webp",
@@ -97,7 +98,8 @@ export const AllSales: Record<Locale, Sale[]> = {
                 season: "Лето",
                 objectPosition: "50% center",
                 period: "май — сентябрь",
-                description: "Аристократический сценарий с графским размахом",
+                description:
+                    "Аристократический сценарий отдыха на 3 дня с графским размахом",
             },
             subtitle:
                 "Особый отдых в формате пышных аристократических традиций",
@@ -118,7 +120,8 @@ export const AllSales: Record<Locale, Sale[]> = {
                 season: "Круглый год",
                 objectPosition: "center",
                 imgUrl: "/images/weekend-as-art.webp",
-                description: "Выходной день в дворянских традициях",
+                description:
+                    "Воскресный день, вдохновленный традициями дворянских домов",
             },
             subtitle:
                 "Особый формат, в котором выходной день становится церемонией",
@@ -162,7 +165,7 @@ export const AllSales: Record<Locale, Sale[]> = {
                 season: "Осень",
                 objectPosition: "13% center",
                 period: "сентябрь — ноябрь",
-                description: "Романтика осеннего Петербурга",
+                description: "Сценарий отдыха на 2 дня в осеннем Петербурге",
             },
             subtitle:
                 "Атмосферный сценарий отдыха с аристократическими традициями",

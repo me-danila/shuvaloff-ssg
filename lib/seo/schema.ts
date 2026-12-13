@@ -1,6 +1,7 @@
+import { CONTACTS_COPY } from "@/data/contacts";
 import type { Room } from "@/data/RoomsData";
 import type { Service } from "@/data/ServicesData";
-import type { Locale } from "@/lib/i18n/routing";
+import { CONTACT_PATHS, type HtmlLang, type Locale } from "@/lib/i18n/routing";
 import {
     BOOKING_URL,
     DEFAULT_OG_IMAGE,
@@ -43,6 +44,31 @@ const getAddress = (locale: Locale) => ({
 const getHotelId = () => `${SITE_URL}#hotel`;
 const getWebsiteId = () => `${SITE_URL}#website`;
 const getOrganizationId = () => `${SITE_URL}#organization`;
+
+export function buildContactPageSchema(locale: HtmlLang) {
+    const url = getAbsoluteUrl(CONTACT_PATHS[locale]);
+    const { title, description } = CONTACTS_COPY[locale];
+    return {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        inLanguage: locale,
+        isPartOf: { "@id": getWebsiteId() },
+        mainEntity: {
+            "@type": "Hotel",
+            "@id": getHotelId(),
+            name: getSiteName(locale === "ru" ? "ru" : "en"),
+            address: getAddress(locale === "ru" ? "ru" : "en"),
+            telephone: HOTEL_CONTACTS.telephone,
+            email: HOTEL_CONTACTS.email,
+            hasMap: HOTEL_MAP_URL,
+            image: HOTEL_IMAGES,
+        },
+    };
+}
 
 export const buildSiteSchema = (locale: Locale) => ({
     "@context": "https://schema.org",

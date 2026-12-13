@@ -5,6 +5,7 @@ import {
     BookingFormDesktop,
     BookingFormMobile,
 } from "@/components/sections/BookingFormResponsive";
+import { HOTEL_FACADE_IMAGE } from "@/lib/seo/site";
 
 const ContactsSection = dynamic(
     () => import("@/components/sections/ContactsSection"),
@@ -480,7 +481,7 @@ export default function HomePage({
                         ожиданием гидратации. Fade сохранен для не-LCP элементов. */}
                     <div className="absolute inset-0 h-full w-full">
                         <Image
-                            src="https://academia.spb.ru/wp-content/uploads/2026/06/ChatGPT-Image-28-%D0%BC%D0%B0%D1%8F-2026-%D0%B3.-15_43_59-1-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg"
+                            src={HOTEL_FACADE_IMAGE}
                             alt="ACADEMIA Особняк Шувалова"
                             fill
                             priority

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { CONTACTS_COPY } from "@/data/contacts";
 import type { LandingLocale, Locale } from "@/lib/i18n/routing";
 import {
+    CONTACT_PATHS,
+    type HtmlLang,
     hasEnglishVersion,
     LANDING_LOCALES,
     LANDING_PATHS,
@@ -206,3 +209,35 @@ export const buildLandingMetadata = ({
         },
     };
 };
+
+export function buildContactsMetadata(locale: HtmlLang): Metadata {
+    const { title, description } = CONTACTS_COPY[locale];
+    const canonical = CONTACT_PATHS[locale];
+    const metadata =
+        locale === "ru" || locale === "en"
+            ? buildPageMetadata({
+                  locale,
+                  path: CONTACT_PATHS.ru,
+                  title,
+                  description,
+              })
+            : buildLandingMetadata({ locale, title, description });
+
+    return {
+        ...metadata,
+        alternates: {
+            canonical,
+            languages: { ...CONTACT_PATHS, "x-default": CONTACT_PATHS.ru },
+        },
+        openGraph: {
+            ...metadata.openGraph,
+            url: getAbsoluteUrl(canonical),
+            alternateLocale: Object.entries({
+                ru: "ru_RU",
+                ...LANDING_OG_LOCALE,
+            })
+                .filter(([lang]) => lang !== locale)
+                .map(([, code]) => code),
+        },
+    };
+}

@@ -27,6 +27,13 @@ export const LANDING_PATHS: Record<LandingLocale, string> = {
 /** Язык документа: всё, что может стоять в `<html lang>`. */
 export type HtmlLang = Locale | LandingOnlyLocale;
 
+export const CONTACT_PATHS = {
+    ru: "/contacts/",
+    ...Object.fromEntries(
+        LANDING_LOCALES.map((lang) => [lang, `/${lang}/contacts/`]),
+    ),
+} as Record<HtmlLang, string>;
+
 export const isLandingOnlyLocale = (
     value: string,
 ): value is LandingOnlyLocale =>
