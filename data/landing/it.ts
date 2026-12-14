@@ -25,6 +25,7 @@ export const it: LandingDictionary = {
             { label: "Camere" },
             { label: "Storia" },
             { label: "Offerte" },
+            { label: "Esperienze" },
             { footerLabel: "Assistenza per il visto" },
         ]),
     },

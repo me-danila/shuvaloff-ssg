@@ -25,6 +25,7 @@ export const es: LandingDictionary = {
             { label: "Habitaciones" },
             { label: "Historia" },
             { label: "Ofertas" },
+            { label: "Experiencias" },
             { footerLabel: "Asistencia para la tramitación de visados" },
         ]),
     },

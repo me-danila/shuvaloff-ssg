@@ -25,6 +25,7 @@ export const en: LandingDictionary = {
             { label: "Rooms", href: "#rooms" },
             { label: "History", href: "#history" },
             { label: "Offers", href: "#offers" },
+            { label: "Experiences", href: "#scenarios" },
             // В хедере — «Visa support» на всех языках (по ТЗ), в футере —
             // перевод (footerLabel).
             { label: "Visa support", href: VISA_FORM_URL },

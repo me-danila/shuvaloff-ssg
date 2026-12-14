@@ -127,7 +127,7 @@ export default function LandingHeader({ dict }: { dict: LandingDictionary }) {
                         aria-label={dict.ui.navLabel}
                         className="hidden lg:block"
                     >
-                        <ul className="flex items-center gap-10">
+                        <ul className="flex items-center gap-4 xl:gap-8">
                             {dict.ui.nav.map((item) => (
                                 <li key={item.href}>
                                     <LandingNavLink

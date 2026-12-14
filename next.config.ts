@@ -6,12 +6,19 @@ const nextConfig: NextConfig = {
     ...(process.env.NODE_ENV === "development"
         ? {
               async rewrites() {
-                  return Object.entries(DEVELOPMENT_MEDIA_ORIGINS).map(
-                      ([key, origin]) => ({
-                          source: `/__preview-media/${key}/:path*`,
-                          destination: `${origin}/:path*`,
-                      }),
-                  );
+                  return [
+                      {
+                          source: "/module-price-load/cache/price.json",
+                          destination:
+                              "https://academia-shuvaloff.ru/module-price-load/cache/price.json",
+                      },
+                      ...Object.entries(DEVELOPMENT_MEDIA_ORIGINS).map(
+                          ([key, origin]) => ({
+                              source: `/__preview-media/${key}/:path*`,
+                              destination: `${origin}/:path*`,
+                          }),
+                      ),
+                  ];
               },
           }
         : { output: "export" }),

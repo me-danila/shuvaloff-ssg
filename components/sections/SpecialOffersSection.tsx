@@ -11,14 +11,26 @@ import { FadeUp } from "@/components/ui/Motion";
 import Image from "@/components/ui/OptimizedImage";
 import type { Sale } from "@/data/SalesData";
 import { type Locale, localizeHref } from "@/lib/i18n/routing";
+import { nbsp } from "@/lib/typography";
 
 const sectionCopy = {
     ru: {
         title: "Специальные предложения",
+        scenariosTitle: nbsp("Атмосферные сценарии отдыха в особняке"),
+        scenariosIntro: nbsp(
+            "Мы продумали все детали: от гастрономического путешествия сквозь время до возможности замедлиться, отдохнуть от суеты и услышать настоящий голос города вне\u00A0времени.",
+        ),
         book: "Забронировать",
         more: "Подробнее",
     },
-    en: { title: "Special Offers", book: "Book now", more: "Details" },
+    en: {
+        title: "Special Offers",
+        scenariosTitle: "Ways to experience the mansion",
+        scenariosIntro:
+            "We’ve thought of every detail, from a culinary journey through time to a chance to slow down, leave the bustle behind and hear the timeless voice of the city.",
+        book: "Book now",
+        more: "Details",
+    },
 } as const;
 
 const renderSaleSubtitle = (subtitle: string) => {
@@ -49,6 +61,7 @@ export default function SpecialOffersSection({
     locale: Locale;
 }) {
     const copy = sectionCopy[locale];
+    const displayText = (text: string) => (locale === "ru" ? nbsp(text) : text);
     const arrowClass =
         "flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-stone-600 transition-colors duration-300 active:bg-[#5c1f26] active:text-white bg-white hover:bg-stone-100";
     const trackRef = useRef<HTMLDivElement>(null);
@@ -129,21 +142,16 @@ export default function SpecialOffersSection({
     return (
         <section
             id={scenarios ? "scenarios" : undefined}
-            className={`-mt-6 bg-[#ededeb] py-10 xl:py-16 ${scenarios ? "scroll-mt-16 xl:scroll-mt-36" : ""}`}
+            className={`-mt-6 bg-[#ededeb] pb-10 xl:pb-16 ${scenarios ? "scroll-mt-16 pt-4 xl:scroll-mt-36 xl:pt-6" : "pt-10 xl:pt-16"}`}
         >
             <div className="mx-auto max-w-7xl px-6 xl:px-0">
                 <FadeUp>
                     <h2 className="text-center text-[#3d2b22]">
-                        {scenarios
-                            ? "Атмосферные сценарии отдыха в особняке"
-                            : copy.title}
+                        {scenarios ? copy.scenariosTitle : copy.title}
                     </h2>
                     {scenarios && (
                         <p className="mx-auto mt-4 max-w-3xl text-center text-[#372a24]">
-                            Мы продумали все детали: от гастрономического
-                            путешествия сквозь время до возможности замедлиться,
-                            отдохнуть от суеты и услышать настоящий голос города
-                            вне времени.
+                            {copy.scenariosIntro}
                         </p>
                     )}
                 </FadeUp>
@@ -189,9 +197,11 @@ export default function SpecialOffersSection({
                                                 ? "noopener noreferrer"
                                                 : undefined
                                         }
-                                        className="transition-colors hover:text-brand-red"
+                                        className={`transition-colors hover:text-brand-red ${scenario ? "text-balance" : ""}`}
                                     >
-                                        {sale.title}
+                                        {scenario
+                                            ? displayText(sale.title)
+                                            : sale.title}
                                     </a>
                                 </h3>
                                 <a
@@ -228,10 +238,11 @@ export default function SpecialOffersSection({
                                     )}
                                 </a>
                                 <p
-                                    className={`flex-1 px-5 text-[#372a24] ${cardDescription}`}
+                                    className={`flex-1 px-5 text-[#372a24] ${cardDescription} ${scenario ? "text-balance" : ""}`}
                                 >
-                                    {scenario?.description ??
-                                        renderSaleSubtitle(sale.subtitle)}
+                                    {scenario
+                                        ? displayText(scenario.description)
+                                        : renderSaleSubtitle(sale.subtitle)}
                                 </p>
                                 {scenario?.period && (
                                     <p className="mt-2 flex items-center justify-center gap-2 text-sm text-brand-brown">
@@ -239,7 +250,7 @@ export default function SpecialOffersSection({
                                             size={16}
                                             aria-hidden="true"
                                         />
-                                        {scenario.period}
+                                        {displayText(scenario.period)}
                                     </p>
                                 )}
                                 <div

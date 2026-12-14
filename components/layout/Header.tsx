@@ -93,6 +93,7 @@ const navItemsByLocale: Record<Locale, NavItem[]> = {
                 { label: "Категории номеров", href: "/rooms/" },
                 { label: "Исторические люксы", href: "/rooms/historical/" },
                 { label: "Специальные предложения", href: "/sales/" },
+                { label: "Сценарии отдыха", href: "/#scenarios" },
                 { label: "Программа привилегий", href: "/rewards/" },
                 { label: "Реферальная программа", href: "/rewards/referral/" },
                 { label: "Консьерж-сервис", href: "/services/concierge/" },
@@ -147,6 +148,7 @@ const navItemsByLocale: Record<Locale, NavItem[]> = {
                 { label: "Room categories", href: "/rooms/" },
                 { label: "Historical suites", href: "/rooms/historical/" },
                 { label: "Special offers", href: "/sales/" },
+                { label: "Stay experiences", href: "/#scenarios" },
                 { label: "Rewards program", href: "/rewards/" },
                 { label: "Referral programm", href: "/rewards/referral/" },
                 { label: "Concierge service", href: "/services/concierge/" },
@@ -221,6 +223,7 @@ const homeNavItemsByLocale: Record<Locale, NavItem[]> = {
             href: "/sales/",
             submenu: [
                 { label: "Акции", href: "/sales/" },
+                { label: "Сценарии отдыха", href: "/#scenarios" },
                 { label: "Мероприятия", href: "/events/" },
                 { label: "Реферальная программа", href: "/rewards/referral/" },
                 {
@@ -287,6 +290,7 @@ const homeNavItemsByLocale: Record<Locale, NavItem[]> = {
             href: "/sales/",
             submenu: [
                 { label: "Offers", href: "/sales/" },
+                { label: "Stay experiences", href: "/#scenarios" },
                 { label: "Events", href: "/events/" },
                 { label: "Referral program", href: "/rewards/referral/" },
                 {
@@ -422,7 +426,6 @@ const MOBILE_LANG_MENU_ID = "header-mobile-languages";
  */
 const FIXED_HEADER_PATHS = new Set([
     "/",
-    "/home-preview",
     "/wedding",
     "/spasibo_wedding",
     "/events",

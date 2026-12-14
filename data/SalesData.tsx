@@ -205,6 +205,13 @@ export const AllSales: Record<Locale, Sale[]> = {
         },
         {
             title: "Count's Winter",
+            scenario: {
+                season: "Winter",
+                objectPosition: "14% center",
+                period: "December – February",
+                description:
+                    "A cosy two-day winter stay filled with the festive spirit of New Year",
+            },
             subtitle: "A winter getaway in the festive run-up to New Year",
             imgUrl: "/images/counts-winter/hero.webp",
             bookingUrl: "/booking/?&be-offer=1007411",
@@ -236,6 +243,13 @@ export const AllSales: Record<Locale, Sale[]> = {
         // },
         {
             title: "Aristocratic St. Petersburg",
+            scenario: {
+                season: "Summer",
+                objectPosition: "50% center",
+                period: "May – September",
+                description:
+                    "Three days in St Petersburg in the grand tradition of the aristocracy",
+            },
             subtitle:
                 "A unique getaway steeped in opulent aristocratic traditions",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/04/Frame-3.png",
@@ -251,6 +265,13 @@ export const AllSales: Record<Locale, Sale[]> = {
         },
         {
             title: "YOUR WEEKEND AS ART",
+            scenario: {
+                season: "Year-round",
+                objectPosition: "center",
+                imgUrl: "/images/weekend-as-art.webp",
+                description:
+                    "A Sunday inspired by the traditions of noble households",
+            },
             subtitle: "A special format where your weekend becomes a ceremony",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/07/IMG_9164-2.jpg",
             bookingUrl: "/booking/?&be-offer=804866",
@@ -288,6 +309,12 @@ export const AllSales: Record<Locale, Sale[]> = {
         // },
         {
             title: "Count's Autumn",
+            scenario: {
+                season: "Autumn",
+                objectPosition: "13% center",
+                period: "September – November",
+                description: "A two-day autumn escape in St Petersburg",
+            },
             subtitle:
                 "An atmospheric getaway scripted around aristocratic traditions",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/горизонталь-1.png",

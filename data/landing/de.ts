@@ -25,6 +25,7 @@ export const de: LandingDictionary = {
             { label: "Zimmer" },
             { label: "Geschichte" },
             { label: "Angebote" },
+            { label: "Erlebnisse" },
             { footerLabel: "Unterstützung bei der Visumbeantragung" },
         ]),
     },

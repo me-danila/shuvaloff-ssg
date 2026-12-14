@@ -25,7 +25,10 @@ export default function LandingScenarios({
     const sales = new Map(AllSales.en.map((sale) => [sale.bookingUrl, sale]));
 
     return (
-        <section className="bg-white py-10 xl:py-16">
+        <section
+            id="scenarios"
+            className="scroll-mt-16 bg-white py-10 xl:py-16"
+        >
             <div className="mx-auto max-w-7xl xl:px-0">
                 <FadeUp>
                     <h2 className="px-6 text-center text-[#3d2b22]">
