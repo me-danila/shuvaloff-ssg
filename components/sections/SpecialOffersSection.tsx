@@ -48,7 +48,7 @@ const renderSaleSubtitle = (subtitle: string) => {
 
 const cardHeading =
     "font-history text-xl uppercase leading-tight xl:text-[21px]";
-const cardDescription = "text-sm leading-6 xl:text-base";
+const cardDescription = "mt-5 text-sm leading-6 xl:text-base";
 const cardButton = "xl:px-8 xl:py-3 xl:text-base";
 
 export default function SpecialOffersSection({
@@ -182,10 +182,10 @@ export default function SpecialOffersSection({
                         return (
                             <article
                                 key={sale.title}
-                                className={`flex snap-start flex-col overflow-hidden rounded-[4px] bg-white text-center ${scenario ? "pb-4 w-full shrink-0 sm:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)]" : "pb-7 min-w-full xl:min-w-[calc((100%-3rem)/4)]"}`}
+                                className={`flex snap-start flex-col overflow-hidden rounded-[4px] bg-white pb-7 text-center ${scenario ? "w-full shrink-0 sm:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)]" : "min-w-full xl:min-w-[calc((100%-3rem)/4)]"}`}
                             >
                                 <h3
-                                    className={`flex justify-center px-4 text-[#372a24] ${cardHeading} ${scenario ? "min-h-18 items-start py-2" : "h-[6.5rem] items-start py-5"}`}
+                                    className={`flex h-[6.5rem] items-start justify-center px-4 py-5 text-[#372a24] ${cardHeading}`}
                                 >
                                     <a
                                         href={href}
@@ -213,7 +213,7 @@ export default function SpecialOffersSection({
                                             : undefined
                                     }
                                     aria-label={sale.title}
-                                    className="relative block aspect-[16/11] w-full overflow-hidden"
+                                    className={`relative block aspect-[16/11] w-full overflow-hidden ${scenario ? "xl:max-h-[max(10rem,calc(100vh-36rem))]" : ""}`}
                                 >
                                     <Image
                                         src={scenario?.imgUrl ?? sale.imgUrl}
@@ -238,7 +238,7 @@ export default function SpecialOffersSection({
                                     )}
                                 </a>
                                 <p
-                                    className={`flex-1 px-5 text-[#372a24] ${cardDescription} ${scenario ? "mt-3 text-balance" : "mt-5"}`}
+                                    className={`flex-1 px-5 text-[#372a24] ${cardDescription} ${scenario ? "text-balance" : ""}`}
                                 >
                                     {scenario
                                         ? displayText(scenario.description)
@@ -254,7 +254,7 @@ export default function SpecialOffersSection({
                                     </p>
                                 )}
                                 <div
-                                    className={`flex items-center gap-2 ${scenario ? "mt-3 justify-center px-2 [&>a]:px-2 xl:[&>a]:px-6" : "mt-6 flex-col px-5"}`}
+                                    className={`mt-6 flex items-center gap-2 ${scenario ? "justify-center px-2 [&>a]:px-2 xl:[&>a]:px-6" : "flex-col px-5"}`}
                                 >
                                     {!scenario && detailsButton}
                                     <Button
@@ -275,9 +275,7 @@ export default function SpecialOffersSection({
                     })}
                 </div>
 
-                <div
-                    className={`flex items-center justify-center gap-6 ${scenarios ? "mt-3" : "mt-8 xl:mt-10"}`}
-                >
+                <div className="mt-8 flex items-center justify-center gap-6 xl:mt-10">
                     <button
                         type="button"
                         aria-label={
