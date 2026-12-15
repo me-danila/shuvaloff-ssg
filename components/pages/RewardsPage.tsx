@@ -6,6 +6,7 @@ import AcademiaRewards, {
     formatPoints,
     restaurantGroups,
     restaurantRewards,
+    restaurantSignup,
 } from "@/components/ui/AcademiaRewards";
 import Button from "@/components/ui/Button";
 import Divider from "@/components/ui/Divider";
@@ -23,6 +24,8 @@ type RewardsCopy = {
     registerParagraph: string;
     restaurantTitle: string;
     restaurantIntro: string;
+    restaurantRate: string;
+    restaurantDescription: string;
     automatic: string;
     onRegistration: string;
     registerLabel: string;
@@ -55,7 +58,10 @@ const copyByLocale: Record<Locale, RewardsCopy> = {
             "а с первой ночи начинается ваш путь к высококлассному уровню гостеприимства: чем больше путешествуете с ACADEMIA, тем больше внимания и приятных открытий ждет вас в каждом отеле нашей сети.",
         restaurantTitle: "Бонусы в ресторанах ACADEMIA",
         restaurantIntro:
-            "Оплачивайте баллами до 30% счёта в любом ресторане ACADEMIA. 1 балл = 1 ₽.",
+            "Оплачивайте баллами до 30% счета в любом ресторане ACADEMIA.",
+        restaurantRate: "1 балл = 1 ₽",
+        restaurantDescription:
+            "Откройте для себя мир гастрономии ACADEMIA и дополните ваш отдых классической кухней в графском особняке, французским акцентом в брассери или итальянским аккордом с видом на Фонтанку.",
         automatic: "Автоматически",
         onRegistration: "При регистрации",
         registerLabel: "ЗАРЕГИСТРИРОВАТЬСЯ",
@@ -85,7 +91,10 @@ const copyByLocale: Record<Locale, RewardsCopy> = {
             "and from the very first night your path to premium hospitality begins: the more you travel with ACADEMIA, the more attention and delightful discoveries await you at every hotel in our collection.",
         restaurantTitle: "ACADEMIA restaurant rewards",
         restaurantIntro:
-            "Pay up to 30% of your bill with points at any ACADEMIA restaurant. 1 point = ₽1.",
+            "Pay up to 30% of your bill with points at any ACADEMIA restaurant.",
+        restaurantRate: "1 point = ₽1",
+        restaurantDescription:
+            "Discover ACADEMIA dining during your stay. Enjoy classic cuisine in a count’s mansion, a taste of France at our brasserie or Italian flavours overlooking the Fontanka River.",
         automatic: "Automatically",
         onRegistration: "On registration",
         registerLabel: "REGISTER",
@@ -164,11 +173,18 @@ export default function RewardsPage({
             <DarkHeroSection
                 locale={locale}
                 imageMobile={{
-                    src: "https://academia.spb.ru/wp-content/uploads/2026/03/4-1.png",
+                    unoptimized: restaurantPreview || undefined,
+                    src: restaurantPreview
+                        ? "/images/rewards-mobile.webp"
+                        : "https://academia.spb.ru/wp-content/uploads/2026/03/4-1.png",
                     alt: "ACADEMIA REWARDS",
                 }}
                 image={{
-                    src: "https://academia.spb.ru/wp-content/uploads/2026/03/d32fcd65cc116fb595757b63897e833e4ed4caf6.png",
+                    position: restaurantPreview ? "70% center" : undefined,
+                    unoptimized: restaurantPreview || undefined,
+                    src: restaurantPreview
+                        ? "/images/rewards-wide.webp"
+                        : "https://academia.spb.ru/wp-content/uploads/2026/03/d32fcd65cc116fb595757b63897e833e4ed4caf6.png",
                     alt: "ACADEMIA REWARDS",
                 }}
                 size="3xl"
@@ -200,98 +216,77 @@ export default function RewardsPage({
                     </Button>
                 </FadeUp>
             </section>
-            {restaurantPreview &&
-                (["horizontal", "vertical"] as const).map((layout) => {
-                    const vertical = layout === "vertical";
-                    const groups = vertical
-                        ? [...restaurantGroups].reverse()
-                        : restaurantGroups;
-                    return (
-                        <section
-                            key={layout}
-                            className={
-                                vertical
-                                    ? "mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-6 pt-2 pb-8 xl:pb-10"
-                                    : "mx-auto grid w-full max-w-7xl items-center gap-6 px-6 pt-2 pb-8 xl:grid-cols-[5fr_6fr] xl:gap-x-12 xl:gap-y-5 xl:px-0 xl:pb-10"
-                            }
+            {restaurantPreview && (
+                <section className="mx-auto grid w-full max-w-7xl items-center gap-6 px-6 pt-2 pb-8 xl:grid-cols-[5fr_6fr] xl:gap-x-12 xl:gap-y-5 xl:px-0 xl:pb-10">
+                    <div className="flex flex-col gap-3">
+                        <h2 className="text-xl xl:text-2xl">
+                            {copy.restaurantTitle}
+                        </h2>
+                        <p>
+                            {copy.restaurantIntro}
+                            <br />
+                            {copy.restaurantRate}
+                        </p>
+                        <p>{copy.restaurantDescription}</p>
+                        <p className="text-sm">{copy.restaurantNote}</p>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2 xl:row-span-2">
+                        {restaurantGroups.map(({ tiers, registration }) => (
+                            <div
+                                key={tiers[0]}
+                                className="rounded-xl bg-brand-light p-4 xl:p-6"
+                            >
+                                <h3 className="text-base text-brand-red">
+                                    {registration
+                                        ? copy.onRegistration
+                                        : copy.automatic}
+                                </h3>
+                                <dl className="mt-2 divide-y divide-black/15">
+                                    {tiers.map((label) => (
+                                        <div
+                                            key={label}
+                                            className="flex justify-between gap-2 py-2 last:pb-0"
+                                        >
+                                            <dt>{label}</dt>
+                                            <dd className="font-bold">
+                                                {formatPoints(
+                                                    restaurantRewards[label],
+                                                    locale,
+                                                )}
+                                            </dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="justify-self-start">
+                        <Button
+                            href={restaurantSignup}
+                            target="_blank"
+                            variant="primary"
                         >
-                            <div
-                                className={
-                                    vertical
-                                        ? "flex flex-col gap-1 text-center"
-                                        : "flex flex-col gap-3"
-                                }
-                            >
-                                <h2
-                                    className={
-                                        vertical
-                                            ? "mb-3 text-xl xl:text-2xl"
-                                            : "text-xl xl:text-2xl"
-                                    }
-                                >
-                                    {copy.restaurantTitle}
-                                </h2>
-                                <p>{copy.restaurantIntro}</p>
-                                <p className="text-sm">{copy.restaurantNote}</p>
-                            </div>
-                            <div
-                                className={
-                                    vertical
-                                        ? "grid w-full max-w-[40rem] gap-4 sm:grid-cols-2"
-                                        : "grid gap-4 sm:grid-cols-2 xl:row-span-2"
-                                }
-                            >
-                                {groups.map(({ tiers, registration }) => (
-                                    <div
-                                        key={tiers[0]}
-                                        className="rounded-xl bg-brand-light p-4 xl:p-6"
-                                    >
-                                        <h3 className="text-base text-brand-red">
-                                            {registration
-                                                ? copy.onRegistration
-                                                : copy.automatic}
-                                        </h3>
-                                        <dl className="mt-2 divide-y divide-black/15">
-                                            {tiers.map((label) => (
-                                                <div
-                                                    key={label}
-                                                    className="flex justify-between gap-2 py-2 last:pb-0"
-                                                >
-                                                    <dt>{label}</dt>
-                                                    <dd className="font-bold">
-                                                        {formatPoints(
-                                                            restaurantRewards[
-                                                                label
-                                                            ],
-                                                            locale,
-                                                        )}
-                                                    </dd>
-                                                </div>
-                                            ))}
-                                        </dl>
-                                    </div>
-                                ))}
-                            </div>
-                            <div
-                                className={
-                                    vertical ? undefined : "justify-self-start"
-                                }
-                            >
-                                <Button
-                                    href={registrationUrl}
-                                    target="_blank"
-                                    variant="primary"
-                                >
-                                    {copy.registerLabel}
-                                </Button>
-                            </div>
-                        </section>
-                    );
-                })}
+                            {copy.registerLabel}
+                        </Button>
+                    </div>
+                </section>
+            )}
             <AcademiaRewards
                 locale={locale}
                 restaurantPreview={restaurantPreview}
-            />
+            >
+                {restaurantPreview && (
+                    <div className="self-center">
+                        <Button
+                            href={registrationUrl}
+                            target="_blank"
+                            variant="primary"
+                        >
+                            {copy.registerLabel}
+                        </Button>
+                    </div>
+                )}
+            </AcademiaRewards>
             <Divider />
             <ContactsSection />
         </main>

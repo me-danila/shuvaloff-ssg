@@ -1,4 +1,5 @@
 import { StaggerContainer, StaggerItem } from "@/components/ui/Motion";
+import Image from "@/components/ui/OptimizedImage";
 import type { Locale } from "@/lib/i18n/routing";
 
 export const restaurantRewards = {
@@ -125,27 +126,83 @@ const tiersByLocale: Record<Locale, Tier[]> = {
     ],
 } as const;
 
+export const restaurantSignup =
+    "https://swip.one/wallet-card/restaurantsacademia?utm_source=hotels";
+const previewPerks: Record<Locale, Record<Tier["label"], string[]>> = {
+    ru: {
+        BASE: [
+            "Поздний выезд*",
+            "Скидка 10% при бронировании нескольких номеров",
+            "500 приветственных баллов на посещение ресторанов ACADEMIA",
+            "Оплатите до 30% счета при первом визите",
+        ],
+        SILVER: [
+            "Поздний выезд*",
+            "Скидка 15% при бронировании нескольких номеров",
+            "Скидка 15% на все виды услуг в ACADEMIA массаж & спа",
+            "500 приветственных баллов на посещение ресторанов ACADEMIA.",
+            "Оплатите до 30% счета при первом визите.",
+        ],
+        GOLD: [
+            "Уровень скидки действует при бронировании нескольких номеров",
+            "Скидка 15% на все виды услуг в ACADEMIA массаж & спа",
+            "Поздний выезд*",
+            "Трансфер премиум класса в одну сторону*",
+            "3 000 баллов на посещение ресторанов ACADEMIA",
+            "Оплачивайте баллами до 30% чека",
+        ],
+        DIAMOND: [
+            "Уровень скидки действует при бронировании нескольких номеров",
+            "Скидка 20% на все виды услуг в ACADEMIA массаж & спа",
+            "Ранний заезд и поздний выезд*",
+            "Трансфер премиум класса в одну сторону*",
+            "5 000 баллов на посещение ресторанов ACADEMIA",
+            "Оплачивайте баллами до 30% чека",
+        ],
+    },
+    en: {
+        BASE: [
+            "Late check-out*",
+            "10% off when booking multiple rooms",
+            "500 welcome points to spend at ACADEMIA restaurants",
+            "Pay up to 30% of your bill with points on your first visit.",
+        ],
+        SILVER: [
+            "Late check-out*",
+            "15% off when booking multiple rooms",
+            "15% off all services at ACADEMIA Massage & Spa",
+            "500 welcome points to spend at ACADEMIA restaurants",
+            "Pay up to 30% of your bill with points on your first visit.",
+        ],
+        GOLD: [
+            "Your tier discount applies when booking multiple rooms.",
+            "15% off all services at ACADEMIA Massage & Spa",
+            "Late check-out*",
+            "One-way premium transfer*",
+            "3,000 points to spend at ACADEMIA restaurants",
+            "Pay up to 30% of your bill with points.",
+        ],
+        DIAMOND: [
+            "Your tier discount applies when booking multiple rooms.",
+            "20% off all services at ACADEMIA Massage & Spa",
+            "Early check-in and late check-out*",
+            "One-way premium transfer*",
+            "5,000 points to spend at ACADEMIA restaurants",
+            "Pay up to 30% of your bill with points.",
+        ],
+    },
+};
+
 export default function AcademiaRewards({
     locale,
     restaurantPreview = false,
+    children,
 }: {
     locale: Locale;
     restaurantPreview?: boolean;
+    children?: React.ReactNode;
 }) {
-    const tiers = tiersByLocale[locale].map((tier) => {
-        if (!restaurantPreview) return tier;
-        const points = restaurantRewards[tier.label];
-        const registration = tier.label === "SILVER" || tier.label === "BASE";
-        const perk =
-            locale === "ru"
-                ? formatPoints(points, locale) +
-                  " на рестораны ACADEMIA" +
-                  (registration ? " (нужна регистрация в программе)" : "")
-                : formatPoints(points, locale) +
-                  " to spend at ACADEMIA restaurants" +
-                  (registration ? " (registration required)" : "");
-        return { ...tier, perks: [...tier.perks, perk] };
-    });
+    const tiers = tiersByLocale[locale];
     const discountLabel = locale === "ru" ? "Скидка" : "Discount";
     const note =
         locale === "ru"
@@ -173,6 +230,16 @@ export default function AcademiaRewards({
 
                             {/* Панель с бейджем */}
                             <div className="relative bg-[#DDDDDD] px-5 py-6 flex flex-col justify-end min-h-44">
+                                {restaurantPreview && (
+                                    <Image
+                                        src="/images/rewards-collection.svg"
+                                        width={126}
+                                        height={36}
+                                        alt="ACADEMIA Коллекция особняков"
+                                        className="absolute top-6 left-5"
+                                        unoptimized
+                                    />
+                                )}
                                 <div
                                     className="absolute top-4 right-4 w-14 h-14 rounded-full flex items-center justify-center text-xl font-history"
                                     style={{
@@ -192,8 +259,18 @@ export default function AcademiaRewards({
 
                             {/* Привилегии */}
                             <div className="p-5 flex flex-col gap-3 flex-1">
+                                {restaurantPreview && (
+                                    <h3 className="font-bold text-base">
+                                        {locale === "ru"
+                                            ? "Привилегии"
+                                            : "Privileges"}
+                                    </h3>
+                                )}
                                 <ul className="flex flex-col gap-3">
-                                    {tier.perks.map((perk) => (
+                                    {(restaurantPreview
+                                        ? previewPerks[locale][tier.label]
+                                        : tier.perks
+                                    ).map((perk) => (
                                         <li
                                             key={perk}
                                             className="flex items-start gap-2"
@@ -203,7 +280,26 @@ export default function AcademiaRewards({
                                         </li>
                                     ))}
                                 </ul>
-                                {tier.note && (
+                                {restaurantPreview &&
+                                    (tier.label === "BASE" ||
+                                        tier.label === "SILVER") && (
+                                        <p>
+                                            {locale === "ru"
+                                                ? "Бонус доступен после "
+                                                : "Your bonus is available after "}
+                                            <a
+                                                href={restaurantSignup}
+                                                className="text-brand-red underline underline-offset-2"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                {locale === "ru"
+                                                    ? "регистрации"
+                                                    : "registration"}
+                                            </a>
+                                        </p>
+                                    )}
+                                {!restaurantPreview && tier.note && (
                                     <p className="text-warm-gray">
                                         {tier.note}
                                     </p>
@@ -214,6 +310,7 @@ export default function AcademiaRewards({
                 </StaggerContainer>
 
                 <p className="text-warm-gray">{note}</p>
+                {children}
             </div>
         </section>
     );

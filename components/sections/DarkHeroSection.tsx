@@ -13,8 +13,18 @@ type ContentBlock = {
 type DarkHeroSectionProps = {
     locale: Locale;
     blocks: ContentBlock[];
-    image: { src: string; alt: string };
-    imageMobile?: { src: string; alt: string; position?: string };
+    image: {
+        src: string;
+        alt: string;
+        unoptimized?: boolean;
+        position?: string;
+    };
+    imageMobile?: {
+        src: string;
+        alt: string;
+        position?: string;
+        unoptimized?: boolean;
+    };
     size?: "xl" | "2xl" | "3xl";
     mobileImageGradient?: boolean;
     imageGradient?: boolean;
@@ -47,6 +57,7 @@ export default function DarkHeroSection({
             <div className="absolute inset-x-0 bottom-0 h-[55%] xl:hidden">
                 <Image
                     src={mobileImage.src}
+                    unoptimized={mobileImage.unoptimized}
                     alt={mobileImage.alt}
                     fill
                     sizes="100vw"
@@ -71,6 +82,8 @@ export default function DarkHeroSection({
             >
                 <Image
                     src={image.src}
+                    unoptimized={image.unoptimized}
+                    style={{ objectPosition: image.position }}
                     alt={image.alt}
                     fill
                     sizes="100vw"
