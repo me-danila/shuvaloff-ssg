@@ -1,8 +1,27 @@
 import { StaggerContainer, StaggerItem } from "@/components/ui/Motion";
 import type { Locale } from "@/lib/i18n/routing";
 
+export const restaurantRewards = {
+    DIAMOND: 5000,
+    GOLD: 3000,
+    SILVER: 500,
+    BASE: 500,
+};
+
+export const restaurantGroups = [
+    { tiers: ["DIAMOND", "GOLD"], registration: false },
+    { tiers: ["SILVER", "BASE"], registration: true },
+] as const;
+
+export function formatPoints(points: number, locale: Locale) {
+    return (
+        points.toLocaleString(locale) +
+        (locale === "ru" ? " баллов" : " points")
+    );
+}
+
 type Tier = {
-    label: string;
+    label: keyof typeof restaurantRewards;
     discount: string;
     badgeBg: string;
     nights: string;
@@ -107,7 +126,19 @@ const tiersByLocale: Record<Locale, Tier[]> = {
 } as const;
 
 export default function AcademiaRewards({ locale }: { locale: Locale }) {
-    const tiers = tiersByLocale[locale];
+    const tiers = tiersByLocale[locale].map((tier) => {
+        const points = restaurantRewards[tier.label];
+        const registration = tier.label === "SILVER" || tier.label === "BASE";
+        const perk =
+            locale === "ru"
+                ? formatPoints(points, locale) +
+                  " на рестораны ACADEMIA" +
+                  (registration ? " (нужна регистрация в программе)" : "")
+                : formatPoints(points, locale) +
+                  " to spend at ACADEMIA restaurants" +
+                  (registration ? " (registration required)" : "");
+        return { ...tier, perks: [...tier.perks, perk] };
+    });
     const discountLabel = locale === "ru" ? "Скидка" : "Discount";
     const note =
         locale === "ru"
