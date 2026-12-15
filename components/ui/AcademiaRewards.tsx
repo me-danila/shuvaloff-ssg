@@ -125,8 +125,15 @@ const tiersByLocale: Record<Locale, Tier[]> = {
     ],
 } as const;
 
-export default function AcademiaRewards({ locale }: { locale: Locale }) {
+export default function AcademiaRewards({
+    locale,
+    restaurantPreview = false,
+}: {
+    locale: Locale;
+    restaurantPreview?: boolean;
+}) {
     const tiers = tiersByLocale[locale].map((tier) => {
+        if (!restaurantPreview) return tier;
         const points = restaurantRewards[tier.label];
         const registration = tier.label === "SILVER" || tier.label === "BASE";
         const perk =

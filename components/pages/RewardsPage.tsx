@@ -115,8 +115,15 @@ const seo = {
 
 const CRUMB_PATHS = ["/"];
 
-export default function RewardsPage({ locale }: { locale: Locale }) {
+export default function RewardsPage({
+    locale,
+    restaurantPreview = false,
+}: {
+    locale: Locale;
+    restaurantPreview?: boolean;
+}) {
     const copy = copyByLocale[locale];
+    const path = restaurantPreview ? "/rewards-tg57/" : "/rewards/";
     const registrationUrl = `https://guest.travelline.ru/guest-account/41018/profile/login${locale === "en" ? "?lang=en" : ""}`;
 
     return (
@@ -124,7 +131,7 @@ export default function RewardsPage({ locale }: { locale: Locale }) {
             <StructuredData
                 data={buildWebPageSchema({
                     locale,
-                    path: "/rewards/",
+                    path,
                     name: seo[locale].name,
                     description: seo[locale].description,
                     breadcrumbs: [
@@ -132,7 +139,7 @@ export default function RewardsPage({ locale }: { locale: Locale }) {
                             name,
                             path: CRUMB_PATHS[i],
                         })),
-                        { name: seo[locale].name, path: "/rewards/" },
+                        { name: seo[locale].name, path },
                     ],
                 })}
             />
@@ -193,94 +200,98 @@ export default function RewardsPage({ locale }: { locale: Locale }) {
                     </Button>
                 </FadeUp>
             </section>
-            {(["horizontal", "vertical"] as const).map((layout) => {
-                const vertical = layout === "vertical";
-                const groups = vertical
-                    ? [...restaurantGroups].reverse()
-                    : restaurantGroups;
-                return (
-                    <section
-                        key={layout}
-                        className={
-                            vertical
-                                ? "mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-6 pt-2 pb-8 xl:pb-10"
-                                : "mx-auto grid w-full max-w-7xl items-center gap-6 px-6 pt-2 pb-8 xl:grid-cols-[5fr_6fr] xl:gap-x-12 xl:gap-y-5 xl:px-0 xl:pb-10"
-                        }
-                    >
-                        <div
+            {restaurantPreview &&
+                (["horizontal", "vertical"] as const).map((layout) => {
+                    const vertical = layout === "vertical";
+                    const groups = vertical
+                        ? [...restaurantGroups].reverse()
+                        : restaurantGroups;
+                    return (
+                        <section
+                            key={layout}
                             className={
                                 vertical
-                                    ? "flex flex-col gap-1 text-center"
-                                    : "flex flex-col gap-3"
+                                    ? "mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-6 pt-2 pb-8 xl:pb-10"
+                                    : "mx-auto grid w-full max-w-7xl items-center gap-6 px-6 pt-2 pb-8 xl:grid-cols-[5fr_6fr] xl:gap-x-12 xl:gap-y-5 xl:px-0 xl:pb-10"
                             }
                         >
-                            <h2
+                            <div
                                 className={
                                     vertical
-                                        ? "mb-3 text-xl xl:text-2xl"
-                                        : "text-xl xl:text-2xl"
+                                        ? "flex flex-col gap-1 text-center"
+                                        : "flex flex-col gap-3"
                                 }
                             >
-                                {copy.restaurantTitle}
-                            </h2>
-                            <p>{copy.restaurantIntro}</p>
-                            <p className="text-sm">{copy.restaurantNote}</p>
-                        </div>
-                        <div
-                            className={
-                                vertical
-                                    ? "grid w-full max-w-[40rem] gap-4 sm:grid-cols-2"
-                                    : "grid gap-4 sm:grid-cols-2 xl:row-span-2"
-                            }
-                        >
-                            {groups.map(({ tiers, registration }) => (
-                                <div
-                                    key={tiers[0]}
-                                    className="rounded-xl bg-brand-light p-4 xl:p-6"
+                                <h2
+                                    className={
+                                        vertical
+                                            ? "mb-3 text-xl xl:text-2xl"
+                                            : "text-xl xl:text-2xl"
+                                    }
                                 >
-                                    <h3 className="text-base text-brand-red">
-                                        {registration
-                                            ? copy.onRegistration
-                                            : copy.automatic}
-                                    </h3>
-                                    <dl className="mt-2 divide-y divide-black/15">
-                                        {tiers.map((label) => (
-                                            <div
-                                                key={label}
-                                                className="flex justify-between gap-2 py-2 last:pb-0"
-                                            >
-                                                <dt>{label}</dt>
-                                                <dd className="font-bold">
-                                                    {formatPoints(
-                                                        restaurantRewards[
-                                                            label
-                                                        ],
-                                                        locale,
-                                                    )}
-                                                </dd>
-                                            </div>
-                                        ))}
-                                    </dl>
-                                </div>
-                            ))}
-                        </div>
-                        <div
-                            className={
-                                vertical ? undefined : "justify-self-start"
-                            }
-                        >
-                            <Button
-                                href={registrationUrl}
-                                target="_blank"
-                                variant="primary"
+                                    {copy.restaurantTitle}
+                                </h2>
+                                <p>{copy.restaurantIntro}</p>
+                                <p className="text-sm">{copy.restaurantNote}</p>
+                            </div>
+                            <div
+                                className={
+                                    vertical
+                                        ? "grid w-full max-w-[40rem] gap-4 sm:grid-cols-2"
+                                        : "grid gap-4 sm:grid-cols-2 xl:row-span-2"
+                                }
                             >
-                                {copy.registerLabel}
-                            </Button>
-                        </div>
-                    </section>
-                );
-            })}
-            <AcademiaRewards locale={locale} />
+                                {groups.map(({ tiers, registration }) => (
+                                    <div
+                                        key={tiers[0]}
+                                        className="rounded-xl bg-brand-light p-4 xl:p-6"
+                                    >
+                                        <h3 className="text-base text-brand-red">
+                                            {registration
+                                                ? copy.onRegistration
+                                                : copy.automatic}
+                                        </h3>
+                                        <dl className="mt-2 divide-y divide-black/15">
+                                            {tiers.map((label) => (
+                                                <div
+                                                    key={label}
+                                                    className="flex justify-between gap-2 py-2 last:pb-0"
+                                                >
+                                                    <dt>{label}</dt>
+                                                    <dd className="font-bold">
+                                                        {formatPoints(
+                                                            restaurantRewards[
+                                                                label
+                                                            ],
+                                                            locale,
+                                                        )}
+                                                    </dd>
+                                                </div>
+                                            ))}
+                                        </dl>
+                                    </div>
+                                ))}
+                            </div>
+                            <div
+                                className={
+                                    vertical ? undefined : "justify-self-start"
+                                }
+                            >
+                                <Button
+                                    href={registrationUrl}
+                                    target="_blank"
+                                    variant="primary"
+                                >
+                                    {copy.registerLabel}
+                                </Button>
+                            </div>
+                        </section>
+                    );
+                })}
+            <AcademiaRewards
+                locale={locale}
+                restaurantPreview={restaurantPreview}
+            />
             <Divider />
             <ContactsSection />
         </main>
