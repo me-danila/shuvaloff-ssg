@@ -26,6 +26,7 @@ type DarkHeroSectionProps = {
         unoptimized?: boolean;
     };
     size?: "xl" | "2xl" | "3xl";
+    compact?: boolean;
     mobileImageGradient?: boolean;
     imageGradient?: boolean;
     buttons?: { orderHref: string; detailsHref: string };
@@ -43,6 +44,7 @@ export default function DarkHeroSection({
     image,
     imageMobile,
     size = "xl",
+    compact = false,
     mobileImageGradient = true,
     imageGradient = false,
     buttons,
@@ -53,8 +55,14 @@ export default function DarkHeroSection({
 
     return (
         <section className="relative bg-zinc-950 text-white overflow-hidden">
-            {/* MOBILE: фото снизу 55% */}
-            <div className="absolute inset-x-0 bottom-0 h-[55%] xl:hidden">
+            {/* MOBILE: фото снизу */}
+            <div
+                className={
+                    compact
+                        ? "absolute inset-x-0 bottom-0 h-[60%] min-[960px]:hidden"
+                        : "absolute inset-x-0 bottom-0 h-[55%] xl:hidden"
+                }
+            >
                 <Image
                     src={mobileImage.src}
                     unoptimized={mobileImage.unoptimized}
@@ -68,8 +76,9 @@ export default function DarkHeroSection({
                     <div
                         className="absolute inset-0"
                         style={{
-                            background:
-                                "linear-gradient(180deg, #161113 0%, rgba(21,17,19,0.85) 10%, rgba(20,16,19,0.4) 65%, rgba(20,16,19,0) 100%)",
+                            background: compact
+                                ? "linear-gradient(180deg, #09090b 0%, rgba(9,9,11,.72) 58%, rgba(9,9,11,.62) 84%, transparent)"
+                                : "linear-gradient(180deg, #161113 0%, rgba(21,17,19,0.85) 10%, rgba(20,16,19,0.4) 65%, rgba(20,16,19,0) 100%)",
                         }}
                     />
                 ) : null}
@@ -77,8 +86,12 @@ export default function DarkHeroSection({
 
             {/* DESKTOP: фото на весь блок */}
             <Parallax
-                className="hidden xl:block absolute inset-0 h-full w-full"
-                offset={100}
+                className={
+                    compact
+                        ? "hidden min-[960px]:block absolute inset-0 h-full w-full"
+                        : "hidden xl:block absolute inset-0 h-full w-full"
+                }
+                offset={compact ? 0 : 100}
             >
                 <Image
                     src={image.src}
@@ -90,6 +103,9 @@ export default function DarkHeroSection({
                     loading="lazy"
                     className="object-cover"
                 />
+                {compact && (
+                    <div className="absolute inset-0 bg-linear-to-r from-black/50 via-black/30 to-transparent min-[1200px]:hidden" />
+                )}
                 {imageGradient ? (
                     <div
                         className="absolute inset-0 pointer-events-none"
@@ -103,15 +119,29 @@ export default function DarkHeroSection({
 
             {/* Контент */}
             <div
-                className={`relative z-10 px-6 pt-12 pb-64 xl:pb-40 xl:px-20 xl:pt-20 ${sizeClass[size]} flex flex-col gap-8`}
+                className={
+                    compact
+                        ? "relative z-10 mx-auto flex w-full max-w-[600px] flex-col justify-center gap-5 px-5 pt-6 pb-16 min-h-[537px] min-[480px]:min-h-[436px] min-[640px]:min-h-[487px] min-[640px]:gap-8 min-[640px]:px-0 min-[640px]:py-8 min-[960px]:ml-[max(24px,calc((100%_-_1200px)/2))] min-[960px]:min-h-[543px]"
+                        : `relative z-10 px-6 pt-12 pb-64 xl:pb-40 xl:px-20 xl:pt-20 ${sizeClass[size]} flex flex-col gap-8`
+                }
             >
                 {blocks.map((block, index) => (
                     <div
                         key={block.paragraphs[0]}
-                        className="flex flex-col gap-4"
+                        className={
+                            compact
+                                ? "flex flex-col gap-2"
+                                : "flex flex-col gap-4"
+                        }
                     >
                         <FadeUp delay={index * 0.1}>
-                            <h3 className="mt-4 font-history text-2xl xl:text-4xl uppercase leading-tight">
+                            <h3
+                                className={
+                                    compact
+                                        ? "font-history uppercase text-xl leading-7 min-[480px]:text-2xl min-[480px]:leading-[34px] sm:text-4xl sm:leading-[50px]"
+                                        : "mt-4 font-history text-2xl xl:text-4xl uppercase leading-tight"
+                                }
+                            >
                                 {block.title}
                             </h3>
                         </FadeUp>
@@ -121,7 +151,13 @@ export default function DarkHeroSection({
                                     key={text}
                                     delay={index * 0.1 + (i + 1) * 0.1}
                                 >
-                                    <p className="text-zinc-300 leading-relaxed">
+                                    <p
+                                        className={
+                                            compact
+                                                ? "text-white text-sm leading-5 sm:text-base sm:leading-[25px]"
+                                                : "text-zinc-300 leading-relaxed"
+                                        }
+                                    >
                                         {text}
                                     </p>
                                 </FadeUp>

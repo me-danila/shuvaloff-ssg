@@ -131,6 +131,14 @@ export default function RewardsPage({
     restaurantPreview?: boolean;
 }) {
     const copy = copyByLocale[locale];
+    const pathText = restaurantPreview
+        ? copy.pathText.replace(
+              locale === "ru"
+                  ? "и доступ к особым привилегиям."
+                  : "and access to special privileges.",
+              (phrase) => phrase.replaceAll(" ", "\u00a0"),
+          )
+        : copy.pathText;
     const path = restaurantPreview ? "/rewards-tg57/" : "/rewards/";
     const registrationUrl = `https://guest.travelline.ru/guest-account/41018/profile/login${locale === "en" ? "?lang=en" : ""}`;
 
@@ -187,6 +195,7 @@ export default function RewardsPage({
                     alt: "ACADEMIA REWARDS",
                 }}
                 size="3xl"
+                compact={restaurantPreview}
                 blocks={[
                     {
                         title: copy.loyaltyTitle,
@@ -203,7 +212,13 @@ export default function RewardsPage({
                     <h2>{copy.pathTitle}</h2>
                 </FadeUp>
                 <FadeUp delay={0.1}>
-                    <p className="mb-4">{copy.pathText}</p>
+                    <p
+                        className={
+                            restaurantPreview ? "mb-4 wrap-break-word" : "mb-4"
+                        }
+                    >
+                        {pathText}
+                    </p>
                 </FadeUp>
                 <FadeUp delay={0.2}>
                     <Button
