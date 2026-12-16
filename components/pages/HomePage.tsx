@@ -414,9 +414,13 @@ function ImpressionsSection({
 export default function HomePage({
     locale,
     impressionsGrid,
+    facadeOverlay,
+    bookingDecoration,
 }: {
     locale: Locale;
     impressionsGrid?: React.ReactElement;
+    facadeOverlay?: React.ReactNode;
+    bookingDecoration?: React.ReactNode;
 }) {
     const copy = homeCopyByLocale[locale];
     const descriptionImages = descriptionImagesByLocale[locale];
@@ -487,6 +491,7 @@ export default function HomePage({
                             sizes="100vw"
                             className="object-cover bg-gray-100"
                         />
+                        {facadeOverlay}
                     </div>
 
                     <StaggerContainer className="absolute inset-x-0 top-20 z-10 flex flex-col items-start gap-3 px-8 xl:px-0 xl:top-40 xl:max-w-7xl xl:mx-auto">
@@ -526,14 +531,16 @@ export default function HomePage({
                                 <div className="h-20 animate-pulse bg-white/10 rounded-lg" />
                             }
                         >
-                            <BookingFormDesktop />
+                            <BookingFormDesktop>
+                                {bookingDecoration}
+                            </BookingFormDesktop>
                         </Suspense>
                     </div>
                 </div>
             </section>
 
             <Suspense fallback={null}>
-                <BookingFormMobile />
+                <BookingFormMobile>{bookingDecoration}</BookingFormMobile>
             </Suspense>
 
             <SpecialOffersSection

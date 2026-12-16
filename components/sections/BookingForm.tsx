@@ -36,7 +36,9 @@ function isWidgetFilled(el: HTMLElement | null): boolean {
     return el.children.length > 0 && text !== "TravelLine";
 }
 
-export default function BookingForm({ offer }: { offer?: string }) {
+export type BookingFormProps = { offer?: string; children?: React.ReactNode };
+
+export default function BookingForm({ offer, children }: BookingFormProps) {
     const locale = useLocale();
     const t = COPY[locale] ?? COPY.ru;
     const containerRef = useRef<HTMLDivElement>(null);
@@ -115,6 +117,7 @@ export default function BookingForm({ offer }: { offer?: string }) {
             aria-busy={status === "loading"}
             suppressHydrationWarning
         >
+            {children}
             {/* TravelLine получает контейнер после гидратации секции.
                 normal сохраняет прозрачный фон iframe при тёмной теме ОС. */}
             {mounted && (

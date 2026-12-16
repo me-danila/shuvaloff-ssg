@@ -425,6 +425,7 @@ const MOBILE_LANG_MENU_ID = "header-mobile-languages";
  * и до прокрутки остается прозрачным.
  */
 const FIXED_HEADER_PATHS = new Set([
+    "/home-preview",
     "/",
     "/wedding",
     "/spasibo_wedding",

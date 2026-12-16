@@ -1,0 +1,153 @@
+.lights {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.glow {
+    filter: drop-shadow(0 0 7px #ffae4299);
+    animation: illuminate 10.5s ease-in-out infinite;
+}
+
+.glow:nth-of-type(3n) {
+    animation-duration: 12s;
+}
+
+.glow:nth-of-type(3n + 1) {
+    animation-duration: 9s;
+}
+
+@keyframes illuminate {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    35% {
+        opacity: 0.43;
+    }
+    52% {
+        opacity: 0.17;
+    }
+    68% {
+        opacity: 0.45;
+    }
+}
+
+.toggle {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toggle {
+        position: absolute;
+        z-index: 20;
+        top: 24%;
+        right: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        background: #261b14e6;
+        color: white;
+        font-size: 0.875rem;
+        cursor: pointer;
+    }
+
+    .toggle:not(:has(:checked)) + .lights .glow {
+        animation: none;
+        opacity: 0.09;
+    }
+}
+
+.snow {
+    overflow-x: clip;
+    position: absolute;
+    inset: auto 0 calc(100% - 4px);
+    height: 33px;
+    pointer-events: none;
+    animation: accumulate 25s ease-out both;
+}
+
+.drift {
+    width: 100%;
+    height: 100%;
+    fill: url(#drift-shade);
+}
+
+.flake {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 3px #ffffff80;
+    translate: -50% -50%;
+    animation: snowfall linear infinite;
+}
+
+.flake:nth-of-type(even) {
+    --wind: -1;
+}
+
+@keyframes accumulate {
+    from {
+        height: var(--start-height, 21px);
+    }
+}
+
+@keyframes snowfall {
+    0% {
+        opacity: 0;
+        transform: translate(0, -85vh);
+    }
+    18% {
+        opacity: 0.75;
+        transform: translate(calc(17px * var(--wind, 1)), -68vh);
+    }
+    45% {
+        transform: translate(calc(-14px * var(--wind, 1)), -42vh);
+    }
+    72% {
+        transform: translate(calc(9px * var(--wind, 1)), -17vh);
+    }
+    90%,
+    94% {
+        opacity: 0.9;
+        transform: translate(0, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.35);
+    }
+}
+
+@media (width < 80rem) {
+    .winter [id="block-search"] {
+        margin-top: -1.5rem;
+    }
+
+    .snow {
+        height: 23px;
+        --start-height: 14px;
+    }
+
+    .drift {
+        fill: white;
+    }
+
+    .flake:nth-of-type(3n) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snow {
+        animation: none;
+    }
+
+    .flake {
+        display: none;
+    }
+}
