@@ -113,19 +113,19 @@ const previewPerks: Record<Locale, Record<Tier["label"], string[]>> = {
     ru: {
         BASE: [
             "Поздний выезд*",
-            "Скидка 10% при бронировании нескольких номеров",
+            "Скидка 10% на проживание во всех отелях",
             "500 приветственных баллов на посещение ресторанов ACADEMIA",
             "Оплатите до 30% счета при первом визите",
         ],
         SILVER: [
             "Поздний выезд*",
-            "Скидка 15% при бронировании нескольких номеров",
+            "Скидка 15% на проживание во всех отелях",
             "Скидка 15% на все виды услуг в ACADEMIA массаж & спа",
             "500 приветственных баллов на посещение ресторанов ACADEMIA.",
             "Оплатите до 30% счета при первом визите.",
         ],
         GOLD: [
-            "Уровень скидки действует при бронировании нескольких номеров",
+            "Скидка 20% на проживание во всех отелях",
             "Скидка 15% на все виды услуг в ACADEMIA массаж & спа",
             "Поздний выезд*",
             "Трансфер премиум класса в одну сторону*",
@@ -133,7 +133,7 @@ const previewPerks: Record<Locale, Record<Tier["label"], string[]>> = {
             "Оплачивайте баллами до 30% чека",
         ],
         DIAMOND: [
-            "Уровень скидки действует при бронировании нескольких номеров",
+            "Скидка 25% на проживание во всех отелях",
             "Скидка 20% на все виды услуг в ACADEMIA массаж & спа",
             "Ранний заезд и поздний выезд*",
             "Трансфер премиум класса в одну сторону*",
@@ -144,19 +144,19 @@ const previewPerks: Record<Locale, Record<Tier["label"], string[]>> = {
     en: {
         BASE: [
             "Late check-out*",
-            "10% off when booking multiple rooms",
+            "10% off stays at all hotels",
             "500 welcome points to spend at ACADEMIA restaurants",
             "Pay up to 30% of your bill with points on your first visit.",
         ],
         SILVER: [
             "Late check-out*",
-            "15% off when booking multiple rooms",
+            "15% off stays at all hotels",
             "15% off all services at ACADEMIA Massage & Spa",
             "500 welcome points to spend at ACADEMIA restaurants",
             "Pay up to 30% of your bill with points on your first visit.",
         ],
         GOLD: [
-            "Your tier discount applies when booking multiple rooms.",
+            "20% off stays at all hotels",
             "15% off all services at ACADEMIA Massage & Spa",
             "Late check-out*",
             "One-way premium transfer*",
@@ -164,7 +164,7 @@ const previewPerks: Record<Locale, Record<Tier["label"], string[]>> = {
             "Pay up to 30% of your bill with points.",
         ],
         DIAMOND: [
-            "Your tier discount applies when booking multiple rooms.",
+            "25% off stays at all hotels",
             "20% off all services at ACADEMIA Massage & Spa",
             "Early check-in and late check-out*",
             "One-way premium transfer*",
@@ -205,16 +205,16 @@ export default function AcademiaRewards({
                             key={tier.label}
                             className={`bg-white rounded-xl overflow-hidden flex flex-col${restaurantPreview ? " border border-[#d7d4d3]" : ""}`}
                         >
-                            {/* Шапка */}
-                            <div className="p-5 flex flex-col gap-3">
-                                <p className="uppercase font-history text-xl">
-                                    {discountLabel} {tier.discount}
-                                </p>
-                                <span className="font-alistair self-start text-3xl bg-brand-light rounded px-3 py-1">
-                                    {tier.nights}
-                                </span>
-                            </div>
-
+                            {!restaurantPreview && (
+                                <div className="p-5 flex flex-col gap-3">
+                                    <p className="uppercase font-history text-xl">
+                                        {discountLabel} {tier.discount}
+                                    </p>
+                                    <span className="font-alistair self-start text-3xl bg-brand-light rounded px-3 py-1">
+                                        {tier.nights}
+                                    </span>
+                                </div>
+                            )}
                             {/* Панель с бейджем */}
                             <div className="relative bg-[#DDDDDD] px-5 py-6 flex flex-col justify-end min-h-44">
                                 {restaurantPreview && (
@@ -236,8 +236,15 @@ export default function AcademiaRewards({
                                 >
                                     {tier.discount}
                                 </div>
-                                <p className="font-history text-xl xl:text-2xl">
+                                <p
+                                    className={`font-history text-xl xl:text-2xl${restaurantPreview ? " flex items-center justify-between gap-1" : ""}`}
+                                >
                                     {tier.label}
+                                    {restaurantPreview && (
+                                        <span className="font-sans text-sm font-normal normal-case whitespace-nowrap bg-white rounded px-2 py-1">
+                                            {tier.nights}
+                                        </span>
+                                    )}
                                 </p>
                                 <p className="text-xs text-warm-gray">
                                     ACADEMIA REWARDS
