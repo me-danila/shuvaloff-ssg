@@ -252,15 +252,27 @@ export default function AcademiaRewards({
                             </div>
 
                             {/* Привилегии */}
-                            <div className="p-5 flex flex-col gap-3 flex-1">
+                            <div
+                                className={
+                                    restaurantPreview
+                                        ? "flex flex-1 flex-col gap-4 px-4 py-6"
+                                        : "p-5 flex flex-col gap-3 flex-1"
+                                }
+                            >
                                 {restaurantPreview && (
-                                    <h3 className="font-bold text-base">
+                                    <h3 className="font-bold text-base uppercase">
                                         {locale === "ru"
                                             ? "Привилегии"
                                             : "Privileges"}
                                     </h3>
                                 )}
-                                <ul className="flex flex-col gap-3">
+                                <ul
+                                    className={
+                                        restaurantPreview
+                                            ? "flex flex-col gap-4 leading-normal"
+                                            : "flex flex-col gap-3"
+                                    }
+                                >
                                     {(restaurantPreview
                                         ? previewPerks[locale][tier.label]
                                         : tier.perks
