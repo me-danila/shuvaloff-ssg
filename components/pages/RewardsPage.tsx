@@ -20,7 +20,7 @@ type RewardsCopy = {
     registerTitle: string;
     registerParagraph: string;
     restaurantTitle: string;
-    restaurantIntro: string;
+    restaurantIntro: React.ReactNode;
     restaurantRate: string;
     restaurantDescription: string;
     registerLabel: string;
@@ -52,8 +52,12 @@ const copyByLocale: Record<Locale, RewardsCopy> = {
         registerParagraph:
             "а с первой ночи начинается ваш путь к высококлассному уровню гостеприимства: чем больше путешествуете с ACADEMIA, тем больше внимания и приятных открытий ждет вас в каждом отеле нашей сети.",
         restaurantTitle: "Бонусы в ресторанах ACADEMIA",
-        restaurantIntro:
-            "Оплачивайте баллами до 30% счета в любом ресторане ACADEMIA.",
+        restaurantIntro: (
+            <>
+                Оплачивайте баллами <strong>до 30%</strong> счета в любом
+                ресторане ACADEMIA.
+            </>
+        ),
         restaurantRate: "1 балл = 1 ₽",
         restaurantDescription:
             "Откройте для себя мир гастрономии ACADEMIA и дополните ваш отдых классической кухней в графском особняке, французским акцентом в брассери или итальянским аккордом с видом на Фонтанку.",
@@ -83,8 +87,12 @@ const copyByLocale: Record<Locale, RewardsCopy> = {
         registerParagraph:
             "and from the very first night your path to premium hospitality begins: the more you travel with ACADEMIA, the more attention and delightful discoveries await you at every hotel in our collection.",
         restaurantTitle: "ACADEMIA restaurant rewards",
-        restaurantIntro:
-            "Pay up to 30% of your bill with points at any ACADEMIA restaurant.",
+        restaurantIntro: (
+            <>
+                Pay <strong>up to 30%</strong> of your bill with points at any
+                ACADEMIA restaurant.
+            </>
+        ),
         restaurantRate: "1 point = ₽1",
         restaurantDescription:
             "Discover ACADEMIA dining during your stay. Enjoy classic cuisine in a count’s mansion, a taste of France at our brasserie or Italian flavours overlooking the Fontanka River.",
@@ -208,24 +216,28 @@ export default function RewardsPage({
                 </FadeUp>
             </section>
             {restaurantPreview && (
-                <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-4 px-6 pb-6 text-center xl:pb-8">
-                    <h2 className="text-xl xl:text-2xl">
-                        {copy.restaurantTitle}
-                    </h2>
-                    <p>
-                        {copy.restaurantIntro}
-                        <br />
-                        {copy.restaurantRate}
-                    </p>
-                    <p>{copy.restaurantDescription}</p>
-                    <p>{copy.restaurantNote}</p>
-                    <Button
-                        href={restaurantSignup}
-                        target="_blank"
-                        variant="primary"
-                    >
-                        {copy.registerLabel}
-                    </Button>
+                <section className="w-full bg-brand-light px-6 py-9 xl:py-12">
+                    <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
+                        <h2 className="text-xl xl:text-2xl">
+                            {copy.restaurantTitle}
+                        </h2>
+                        <p>
+                            {copy.restaurantIntro}
+                            <strong className="mt-1 block text-brand-red">
+                                {copy.restaurantRate}
+                            </strong>
+                        </p>
+                        <p>{copy.restaurantDescription}</p>
+                        <p>{copy.restaurantNote}</p>
+                        <Button
+                            className="mt-2"
+                            href={restaurantSignup}
+                            target="_blank"
+                            variant="primary"
+                        >
+                            {copy.registerLabel}
+                        </Button>
+                    </div>
                 </section>
             )}
             <AcademiaRewards

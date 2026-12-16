@@ -191,13 +191,19 @@ export default function AcademiaRewards({
             : "* these privileges are subject to availability";
 
     return (
-        <section className="bg-brand-light px-6 py-8 xl:py-12">
+        <section
+            className={
+                restaurantPreview
+                    ? "bg-white px-6 pt-3 xl:pt-9"
+                    : "bg-brand-light px-6 py-8 xl:py-12"
+            }
+        >
             <div className="xl:w-full xl:max-w-7xl xl:mx-auto flex flex-col gap-6 xl:gap-8">
                 <StaggerContainer className="grid grid-cols-1 xl:grid-cols-4 gap-4 xl:gap-6 items-stretch">
                     {tiers.map((tier) => (
                         <StaggerItem
                             key={tier.label}
-                            className="bg-white rounded-xl overflow-hidden flex flex-col"
+                            className={`bg-white rounded-xl overflow-hidden flex flex-col${restaurantPreview ? " border border-[#d7d4d3]" : ""}`}
                         >
                             {/* Шапка */}
                             <div className="p-5 flex flex-col gap-3">
