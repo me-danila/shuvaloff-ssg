@@ -414,11 +414,13 @@ function ImpressionsSection({
 export default function HomePage({
     locale,
     impressionsGrid,
+    facadeImage = HOTEL_FACADE_IMAGE,
     facadeOverlay,
     bookingDecoration,
 }: {
     locale: Locale;
     impressionsGrid?: React.ReactElement;
+    facadeImage?: string;
     facadeOverlay?: React.ReactNode;
     bookingDecoration?: React.ReactNode;
 }) {
@@ -483,7 +485,7 @@ export default function HomePage({
                         ожиданием гидратации. Fade сохранен для не-LCP элементов. */}
                     <div className="absolute inset-0 h-full w-full">
                         <Image
-                            src={HOTEL_FACADE_IMAGE}
+                            src={facadeImage}
                             alt="ACADEMIA Особняк Шувалова"
                             fill
                             priority

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // Новый год 2027. После праздников переключить на false, чтобы убрать
-// снегопад, сугробы и мерцание окон вместе с отступом мобильной формы.
+// зимнее фото, снегопад и мерцание окон вместе с отступом мобильной формы.
 const WINTER_EFFECTS_ENABLED = true;
 
 export default function Page() {
@@ -26,6 +26,11 @@ export default function Page() {
         >
             <HomePage
                 locale="ru"
+                facadeImage={
+                    WINTER_EFFECTS_ENABLED
+                        ? "/home-preview/shuvaloff-winter.avif"
+                        : undefined
+                }
                 facadeOverlay={WINTER_EFFECTS_ENABLED && <WindowLights />}
                 bookingDecoration={WINTER_EFFECTS_ENABLED && <Snowfall />}
                 impressionsGrid={<ServiceGalleryGrid />}
