@@ -2,27 +2,8 @@ import { StaggerContainer, StaggerItem } from "@/components/ui/Motion";
 import Image from "@/components/ui/OptimizedImage";
 import type { Locale } from "@/lib/i18n/routing";
 
-export const restaurantRewards = {
-    DIAMOND: 5000,
-    GOLD: 3000,
-    SILVER: 500,
-    BASE: 500,
-};
-
-export const restaurantGroups = [
-    { tiers: ["DIAMOND", "GOLD"], registration: false },
-    { tiers: ["SILVER", "BASE"], registration: true },
-] as const;
-
-export function formatPoints(points: number, locale: Locale) {
-    return (
-        points.toLocaleString(locale) +
-        (locale === "ru" ? " баллов" : " points")
-    );
-}
-
 type Tier = {
-    label: keyof typeof restaurantRewards;
+    label: "BASE" | "SILVER" | "GOLD" | "DIAMOND";
     discount: string;
     badgeBg: string;
     nights: string;
@@ -309,7 +290,10 @@ export default function AcademiaRewards({
                     ))}
                 </StaggerContainer>
 
-                <p className="text-warm-gray">{note}</p>
+                <p className="text-warm-gray">
+                    {note}
+                    {restaurantPreview && "."}
+                </p>
                 {children}
             </div>
         </section>

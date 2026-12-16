@@ -3,9 +3,6 @@ import ContactsSection from "@/components/sections/ContactsSection";
 import DarkHeroSection from "@/components/sections/DarkHeroSection";
 import StructuredData from "@/components/seo/StructuredData";
 import AcademiaRewards, {
-    formatPoints,
-    restaurantGroups,
-    restaurantRewards,
     restaurantSignup,
 } from "@/components/ui/AcademiaRewards";
 import Button from "@/components/ui/Button";
@@ -26,8 +23,6 @@ type RewardsCopy = {
     restaurantIntro: string;
     restaurantRate: string;
     restaurantDescription: string;
-    automatic: string;
-    onRegistration: string;
     registerLabel: string;
     restaurantNote: string;
     pathTitle: string;
@@ -62,8 +57,6 @@ const copyByLocale: Record<Locale, RewardsCopy> = {
         restaurantRate: "1 балл = 1 ₽",
         restaurantDescription:
             "Откройте для себя мир гастрономии ACADEMIA и дополните ваш отдых классической кухней в графском особняке, французским акцентом в брассери или итальянским аккордом с видом на Фонтанку.",
-        automatic: "Автоматически",
-        onRegistration: "При регистрации",
         registerLabel: "ЗАРЕГИСТРИРОВАТЬСЯ",
         restaurantNote: "Бонусы не суммируются с другими акциями и скидками.",
         pathTitle: "Ваш путь привилегий",
@@ -95,8 +88,6 @@ const copyByLocale: Record<Locale, RewardsCopy> = {
         restaurantRate: "1 point = ₽1",
         restaurantDescription:
             "Discover ACADEMIA dining during your stay. Enjoy classic cuisine in a count’s mansion, a taste of France at our brasserie or Italian flavours overlooking the Fontanka River.",
-        automatic: "Automatically",
-        onRegistration: "On registration",
         registerLabel: "REGISTER",
         restaurantNote:
             "Points cannot be combined with other offers or discounts.",
@@ -217,58 +208,24 @@ export default function RewardsPage({
                 </FadeUp>
             </section>
             {restaurantPreview && (
-                <section className="mx-auto grid w-full max-w-7xl items-center gap-6 px-6 pt-2 pb-8 xl:grid-cols-[5fr_6fr] xl:gap-x-12 xl:gap-y-5 xl:px-0 xl:pb-10">
-                    <div className="flex flex-col gap-3">
-                        <h2 className="text-xl xl:text-2xl">
-                            {copy.restaurantTitle}
-                        </h2>
-                        <p>
-                            {copy.restaurantIntro}
-                            <br />
-                            {copy.restaurantRate}
-                        </p>
-                        <p>{copy.restaurantDescription}</p>
-                        <p className="text-sm">{copy.restaurantNote}</p>
-                    </div>
-                    <div className="grid gap-4 sm:grid-cols-2 xl:row-span-2">
-                        {restaurantGroups.map(({ tiers, registration }) => (
-                            <div
-                                key={tiers[0]}
-                                className="rounded-xl bg-brand-light p-4 xl:p-6"
-                            >
-                                <h3 className="text-base text-brand-red">
-                                    {registration
-                                        ? copy.onRegistration
-                                        : copy.automatic}
-                                </h3>
-                                <dl className="mt-2 divide-y divide-black/15">
-                                    {tiers.map((label) => (
-                                        <div
-                                            key={label}
-                                            className="flex justify-between gap-2 py-2 last:pb-0"
-                                        >
-                                            <dt>{label}</dt>
-                                            <dd className="font-bold">
-                                                {formatPoints(
-                                                    restaurantRewards[label],
-                                                    locale,
-                                                )}
-                                            </dd>
-                                        </div>
-                                    ))}
-                                </dl>
-                            </div>
-                        ))}
-                    </div>
-                    <div className="justify-self-start">
-                        <Button
-                            href={restaurantSignup}
-                            target="_blank"
-                            variant="primary"
-                        >
-                            {copy.registerLabel}
-                        </Button>
-                    </div>
+                <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-4 px-6 pb-6 text-center xl:pb-8">
+                    <h2 className="text-xl xl:text-2xl">
+                        {copy.restaurantTitle}
+                    </h2>
+                    <p>
+                        {copy.restaurantIntro}
+                        <br />
+                        {copy.restaurantRate}
+                    </p>
+                    <p>{copy.restaurantDescription}</p>
+                    <p>{copy.restaurantNote}</p>
+                    <Button
+                        href={restaurantSignup}
+                        target="_blank"
+                        variant="primary"
+                    >
+                        {copy.registerLabel}
+                    </Button>
                 </section>
             )}
             <AcademiaRewards
