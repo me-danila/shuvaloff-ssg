@@ -237,11 +237,11 @@ export default function AcademiaRewards({
                                     {tier.discount}
                                 </div>
                                 <p
-                                    className={`font-history text-xl xl:text-2xl${restaurantPreview ? " flex items-center justify-between gap-1" : ""}`}
+                                    className={`font-history text-xl xl:text-2xl${restaurantPreview ? " flex flex-wrap items-center justify-between gap-1" : ""}`}
                                 >
                                     {tier.label}
                                     {restaurantPreview && (
-                                        <span className="font-sans text-sm font-normal normal-case whitespace-nowrap bg-white rounded px-2 py-1">
+                                        <span className="font-century-v2 text-sm font-normal normal-case whitespace-nowrap bg-white rounded px-2 py-1">
                                             {tier.nights}
                                         </span>
                                     )}
