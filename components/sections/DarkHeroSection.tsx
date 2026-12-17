@@ -54,12 +54,15 @@ export default function DarkHeroSection({
     const mobileImage = imageMobile ?? image;
 
     return (
-        <section className="relative bg-zinc-950 text-white overflow-hidden">
-            {/* MOBILE: фото снизу */}
+        <section
+            className={`relative bg-zinc-950 text-white overflow-hidden${compact ? " max-sm:flex max-sm:flex-col" : ""}`}
+        >
+            {/* В Rewards чёрное поле занимает верхние 447 из 1983 px.
+                Убираем его из потока, переход заканчивается выше лица. */}
             <div
                 className={
                     compact
-                        ? "absolute inset-x-0 bottom-0 h-[60%] min-[960px]:hidden"
+                        ? "relative max-sm:order-last max-sm:aspect-[1647/1983] max-sm:-mt-[27%] max-sm:[mask-image:linear-gradient(transparent_22.5%,#00000012_24.5%,#00000040_27%,#00000080_29.25%,#000000bf_31.5%,#000000ed_34%,black_36%)] sm:absolute sm:inset-x-0 sm:bottom-0 sm:h-[60%] min-[960px]:hidden"
                         : "absolute inset-x-0 bottom-0 h-[55%] xl:hidden"
                 }
             >
@@ -70,11 +73,15 @@ export default function DarkHeroSection({
                     fill
                     sizes="100vw"
                     loading="lazy"
-                    className={`object-cover ${imageMobile?.position ? `object-${imageMobile.position}` : "object-top"}`}
+                    className={`object-cover ${compact ? "max-sm:object-contain" : ""} ${imageMobile?.position ? `object-${imageMobile.position}` : "object-top"}`}
                 />
                 {mobileImageGradient ? (
                     <div
-                        className="absolute inset-0"
+                        className={
+                            compact
+                                ? "absolute inset-0 max-sm:hidden"
+                                : "absolute inset-0"
+                        }
                         style={{
                             background: compact
                                 ? "linear-gradient(180deg, #09090b 0%, rgba(9,9,11,.72) 58%, rgba(9,9,11,.62) 84%, transparent)"
@@ -121,7 +128,7 @@ export default function DarkHeroSection({
             <div
                 className={
                     compact
-                        ? "relative z-10 mx-auto flex w-full max-w-[600px] flex-col justify-center gap-5 px-5 pt-6 pb-16 min-h-[537px] min-[480px]:min-h-[436px] min-[640px]:min-h-[487px] min-[640px]:gap-8 min-[640px]:px-0 min-[640px]:py-8 min-[960px]:ml-[max(24px,calc((100%_-_1200px)/2))] min-[960px]:min-h-[543px]"
+                        ? "relative z-10 mx-auto flex w-full max-w-[600px] flex-col justify-center gap-5 px-5 pt-6 pb-16 max-sm:pb-6 min-[640px]:min-h-[487px] min-[640px]:gap-8 min-[640px]:px-0 min-[640px]:py-8 min-[960px]:ml-[max(24px,calc((100%_-_1200px)/2))] min-[960px]:min-h-[543px]"
                         : `relative z-10 px-6 pt-12 pb-64 xl:pb-40 xl:px-20 xl:pt-20 ${sizeClass[size]} flex flex-col gap-8`
                 }
             >
