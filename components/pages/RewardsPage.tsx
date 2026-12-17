@@ -131,14 +131,12 @@ export default function RewardsPage({
     restaurantPreview?: boolean;
 }) {
     const copy = copyByLocale[locale];
-    const pathText = restaurantPreview
-        ? copy.pathText.replace(
-              locale === "ru"
-                  ? "и доступ к особым привилегиям."
-                  : "and access to special privileges.",
-              (phrase) => phrase.replaceAll(" ", "\u00a0"),
-          )
-        : copy.pathText;
+    const pathText = copy.pathText.replace(
+        locale === "ru"
+            ? "и доступ к особым привилегиям."
+            : "and access to special privileges.",
+        (phrase) => phrase.replaceAll(" ", "\u00a0"),
+    );
     const path = restaurantPreview ? "/rewards-tg57/" : "/rewards/";
     const registrationUrl = `https://guest.travelline.ru/guest-account/41018/profile/login${locale === "en" ? "?lang=en" : ""}`;
 
@@ -180,22 +178,18 @@ export default function RewardsPage({
             <DarkHeroSection
                 locale={locale}
                 imageMobile={{
-                    unoptimized: restaurantPreview || undefined,
-                    src: restaurantPreview
-                        ? "/images/rewards-mobile.webp"
-                        : "https://academia.spb.ru/wp-content/uploads/2026/03/4-1.png",
+                    unoptimized: true,
+                    src: "/images/rewards-mobile.webp",
                     alt: "ACADEMIA REWARDS",
                 }}
                 image={{
-                    position: restaurantPreview ? "70% center" : undefined,
-                    unoptimized: restaurantPreview || undefined,
-                    src: restaurantPreview
-                        ? "/images/rewards-wide.webp"
-                        : "https://academia.spb.ru/wp-content/uploads/2026/03/d32fcd65cc116fb595757b63897e833e4ed4caf6.png",
+                    position: "70% center",
+                    unoptimized: true,
+                    src: "/images/rewards-wide.webp",
                     alt: "ACADEMIA REWARDS",
                 }}
                 size="3xl"
-                compact={restaurantPreview}
+                compact
                 blocks={[
                     {
                         title: copy.loyaltyTitle,
@@ -212,13 +206,7 @@ export default function RewardsPage({
                     <h2>{copy.pathTitle}</h2>
                 </FadeUp>
                 <FadeUp delay={0.1}>
-                    <p
-                        className={
-                            restaurantPreview ? "mb-4 wrap-break-word" : "mb-4"
-                        }
-                    >
-                        {pathText}
-                    </p>
+                    <p className="mb-4 wrap-break-word">{pathText}</p>
                 </FadeUp>
                 <FadeUp delay={0.2}>
                     <Button
@@ -230,46 +218,40 @@ export default function RewardsPage({
                     </Button>
                 </FadeUp>
             </section>
-            {restaurantPreview && (
-                <section className="w-full bg-brand-light px-6 py-9 xl:py-12">
-                    <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
-                        <h2 className="text-xl xl:text-2xl">
-                            {copy.restaurantTitle}
-                        </h2>
-                        <p>
-                            {copy.restaurantIntro}
-                            <strong className="mt-1 block text-brand-red">
-                                {copy.restaurantRate}
-                            </strong>
-                        </p>
-                        <p>{copy.restaurantDescription}</p>
-                        <p>{copy.restaurantNote}</p>
-                        <Button
-                            className="mt-2"
-                            href={restaurantSignup}
-                            target="_blank"
-                            variant="primary"
-                        >
-                            {copy.registerLabel}
-                        </Button>
-                    </div>
-                </section>
-            )}
-            <AcademiaRewards
-                locale={locale}
-                restaurantPreview={restaurantPreview}
-            >
-                {restaurantPreview && (
-                    <div className="self-center">
-                        <Button
-                            href={registrationUrl}
-                            target="_blank"
-                            variant="primary"
-                        >
-                            {copy.registerLabel}
-                        </Button>
-                    </div>
-                )}
+
+            <section className="w-full bg-brand-light px-6 py-9 xl:py-12">
+                <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
+                    <h2 className="text-xl xl:text-2xl">
+                        {copy.restaurantTitle}
+                    </h2>
+                    <p>
+                        {copy.restaurantIntro}
+                        <strong className="mt-1 block text-brand-red">
+                            {copy.restaurantRate}
+                        </strong>
+                    </p>
+                    <p>{copy.restaurantDescription}</p>
+                    <p>{copy.restaurantNote}</p>
+                    <Button
+                        className="mt-2"
+                        href={restaurantSignup}
+                        target="_blank"
+                        variant="primary"
+                    >
+                        {copy.registerLabel}
+                    </Button>
+                </div>
+            </section>
+            <AcademiaRewards locale={locale} restaurantPreview>
+                <div className="self-center">
+                    <Button
+                        href={registrationUrl}
+                        target="_blank"
+                        variant="primary"
+                    >
+                        {copy.registerLabel}
+                    </Button>
+                </div>
             </AcademiaRewards>
             <Divider />
             <ContactsSection />
