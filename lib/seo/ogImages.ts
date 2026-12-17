@@ -6,7 +6,6 @@
  */
 export const OG_IMAGE_OVERRIDES: Record<string, string> = {
     "/rewards/": "/images/og-rewards-breakfast.jpg",
-    "/rewards-tg57/": "/images/og-rewards-breakfast.jpg",
     "/rooms/historical/dashkova/":
         "https://academia.spb.ru/wp-content/uploads/2026/10/16__MMI0825_018_maxiimov-2.jpg",
     "/rooms/historical/shuvalov/":

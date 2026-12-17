@@ -123,13 +123,7 @@ const seo = {
 
 const CRUMB_PATHS = ["/"];
 
-export default function RewardsPage({
-    locale,
-    restaurantPreview = false,
-}: {
-    locale: Locale;
-    restaurantPreview?: boolean;
-}) {
+export default function RewardsPage({ locale }: { locale: Locale }) {
     const copy = copyByLocale[locale];
     const pathText = copy.pathText.replace(
         locale === "ru"
@@ -137,7 +131,7 @@ export default function RewardsPage({
             : "and access to special privileges.",
         (phrase) => phrase.replaceAll(" ", "\u00a0"),
     );
-    const path = restaurantPreview ? "/rewards-tg57/" : "/rewards/";
+    const path = "/rewards/";
     const registrationUrl = `https://guest.travelline.ru/guest-account/41018/profile/login${locale === "en" ? "?lang=en" : ""}`;
 
     return (
