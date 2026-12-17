@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Snowfall from "@/app/(ru)/home-preview/Snowfall";
+import WindowLights from "@/app/(ru)/home-preview/WindowLights";
+import styles from "@/app/(ru)/home-preview/winter.module.css";
 import HomePage from "@/components/pages/HomePage";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 
@@ -12,8 +15,13 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function EnPage() {
     return (
-        <div className="v2-fonts">
-            <HomePage locale="en" />
+        <div className={`v2-fonts ${styles.winter}`}>
+            <HomePage
+                locale="en"
+                facadeImage="/home-preview/shuvaloff-decor.avif"
+                facadeOverlay={<WindowLights label="Enable twinkling lights" />}
+                bookingDecoration={<Snowfall />}
+            />
         </div>
     );
 }

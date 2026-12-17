@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Snowfall from "@/app/(ru)/home-preview/Snowfall";
+import WindowLights from "@/app/(ru)/home-preview/WindowLights";
+import styles from "@/app/(ru)/home-preview/winter.module.css";
 import HomePage from "@/components/pages/HomePage";
 import { ServiceGalleryGrid } from "@/components/sections/ServiceGallery";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
@@ -13,8 +16,14 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function Page() {
     return (
-        <div className="v2-fonts">
-            <HomePage locale="ru" impressionsGrid={<ServiceGalleryGrid />} />
+        <div className={`v2-fonts ${styles.winter}`}>
+            <HomePage
+                locale="ru"
+                facadeImage="/home-preview/shuvaloff-decor.avif"
+                facadeOverlay={<WindowLights />}
+                bookingDecoration={<Snowfall />}
+                impressionsGrid={<ServiceGalleryGrid />}
+            />
         </div>
     );
 }

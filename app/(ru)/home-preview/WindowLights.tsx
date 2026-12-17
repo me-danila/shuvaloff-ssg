@@ -24,12 +24,16 @@ const windows = [
     [1022, 35, 395, 413, 473, 10],
 ];
 
-export default function WindowLights() {
+export default function WindowLights({
+    label = "Включить мерцание",
+}: {
+    label?: string;
+}) {
     return (
         <>
             <label className={styles.toggle}>
                 <input type="checkbox" />
-                Включить мерцание
+                {label}
             </label>
             <svg
                 aria-hidden="true"
