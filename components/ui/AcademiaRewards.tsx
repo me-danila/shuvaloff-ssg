@@ -246,9 +246,6 @@ export default function AcademiaRewards({
                                         </span>
                                     )}
                                 </p>
-                                <p className="text-xs text-warm-gray">
-                                    ACADEMIA REWARDS
-                                </p>
                             </div>
 
                             {/* Привилегии */}
