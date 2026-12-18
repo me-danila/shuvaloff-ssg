@@ -120,13 +120,13 @@ const previewPerks: Record<Locale, Record<Tier["label"], string[]>> = {
         SILVER: [
             "Поздний выезд*",
             "Скидка 15% на проживание во всех отелях",
-            "Скидка 15% на все виды услуг в ACADEMIA массаж & спа",
+            "Скидка 15% на все виды услуг в ACADEMIA массаж & спа",
             "500 приветственных баллов на посещение ресторанов ACADEMIA.",
             "Оплатите до 30% счета при первом визите.",
         ],
         GOLD: [
             "Скидка 20% на проживание во всех отелях",
-            "Скидка 15% на все виды услуг в ACADEMIA массаж & спа",
+            "Скидка 15% на все виды услуг в ACADEMIA массаж & спа",
             "Поздний выезд*",
             "Трансфер премиум класса в одну сторону*",
             "3 000 баллов на посещение ресторанов ACADEMIA",
@@ -134,7 +134,7 @@ const previewPerks: Record<Locale, Record<Tier["label"], string[]>> = {
         ],
         DIAMOND: [
             "Скидка 25% на проживание во всех отелях",
-            "Скидка 20% на все виды услуг в ACADEMIA массаж & спа",
+            "Скидка 20% на все виды услуг в ACADEMIA массаж & спа",
             "Ранний заезд и поздний выезд*",
             "Трансфер премиум класса в одну сторону*",
             "5 000 баллов на посещение ресторанов ACADEMIA",
@@ -151,13 +151,13 @@ const previewPerks: Record<Locale, Record<Tier["label"], string[]>> = {
         SILVER: [
             "Late check-out*",
             "15% off stays at all hotels",
-            "15% off all services at ACADEMIA Massage & Spa",
+            "15% off all services at ACADEMIA Massage & Spa",
             "500 welcome points to spend at ACADEMIA restaurants",
             "Pay up to 30% of your bill with points on your first visit.",
         ],
         GOLD: [
             "20% off stays at all hotels",
-            "15% off all services at ACADEMIA Massage & Spa",
+            "15% off all services at ACADEMIA Massage & Spa",
             "Late check-out*",
             "One-way premium transfer*",
             "3,000 points to spend at ACADEMIA restaurants",
@@ -165,7 +165,7 @@ const previewPerks: Record<Locale, Record<Tier["label"], string[]>> = {
         ],
         DIAMOND: [
             "25% off stays at all hotels",
-            "20% off all services at ACADEMIA Massage & Spa",
+            "20% off all services at ACADEMIA Massage & Spa",
             "Early check-in and late check-out*",
             "One-way premium transfer*",
             "5,000 points to spend at ACADEMIA restaurants",
