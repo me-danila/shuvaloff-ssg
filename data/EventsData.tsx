@@ -249,9 +249,9 @@ const lottoPosters = {
     "2026-12-30T19:00": lottoTable,
     "2027-01-02T19:00": lottoSalon,
     "2027-01-06T19:00": lottoTable,
-    "2027-01-13T19:00": lottoSalon,
-    "2027-01-20T19:00": lottoTable,
-    "2027-01-27T19:00": lottoSalon,
+    "2027-01-13T19:00": "/images/events/lotto-january-2027.webp",
+    "2027-01-20T19:00": "/images/events/lotto-january-2027.webp",
+    "2027-01-27T19:00": "/images/events/lotto-january-2027.webp",
 };
 
 const lottoSchedule = {
@@ -1448,18 +1448,23 @@ const EVENT_DUPLICATES: {
     {
         baseSlug: "masonic-petersburg",
         slug: "masonic-petersburg-january-2027",
-        imgUrl: "/images/events/masonic-petersburg.webp",
+        imgUrl: "/images/events/masonic-january-2027.webp",
+        overrides: {
+            ru: { mediaObjectPosition: "50% 15%" },
+            en: { mediaObjectPosition: "50% 15%" },
+        },
         dates: ["2027-01-14T19:00"],
     },
     {
         baseSlug: "noble-investments",
         slug: "noble-investments-january-2027",
-        imgUrl: "/images/events/winter-canal.webp",
+        imgUrl: "/images/events/noble-investments-january-2027.webp",
         dates: ["2027-01-21T19:00"],
     },
     {
         baseSlug: "income-house",
         slug: "income-house-january-2027",
+        imgUrl: "/images/events/income-house-january-2027.webp",
         dates: ["2027-01-28T19:00"],
     },
 ];
