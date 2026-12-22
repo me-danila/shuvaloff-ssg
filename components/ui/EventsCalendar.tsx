@@ -1,9 +1,10 @@
 "use client";
 
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Button from "@/components/ui/Button";
 import { getEventCards, getUpcomingEventCards } from "@/data/EventsData";
+import { useDesktopEventMonth } from "@/hooks/useDesktopEventMonth";
 import { getEventToday } from "@/lib/eventDates";
 import type { Locale } from "@/lib/i18n/routing";
 import { useLocale } from "@/lib/i18n/useLocale";
@@ -69,16 +70,6 @@ function buildGrid(year: number, month: number) {
     );
 }
 
-function scrollToEvent(selector: string) {
-    document.querySelector(selector)?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
-        block: "start",
-        inline: "start",
-    });
-}
-
 function canGoBack(year: number, month: number) {
     return (
         `${year}-${String(month + 1).padStart(2, "0")}` >
@@ -114,6 +105,17 @@ export default function EventsCalendar() {
         return { year: base.getFullYear(), month: base.getMonth() };
     });
 
+    const setVisibleMonth = useCallback((key: string) => {
+        const [year, monthNumber] = key.split("-").map(Number);
+        const month = monthNumber - 1;
+        setView((current) =>
+            current.year === year && current.month === month
+                ? current
+                : { year, month },
+        );
+    }, []);
+    const scrollToEvent = useDesktopEventMonth(setVisibleMonth);
+
     const cells = buildGrid(view.year, view.month);
     const monthKey = `${view.year}-${String(view.month + 1).padStart(2, "0")}`;
 
@@ -142,7 +144,10 @@ export default function EventsCalendar() {
                     >
                         <CaretLeftIcon size={18} weight="bold" />
                     </button>
-                    <span className="px-2 text-center font-history text-lg font-semibold uppercase tracking-wide text-brand-brown">
+                    <span
+                        data-event-calendar-month={monthKey}
+                        className="px-2 text-center font-history text-lg font-semibold uppercase tracking-wide text-brand-brown"
+                    >
                         <span className="xl:hidden">
                             {TITLE_PREFIX[locale]}{" "}
                         </span>
