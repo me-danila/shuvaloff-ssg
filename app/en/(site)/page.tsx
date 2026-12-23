@@ -18,7 +18,7 @@ export default function EnPage() {
         <div className={`v2-fonts ${styles.winter}`}>
             <HomePage
                 locale="en"
-                facadeImage="/home-preview/shuvaloff-decor.avif"
+                facadeImage="/home-preview/shuvaloff-winter-pipefree-v1.webp"
                 facadeOverlay={<WindowLights label="Enable twinkling lights" />}
                 bookingDecoration={<Snowfall />}
             />

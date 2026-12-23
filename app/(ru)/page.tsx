@@ -19,7 +19,7 @@ export default function Page() {
         <div className={`v2-fonts ${styles.winter}`}>
             <HomePage
                 locale="ru"
-                facadeImage="/home-preview/shuvaloff-decor.avif"
+                facadeImage="/home-preview/shuvaloff-winter-pipefree-v1.webp"
                 facadeOverlay={<WindowLights />}
                 bookingDecoration={<Snowfall />}
                 impressionsGrid={<ServiceGalleryGrid />}
