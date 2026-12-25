@@ -36,27 +36,8 @@
     }
 }
 
-.toggle {
-    display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .toggle {
-        position: absolute;
-        z-index: 20;
-        top: 24%;
-        right: 1rem;
-        display: flex;
-        gap: 0.5rem;
-        padding: 0.75rem;
-        border-radius: 0.5rem;
-        background: #261b14e6;
-        color: white;
-        font-size: 0.875rem;
-        cursor: pointer;
-    }
-
-    .toggle:not(:has(:checked)) + .lights .glow {
+    .lights .glow {
         animation: none;
         opacity: 0.09;
     }

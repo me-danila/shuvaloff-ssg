@@ -108,17 +108,9 @@ const windows = [
     }),
 ] as const;
 
-export default function WindowLights({
-    label = "Включить мерцание",
-}: {
-    label?: string;
-}) {
+export default function WindowLights() {
     return (
         <>
-            <label className={styles.toggle}>
-                <input type="checkbox" />
-                {label}
-            </label>
             <svg
                 aria-hidden="true"
                 className={styles.lights}

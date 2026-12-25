@@ -19,7 +19,7 @@ export default function EnPage() {
             <HomePage
                 locale="en"
                 facadeImage="/home-preview/shuvaloff-decor.avif"
-                facadeOverlay={<WindowLights label="Enable twinkling lights" />}
+                facadeOverlay={<WindowLights />}
                 bookingDecoration={<Snowfall />}
             />
         </div>
