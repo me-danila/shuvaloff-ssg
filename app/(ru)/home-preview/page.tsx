@@ -28,7 +28,7 @@ export default function Page() {
                 locale="ru"
                 facadeImage={
                     WINTER_EFFECTS_ENABLED
-                        ? "/home-preview/shuvaloff-winter-pipefree-v1.webp"
+                        ? "/home-preview/shuvaloff-decor.avif"
                         : undefined
                 }
                 facadeOverlay={WINTER_EFFECTS_ENABLED && <WindowLights />}

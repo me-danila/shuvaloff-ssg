@@ -44,103 +44,68 @@ function arch(
     return `M${left} ${bottom}V${shoulder}Q${controlLeft} ${crown} ${mid - 2} ${crown}V${bottom}Z M${mid + 2} ${bottom}V${crown}Q${controlRight} ${crown} ${right} ${shoulder}V${bottom}Z`;
 }
 
-// Measured glass insets on the actual winter WebP (2560 × 1097 pixels).
-// Keep the solid frames, both horizontal bars and the lower garlands outside
-// every pane. The 18 independent animation phases are unchanged.
+// Measured on the restored, original winter facade with pipes
+// (1920 × 1428 AVIF, glass coordinate system 1200 × 893).
+// Keep masonry, solid frames, horizontal glazing bars, mullions and snow out.
+// Phases and clipping are preserved from the previous release.
+const upper = [
+    [152, 30, 281, 296, 324, 7],
+    [266, 32, 280, 296, 325, 1],
+    [381, 33, 281, 296, 325, 10],
+    [487, 34, 280, 295, 325, 4],
+    [585, 34, 281, 296, 325, 12],
+    [683, 34, 280, 295, 325, 7],
+    [790, 33, 281, 296, 325, 2],
+    [908, 30, 281, 296, 325, 9],
+    [1025, 28, 281, 296, 325, 5],
+] as const;
+const lower = [
+    [150, 34, 396, 415, 473, 2],
+    [264, 37, 395, 415, 473, 11],
+    [378, 38, 395, 415, 473, 5],
+    [484, 39, 394, 413, 473, 9],
+    [580, 44, 391, 408, 473, 1],
+    [681, 39, 394, 414, 473, 12],
+    [788, 38, 395, 414, 473, 6],
+    [905, 37, 395, 414, 473, 3],
+    [1022, 35, 395, 413, 473, 10],
+] as const;
+
 const windows = [
-    // Upper row, left to right.
-    [
-        7,
-        rect([647, 694, 458, 475]),
-        sashes([647, 664], [678, 694], [489, 523], [530, 561]),
-    ],
-    [
-        1,
-        rect([805, 856, 458, 475]),
-        sashes([805, 825], [837, 856], [489, 523], [530, 561]),
-    ],
-    [
-        10,
-        rect([967, 1018, 458, 475]),
-        sashes([967, 984], [999, 1018], [489, 523], [530, 561]),
-    ],
-    [
-        4,
-        rect([1118, 1170, 457, 474]),
-        sashes([1118, 1138], [1150, 1170], [487, 523], [530, 561]),
-    ],
-    [
-        12,
-        arch(1256, 1315, 447, 466, 470),
-        sashes([1259, 1279], [1291, 1314], [483, 523], [530, 561]),
-    ],
-    [
-        7,
-        rect([1397, 1451, 457, 475]),
-        sashes([1397, 1419], [1430, 1451], [488, 523], [530, 561]),
-    ],
-    [
-        2,
-        rect([1554, 1602, 458, 475]),
-        sashes([1554, 1573], [1583, 1602], [489, 523], [530, 561]),
-    ],
-    [
-        9,
-        rect([1711, 1760, 458, 475]),
-        sashes([1711, 1729], [1740, 1760], [489, 523], [530, 561]),
-    ],
-    [
-        5,
-        rect([1863, 1910, 458, 476]),
-        sashes([1863, 1879], [1892, 1910], [490, 523], [530, 561]),
-    ],
-    // Lower row. Arches follow the glazing rather than the stone surrounds.
-    [
-        2,
-        arch(655, 703, 685, 694, 718),
-        sashes([647, 669], [682, 702], [731, 768], [774, 786]),
-    ],
-    [
-        11,
-        arch(803, 862, 681, 693, 718),
-        sashes([803, 827], [839, 861], [731, 768], [774, 785]),
-    ],
-    [
-        5,
-        arch(965, 1022, 684, 693, 718, 991),
-        sashes([966, 988], [1000, 1021], [731, 768], [774, 785]),
-    ],
-    [
-        9,
-        arch(1113, 1174, 681, 693, 718, 1143),
-        sashes([1113, 1138], [1149, 1173], [731, 768], [774, 781]),
-    ],
-    // Entrance transom: four distinct glazed panels and wooden door below.
-    [
-        1,
-        "M1250 726V700Q1258 694 1267 692V726Z M1271 726V690Q1277 688 1282 688V726Z M1287 726V688Q1299 688 1307 692V726Z M1312 726V694Q1318 697 1324 701V726Z",
-        "",
-    ],
-    [
-        12,
-        arch(1397, 1459, 681, 693, 718, 1426),
-        sashes([1397, 1422], [1433, 1458], [731, 768], [774, 781]),
-    ],
-    [
-        6,
-        arch(1550, 1604, 682, 693, 718, 1580),
-        sashes([1551, 1573], [1583, 1603], [731, 768], [774, 786]),
-    ],
-    [
-        3,
-        arch(1708, 1761, 684, 693, 718, 1733),
-        sashes([1708, 1729], [1741, 1760], [731, 768], [774, 785]),
-    ],
-    [
-        10,
-        arch(1861, 1916, 683, 693, 718, 1888),
-        sashes([1862, 1882], [1893, 1915], [731, 768], [774, 785]),
-    ],
+    ...upper.map(([x, width, top, bar, bottom, phase]) => {
+        const left = x + 2;
+        const right = x + width - 2;
+        const mid = (left + right) / 2;
+        return [
+            phase,
+            rect([left, right, top + 1, bar - 5]),
+            sashes(
+                [left, mid - 4],
+                [mid + 4, right],
+                [bar + 3, 308],
+                [312, bottom - 3],
+            ),
+        ] as const;
+    }),
+    ...lower.map(([x, width, top, bar, bottom, phase]) => {
+        const left = x + 3;
+        const right = x + width - 3;
+        const mid = (left + right) / 2;
+        const transom =
+            x === 580
+                ? arch(left, right, 382, 393, bar - 5, mid)
+                : rect([left, right, top + 2, bar - 5]);
+        return [
+            phase,
+            transom,
+            sashes(
+                [left, mid - 4],
+                [mid + 4, right],
+                [bar + 4, 440],
+                [444, bottom - 4],
+            ),
+        ] as const;
+    }),
 ] as const;
 
 export default function WindowLights({
@@ -157,7 +122,7 @@ export default function WindowLights({
             <svg
                 aria-hidden="true"
                 className={styles.lights}
-                viewBox="0 0 2560 1097"
+                viewBox="0 0 1200 893"
                 preserveAspectRatio="xMidYMid slice"
             >
                 <defs>
