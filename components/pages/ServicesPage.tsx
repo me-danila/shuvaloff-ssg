@@ -89,7 +89,7 @@ export default function ServicesPage({ locale }: { locale: Locale }) {
                             : "Additional services",
                     description:
                         locale === "ru"
-                            ? "Дополнительные услуги, консьерж-сервис и персональные предложения для гостей отеля."
+                            ? "Дополнительные услуги, консьерж-служба и персональные предложения для гостей отеля."
                             : "Additional services, concierge support, and tailor-made offers for hotel guests.",
                     breadcrumbs: [
                         {

@@ -16,7 +16,7 @@ export async function GET() {
 
     const body = `# ACADEMIA Особняк Шувалова
 
-> Бутик-отель в бережно отреставрированном особняке XIX века в центре Санкт-Петербурга (${HOTEL_ADDRESS.streetAddress}, ${HOTEL_ADDRESS.addressLocality}). Исторические люксы и современные номера, бутик-ресторан, СПА, консьерж-сервис. Заезд 14:00, выезд 12:00. Телефон: ${HOTEL_CONTACTS.telephoneDisplay}, почта: ${HOTEL_CONTACTS.email}.
+> Бутик-отель в бережно отреставрированном особняке XIX века в центре Санкт-Петербурга (${HOTEL_ADDRESS.streetAddress}, ${HOTEL_ADDRESS.addressLocality}). Исторические люксы и современные номера, бутик-ресторан, СПА, консьерж-служба. Заезд 14:00, выезд 12:00. Телефон: ${HOTEL_CONTACTS.telephoneDisplay}, почта: ${HOTEL_CONTACTS.email}.
 
 ## Основные страницы
 

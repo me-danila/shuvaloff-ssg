@@ -149,7 +149,7 @@ export const buildSiteSchema = (locale: Locale) => ({
                     name:
                         locale === "en"
                             ? "Concierge service"
-                            : "Консьерж-сервис",
+                            : "Консьерж-служба",
                     value: true,
                 },
             ],

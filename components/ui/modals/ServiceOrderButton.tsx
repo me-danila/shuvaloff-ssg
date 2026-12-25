@@ -191,41 +191,60 @@ export function ServiceOrderContacts({
                         : "mt-6 grid gap-2.5 sm:grid-cols-2"
                 }
             >
-                {contacts.map(({ title, href, icon }) => (
-                    <a
-                        key={href}
-                        href={href}
-                        target={href.startsWith("tel:") ? undefined : "_blank"}
-                        rel="noopener noreferrer"
-                        className="relative flex min-h-14 items-center gap-3 rounded-md border border-neutral-300 p-2 transition-colors hover:border-black focus-visible:outline-black sm:flex-col sm:items-start sm:p-4"
-                    >
-                        <span
-                            aria-hidden="true"
-                            className="grid size-9 shrink-0 place-items-center text-black"
+                {contacts.map(({ title, href, icon }) => {
+                    const disabled = !page && title === "Max";
+                    const Tag = disabled ? "span" : "a";
+                    const props = disabled
+                        ? { "aria-disabled": true as const }
+                        : {
+                              href,
+                              target: href.startsWith("tel:")
+                                  ? undefined
+                                  : "_blank",
+                              rel: "noopener noreferrer",
+                          };
+                    return (
+                        <Tag
+                            key={href}
+                            {...props}
+                            className={
+                                "relative flex min-h-14 items-center gap-3 rounded-md border border-neutral-300 p-2 sm:flex-col sm:items-start sm:p-4" +
+                                (disabled
+                                    ? " cursor-default"
+                                    : " transition-colors hover:border-black focus-visible:outline-black")
+                            }
                         >
-                            {icon}
-                        </span>
-                        <span className="flex-1">
-                            <strong className="block text-sm tracking-widest uppercase">
-                                {title === "Phone"
-                                    ? copy.call
-                                    : title === "WhatsApp"
-                                      ? "WhatsApp*"
-                                      : title}
-                            </strong>
-                            <span className="block text-sm/5">
-                                {title === "Phone"
-                                    ? (phoneCaption ?? copy.phone)
-                                    : copy.message + title}
+                            <span
+                                aria-hidden="true"
+                                className="grid size-9 shrink-0 place-items-center text-black"
+                            >
+                                {icon}
                             </span>
-                        </span>
-                        <ArrowRight
-                            aria-hidden="true"
-                            size={18}
-                            className="mr-1 shrink-0 text-neutral-500 sm:absolute sm:top-6 sm:right-4"
-                        />
-                    </a>
-                ))}
+                            <span className="flex-1">
+                                <strong className="block text-sm tracking-widest uppercase">
+                                    {title === "Phone"
+                                        ? copy.call
+                                        : title === "WhatsApp"
+                                          ? "WhatsApp*"
+                                          : title}
+                                </strong>
+                                <span className="block text-sm/5">
+                                    {title === "Phone"
+                                        ? (phoneCaption ?? copy.phone)
+                                        : copy.message + title}
+                                </span>
+                            </span>
+                            <ArrowRight
+                                aria-hidden="true"
+                                size={18}
+                                className={
+                                    "mr-1 shrink-0 text-neutral-500 sm:absolute sm:top-6 sm:right-4" +
+                                    (disabled ? " invisible" : "")
+                                }
+                            />
+                        </Tag>
+                    );
+                })}
             </div>
             <p className="mt-5 text-xs/4 text-neutral-600">{copy.note}</p>
         </>

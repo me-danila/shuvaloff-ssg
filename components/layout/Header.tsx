@@ -96,7 +96,7 @@ const navItemsByLocale: Record<Locale, NavItem[]> = {
                 { label: "Сценарии отдыха", href: "/#scenarios" },
                 { label: "Программа привилегий", href: "/rewards/" },
                 { label: "Реферальная программа", href: "/rewards/referral/" },
-                { label: "Консьерж-сервис", href: "/services/concierge/" },
+                { label: "Консьерж-служба", href: "/services/concierge/" },
                 { label: "Дополнительные услуги", href: "/services/" },
                 { label: "Рады вашему питомцу", href: "/services/pets/" },
             ],

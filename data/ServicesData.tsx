@@ -231,7 +231,7 @@ export const AllServices: Record<Locale, Service[]> = {
             externalLink: "https://shuvaloff.academia-spa.ru/",
         },
         {
-            title: "ACADEMIA Консьерж‑сервис",
+            title: "ACADEMIA Консьерж-служба",
             subtitle:
                 "Наша консьерж служба освободит Вас не только от рутинных дел, но и погрузит в эпоху историзма, что позволит Вам почувствовать себя настоящим графом и княгиней!",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/03/concierge.png",
