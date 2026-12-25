@@ -91,7 +91,7 @@ export default function SalesGrid({ locale }: { locale: Locale }) {
                                 </Button>
                             )}
                             <Button
-                                href={href}
+                                href={sale.bookingCtaHref ?? href}
                                 target={isExternal ? "_blank" : undefined}
                                 variant={"primary"}
                                 size="xl"

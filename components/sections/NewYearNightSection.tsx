@@ -41,7 +41,7 @@ const copyByLocale: Record<Locale, SectionCopy> = {
             "Вместо обычного ресторанного праздника — камерный вечер в атмосфере светского салона: графская семья, праздничный стол, живая музыка, танцы и традиции дома Шуваловых.",
         programLabel: "ПРОГРАММА ВЕЧЕРА",
         tableLabel: "ЗАБРОНИРОВАТЬ СТОЛ",
-        bookLabel: "ГРАФСКИЙ НОВЫЙ ГОД 2027",
+        bookLabel: "ЗАБРОНИРОВАТЬ НОМЕР",
         sliderLabels: {
             region: "Программа новогодней ночи",
             prev: "Предыдущий слайд",
@@ -202,10 +202,14 @@ export default function NewYearNightSection({ locale }: { locale: Locale }) {
                             </ServiceOrderButton>
                         </div>
                         <Button
-                            href={localizeHref(
-                                "/booking/?&be-offer=1007568%2C997212",
-                                locale,
-                            )}
+                            href={
+                                locale === "ru"
+                                    ? "https://academia-shuvaloff.ru/booking/?date=2026-12-31"
+                                    : localizeHref(
+                                          "/booking/?&be-offer=1007568%2C997212",
+                                          locale,
+                                      )
+                            }
                             className={buttonClass}
                         >
                             {copy.bookLabel}

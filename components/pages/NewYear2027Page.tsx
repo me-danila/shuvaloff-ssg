@@ -489,7 +489,10 @@ const PARENT_PATHS = ["/"] as const;
 export default function NewYear2027Page({ locale }: { locale: Locale }) {
     const copy = copyByLocale[locale];
     const seo = newYear2027Seo[locale];
-    const bookingHref = localizeHref(BOOKING_HREF, locale);
+    const bookingHref =
+        locale === "ru"
+            ? "https://academia-shuvaloff.ru/booking/?date=2026-12-31"
+            : localizeHref(BOOKING_HREF, locale);
 
     return (
         <main className="flex flex-col">

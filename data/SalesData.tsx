@@ -11,6 +11,7 @@ export type Sale = {
     imgUrl: string;
     mediaObjectPosition?: string;
     bookingUrl: string;
+    bookingCtaHref?: string;
     scenario?: {
         season: string;
         period?: string;
@@ -34,6 +35,8 @@ export const AllSales: Record<Locale, Sale[]> = {
                 "Встречайте Новый год 31 декабря в гостях у графа Шувалова",
             imgUrl: "https://academia.spb.ru/wp-content/uploads/2026/09/00204123-cb56-4391-9.png",
             bookingUrl: "/booking/?&be-offer=1007568%2C997212",
+            bookingCtaHref:
+                "https://academia-shuvaloff.ru/booking/?date=2026-12-31",
             detailsUrl: "/new-year-2027/",
         },
         {

@@ -258,7 +258,7 @@ export default function SpecialOffersSection({
                                 >
                                     {!scenario && detailsButton}
                                     <Button
-                                        href={href}
+                                        href={sale.bookingCtaHref ?? href}
                                         target={
                                             isExternal ? "_blank" : undefined
                                         }
