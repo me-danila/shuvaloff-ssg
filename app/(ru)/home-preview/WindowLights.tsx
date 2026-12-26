@@ -44,62 +44,68 @@ function arch(
     return `M${left} ${bottom}V${shoulder}Q${controlLeft} ${crown} ${mid - 2} ${crown}V${bottom}Z M${mid + 2} ${bottom}V${crown}Q${controlRight} ${crown} ${right} ${shoulder}V${bottom}Z`;
 }
 
-// The restored facade is the 1920 × 1428 decor AVIF. Measurements are
-// expressed in the same 1200 × 893 coordinates as the displayed image.
-// Each row records phase, left/right glass edge, central mullion, upper
-// transom top/bottom, and lower sash top/bottom. The lower floor additionally
-// has a real horizontal glazing bar. Do not fabricate a bar on the upper row.
+// Measured on the restored, original winter facade with pipes
+// (1920 × 1428 AVIF, glass coordinate system 1200 × 893).
+// Keep masonry, solid frames, horizontal glazing bars, mullions and snow out.
+// Phases and clipping are preserved from the previous release.
 const upper = [
-    [7, 153, 181, 167, 280, 293, 299, 324],
-    [1, 267, 297, 282, 280, 293, 299, 324],
-    [10, 382, 413, 397, 281, 293, 299, 324],
-    [4, 488, 520, 504, 280, 292, 298, 324],
-    [12, 586, 618, 602, 281, 293, 299, 324],
-    [7, 684, 716, 700, 280, 292, 298, 324],
-    [2, 791, 822, 807, 281, 293, 299, 324],
-    [9, 909, 937, 923, 281, 293, 299, 324],
-    [5, 1026, 1052, 1039, 281, 293, 299, 324],
+    [152, 30, 281, 296, 324, 7],
+    [266, 32, 280, 296, 325, 1],
+    [381, 33, 281, 296, 325, 10],
+    [487, 34, 280, 295, 325, 4],
+    [585, 34, 281, 296, 325, 12],
+    [683, 34, 280, 295, 325, 7],
+    [790, 33, 281, 296, 325, 2],
+    [908, 30, 281, 296, 325, 9],
+    [1025, 28, 281, 296, 325, 5],
 ] as const;
-
 const lower = [
-    [2, 152, 182, 167, 396, 412, 419, 472],
-    [11, 266, 299, 282, 396, 412, 419, 472],
-    [5, 380, 414, 397, 396, 412, 419, 472],
-    [9, 486, 522, 504, 395, 410, 417, 472],
-    [1, 582, 622, 602, 382, 405, 414, 472],
-    [12, 683, 718, 701, 395, 411, 418, 472],
-    [6, 790, 824, 807, 396, 411, 418, 472],
-    [3, 907, 940, 923, 396, 411, 418, 472],
-    [10, 1024, 1055, 1039, 396, 410, 417, 472],
+    [150, 34, 396, 415, 473, 2],
+    [264, 37, 395, 415, 473, 11],
+    [378, 38, 395, 415, 473, 5],
+    [484, 39, 394, 413, 473, 9],
+    [580, 44, 391, 408, 473, 1],
+    [681, 39, 394, 414, 473, 12],
+    [788, 38, 395, 414, 473, 6],
+    [905, 37, 395, 414, 473, 3],
+    [1022, 35, 395, 413, 473, 10],
 ] as const;
 
 const windows = [
-    ...upper.map(
-        ([phase, left, right, mid, top, transomBottom, sashTop, bottom]) =>
-            [
-                phase,
-                rect([left, right, top, transomBottom]),
-                [
-                    rect([left, mid - 2.5, sashTop, bottom]),
-                    rect([mid + 2.5, right, sashTop, bottom]),
-                ].join(" "),
-            ] as const,
-    ),
-    ...lower.map(
-        ([phase, left, right, mid, top, transomBottom, sashTop, bottom]) =>
-            [
-                phase,
-                mid === 602
-                    ? arch(left, right, top, 393, transomBottom, mid)
-                    : rect([left, right, top, transomBottom]),
-                sashes(
-                    [left, mid - 2.5],
-                    [mid + 2.5, right],
-                    [sashTop, 440],
-                    [444, bottom],
-                ),
-            ] as const,
-    ),
+    ...upper.map(([x, width, top, bar, bottom, phase]) => {
+        const left = x + 2;
+        const right = x + width - 2;
+        const mid = (left + right) / 2;
+        return [
+            phase,
+            rect([left, right, top + 1, bar - 5]),
+            sashes(
+                [left, mid - 4],
+                [mid + 4, right],
+                [bar + 3, 308],
+                [312, bottom - 3],
+            ),
+        ] as const;
+    }),
+    ...lower.map(([x, width, top, bar, bottom, phase]) => {
+        const left = x + 3;
+        const right = x + width - 3;
+        const mid = (left + right) / 2;
+        const transom =
+            x === 580
+                ? arch(left, right, 382, 393, bar - 5, mid)
+                : rect([left, right, top + 2, bar - 5]);
+        return [
+            phase,
+            transom,
+            sashes(
+                [left, mid - 4],
+                [mid + 4, right],
+                [bar + 4, 440],
+                [444, bottom - 4],
+            ),
+        ] as const;
+    }),
 ] as const;
 
 export default function WindowLights() {
@@ -112,47 +118,11 @@ export default function WindowLights() {
                 preserveAspectRatio="xMidYMid slice"
             >
                 <defs>
-                    {/* Warm ambient illumination, not a solid rectangular
-                        overlay. Erode the alpha inward before feathering;
-                        clip paths still guarantee zero spill on the frames. */}
-                    <radialGradient id="warm-light" cx=".5" cy=".58" r=".72">
-                        <stop stopColor="#fff0bd" stopOpacity=".92" />
-                        <stop
-                            offset=".56"
-                            stopColor="#ffcb72"
-                            stopOpacity=".68"
-                        />
-                        <stop
-                            offset="1"
-                            stopColor="#ffad3d"
-                            stopOpacity=".28"
-                        />
-                    </radialGradient>
-                    <filter
-                        id="window-feather"
-                        x="-10%"
-                        y="-10%"
-                        width="120%"
-                        height="120%"
-                        colorInterpolationFilters="sRGB"
-                    >
-                        <feMorphology
-                            in="SourceAlpha"
-                            operator="erode"
-                            radius="1.2"
-                            result="inset"
-                        />
-                        <feGaussianBlur
-                            in="inset"
-                            stdDeviation="1.55"
-                            result="soft"
-                        />
-                        <feComposite
-                            in="SourceGraphic"
-                            in2="soft"
-                            operator="in"
-                        />
-                    </filter>
+                    <linearGradient id="warm-light" x2="0" y2="1">
+                        <stop stopColor="#ffb448" />
+                        <stop offset=".55" stopColor="#fff2b0" />
+                        <stop offset="1" stopColor="#ffad3d" />
+                    </linearGradient>
                     {windows.map(([_, transom, panes], index) => (
                         <clipPath
                             key={transom}
@@ -169,7 +139,6 @@ export default function WindowLights() {
                         d={`${transom} ${panes}`}
                         className={styles.glow}
                         fill="url(#warm-light)"
-                        filter="url(#window-feather)"
                         clipPath={`url(#window-glass-${index})`}
                         style={{ animationDelay: `-${phase}s` }}
                     />

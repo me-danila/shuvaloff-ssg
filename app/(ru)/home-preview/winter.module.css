@@ -8,6 +8,7 @@
 }
 
 .glow {
+    filter: drop-shadow(0 0 7px #ffae4299);
     animation: illuminate 10.5s ease-in-out infinite;
 }
 
@@ -25,13 +26,13 @@
         opacity: 0;
     }
     35% {
-        opacity: 0.27;
+        opacity: 0.43;
     }
     52% {
-        opacity: 0.11;
+        opacity: 0.17;
     }
     68% {
-        opacity: 0.29;
+        opacity: 0.45;
     }
 }
 
